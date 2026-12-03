@@ -1,0 +1,3 @@
+{"corrected_arc_pairs": 667416, "forbidden_arc_pairs": 567448, "P1_tried": 2000, "P1_built": 644, "P1_fail": 0, "P1_opposite": 631, "P1_negative_kappa": 610} 334 s
+{"corrected_arc_pairs": 667416, "forbidden_arc_pairs": 567448, "P1_tried": 2000, "P1_built": 644, "P1_fail": 0, "P1_opposite": 631, "P1_negative_kappa": 610, "P2_sampled": 2902, "P2_overlapping_without_entry": 2000, "P2_solution_exists": 0, "P2_fail": 0, "seconds": 360.4, "fail_examples": []}
+exit 0

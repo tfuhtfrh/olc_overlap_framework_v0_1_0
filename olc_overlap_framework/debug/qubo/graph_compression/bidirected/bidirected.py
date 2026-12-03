@@ -229,15 +229,21 @@ def reachability(BP):
 
 class BiComponent(Component):
     """Hidden block in its sigma orientation.  Slots are the forward ones; every slot also stands for its
-    mirror (the same bidirected edge crossed the other way)."""
+    mirror (the same bidirected edge crossed the other way).
+
+    conflicts() and certified() work on bit masks over slot numbers (one Python integer per slot), which is
+    what makes blocks with hundreds of slots affordable.  conflicts_reference() / certified_reference() are
+    the direct pair-by-pair versions; they define the result and are kept for testing."""
 
     def __init__(self, P, C, mirror_aware=True, reaches=None):
         super().__init__(P, C)
         self.mirror_aware = mirror_aware; self.reaches = reaches
         self.slots = [s for s in self.slots if not (_real(s[0]) and _real(s[1]) and s[0][:-1] == s[1][:-1])]
         self.reach = {s: self.reach[s] for s in self.slots}
+        self._tables = None
 
-    def conflicts(self):
+    # ---- reference versions: one co_usable() call per pair ----
+    def conflicts_reference(self):
         """{slot: [(slot2, mode)]}  mode 'same': both forward; 'opp': slot forward, slot2 mirrored."""
         N = {s: [] for s in self.slots}
         S = self.slots; R = self.reaches
@@ -248,14 +254,94 @@ class BiComponent(Component):
                 if self.mirror_aware and co_usable(s, mirror_slot(t), R): N[s].append((t, 'opp')); N[t].append((s, 'opp'))
         return N
 
-    def certified(self, max_slots=2500):
+    def certified_reference(self, max_slots=2500):
         if len(self.slots) > max_slots: return False
-        for s, ns in self.conflicts().items():
+        for s, ns in self.conflicts_reference().items():
             part = [t if mode == 'same' else mirror_slot(t) for t, mode in ns]
             for i, a in enumerate(part):
                 for b in part[i + 1:]:
                     if co_usable(a, b, self.reaches): return False
         return True
+
+    # ---- the same on bit masks ----
+    def _co_usable_masks(self, E):
+        """[mask]: bit j of entry i is set iff forward slot i and oriented edge E[j] are co-usable.
+        Follows co_usable() rule by rule, a whole row at a time."""
+        R = self.reaches; byT = {}; byH = {}
+        for j, (t, h) in enumerate(E):
+            byT[t] = byT.get(t, 0) | (1 << j); byH[h] = byH.get(h, 0) | (1 << j)
+        whole = byT.get(START, 0) & byH.get(END, 0); every = (1 << len(E)) - 1
+        after = {}; before = {}                          # edges that can follow head h / precede tail t
+
+        def can_follow(h):
+            if h not in after:
+                after[h] = 0 if h == END else sum_or(m for t2, m in byT.items() if t2 != START and (t2 == h or R(h, t2)))
+            return after[h]
+
+        def can_precede(t):
+            if t not in before:
+                before[t] = 0 if t == START else sum_or(m for h2, m in byH.items() if h2 != END and (h2 == t or R(h2, t)))
+            return before[t]
+        out = []
+        for (t, h) in self.slots:
+            if t == START and h == END: out.append(0); continue
+            ex = byT.get(t, 0) | byH.get(h, 0) | whole | (byT.get(h, 0) & byH.get(t, 0))
+            for a in (t, h):
+                if _real(a): f = flip(a); ex |= byT.get(f, 0) | byH.get(f, 0)        # both sides of one read
+            ok = every if R is None else (can_follow(h) | can_precede(t))
+            out.append(ok & ~ex)
+        return out
+
+    def _masks(self):
+        """(FF, FM, NF, NM): co-usable with forward slot j / with the mirror of slot j, and the same
+        restricted to slots that share a hidden read (= conflicts)."""
+        if self._tables is None:
+            S = self.slots
+            FF = self._co_usable_masks(S)
+            FM = self._co_usable_masks([mirror_slot(s) for s in S]) if self.mirror_aware else [0] * len(S)
+            through = {}; share = {}                    # hidden vertex -> slots that can pass it
+            for j, s in enumerate(S):
+                for x in _bits(self.reach[s]): through[x] = through.get(x, 0) | (1 << j)
+            NF = []; NM = []
+            for j, s in enumerate(S):
+                r = self.reach[s]
+                if r not in share: share[r] = sum_or(through[x] for x in _bits(r)) 
+                sh = share[r] & ~(1 << j)
+                NF.append(FF[j] & sh); NM.append(FM[j] & sh)
+            self._tables = (FF, FM, NF, NM)
+        return self._tables
+
+    def conflicts(self):
+        """{slot: [(slot2, mode)]}  mode 'same': both forward; 'opp': slot forward, slot2 mirrored."""
+        S = self.slots; _, _, NF, NM = self._masks(); N = {}
+        for i, s in enumerate(S):
+            both = NF[i] | NM[i]; N[s] = ns = []
+            for j in _bits(both):
+                if (NF[i] >> j) & 1: ns.append((S[j], 'same'))
+                if (NM[i] >> j) & 1: ns.append((S[j], 'opp'))
+        return N
+
+    def certified(self, max_slots=2500):
+        if len(self.slots) > max_slots: return False
+        FF, FM, NF, NM = self._masks()
+        for i in range(len(self.slots)):
+            nf, nm = NF[i], NM[i]
+            for j in _bits(nf):                           # forward j against forward / mirrored partners of i
+                if (FF[j] & nf) or (FM[j] & nm): return False
+            for j in _bits(nm):                           # two mirrored edges are co-usable iff the forward ones are
+                if FF[j] & nm: return False
+        return True
+
+
+def sum_or(masks):
+    m = 0
+    for x in masks: m |= x
+    return m
+
+
+def _bits(m):
+    while m:
+        low = m & -m; yield low.bit_length() - 1; m ^= low
 
 
 # ----------------------------------------------------------------------------------------------
@@ -393,14 +479,25 @@ def shrink_until_certified(BP, sigma, strategy='min', mirror_aware=True, certify
         else: pick = min(opts, key=len)
         for x in pick: sigma.pop(x[:-1])
     if reabsorb and certify:
-        changed = True
+        # Same test as building half_view(BP, trial) for every trial, but local: the half view is the doubled
+        # digraph without the mirror vertices of the hidden reads, so hiding one more read removes one vertex.
+        PV = BP.oriented(); Gf = PV.G
+        gone = {flip(r + s) for r, s in sigma.items()}; X = {r + s for r, s in sigma.items()}
+        PV.G = nx.subgraph_view(Gf, filter_node=lambda v: v not in gone)
+        changed = True; failed = {}                          # read -> the block it was last rejected with
         while changed:
             changed = False
             for r in sorted(set(start) - set(sigma)):
-                trial = dict(sigma); trial[r] = start[r]
-                P2, X2 = half_view(BP, trial)
-                C = nx.node_connected_component(P2.G.subgraph(X2).to_undirected(as_view=True), r + start[r])
-                if BiComponent(P2, C, mirror_aware, reaches).certified(): sigma = trial; changed = True
+                x = r + start[r]; gone.add(flip(x)); X.add(x)
+                C = {x}; stack = [x]                         # the hidden block that x would belong to
+                while stack:
+                    y = stack.pop()
+                    for z in list(Gf.pred[y]) + list(Gf.succ[y]):
+                        if z in X and z not in C: C.add(z); stack.append(z)
+                # the verdict depends on the block only (its visible neighbours cannot change without it)
+                if failed.get(r) != C and BiComponent(PV, C, mirror_aware, reaches).certified():
+                    sigma[r] = start[r]; changed = True
+                else: gone.discard(flip(x)); X.discard(x); failed[r] = C
         P, X, comps = _blocks(BP, sigma, mirror_aware, reaches)
     return sigma, P, comps
 

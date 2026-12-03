@@ -1,0 +1,17 @@
+window w150_0_11339 A reads 150 hidden 144 value 27.0 direct 27.0 proven True True sec 0.67 0.51 
+window w150_0_11339 B reads 150 hidden 144 value 7.137792599999987 direct 7.137792599999988 proven True True sec 0.21 0.1 
+window w150_1_12139 A reads 150 hidden 146 value 24.0 direct 24.0 proven True True sec 0.09 0.54 
+window w150_1_12139 B reads 150 hidden 146 value 7.47745369999999 direct 7.477453699999991 proven True True sec 0.09 0.59 
+mimo_solve.py:166: UserWarning: solve_milp: HiGHS stopped with status 1; the returned path is not proven optimal
+  warnings.warn('solve_milp: HiGHS stopped with status %r; the returned path is not proven optimal' % res.status)
+window w150_2_11985 A reads 150 hidden 123 value 58.0 direct 58.0 proven True True sec 3.66 65.46 
+window w150_2_11985 B reads 150 hidden 123 value 8.14513169999999 direct 8.14513169999999 proven True True sec 2.49 0.72 
+window w150_3_3422 A reads 150 hidden 121 value 40.0 direct 40.0 proven True True sec 1.84 3.21 
+window w150_3_3422 B reads 150 hidden 121 value 5.90689109999999 direct 5.90689109999999 proven True True sec 1.85 0.56 
+window w150_4_1378 A reads 150 hidden 140 value 42.0 direct 42.0 proven True True sec 0.48 0.73 
+window w150_4_1378 B reads 150 hidden 140 value 7.2454751999999925 direct 7.2454751999999925 proven True True sec 0.51 1.66 
+window w150_5_9797 A reads 150 hidden 25 value 124.0 direct 124.0 proven True True sec 122.74 65.76 
+bi_solve.py:240: UserWarning: solve_cpsat: the returned path is not proven optimal
+  if not status['optimal']: warnings.warn('solve_cpsat: the returned path is not proven optimal')
+window w150_5_9797 B reads 150 hidden 25 value 7.967016899999985 direct 7.979752499999984 proven False True sec 404.09 12.53 
+exit 143

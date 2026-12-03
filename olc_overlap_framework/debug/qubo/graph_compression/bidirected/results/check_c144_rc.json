@@ -23,7 +23,7 @@
    "direct_optimum_projected": 1343093.0,
    "milp_value": 1343093.0,
    "milp_proven": true,
-   "sec_milp": 0.16,
+   "sec_milp": 0.12,
    "nodes": 29,
    "read_nodes": 22,
    "terminal_nodes": 7,
@@ -34,9 +34,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 191,
-   "sec_compress": 1.29,
-   "sec_solve": 0.42,
-   "sec_direct": 0.87
+   "sec_compress": 0.89,
+   "sec_solve": 0.4,
+   "sec_direct": 0.98
   },
   {
    "case": {
@@ -56,7 +56,7 @@
    "direct_optimum_projected": 2063093.0,
    "milp_value": 2063093.0,
    "milp_proven": true,
-   "sec_milp": 0.06,
+   "sec_milp": 0.07,
    "nodes": 29,
    "read_nodes": 22,
    "terminal_nodes": 7,
@@ -67,9 +67,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 191,
-   "sec_compress": 1.01,
-   "sec_solve": 0.13,
-   "sec_direct": 1.54
+   "sec_compress": 0.55,
+   "sec_solve": 0.15,
+   "sec_direct": 1.57
   },
   {
    "case": {
@@ -100,9 +100,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 191,
-   "sec_compress": 0.81,
-   "sec_solve": 0.2,
-   "sec_direct": 0.16
+   "sec_compress": 0.66,
+   "sec_solve": 0.23,
+   "sec_direct": 0.12
   },
   {
    "case": {
@@ -122,7 +122,7 @@
    "direct_optimum_projected": 948402.0,
    "milp_value": 948402.0,
    "milp_proven": true,
-   "sec_milp": 0.04,
+   "sec_milp": 0.07,
    "nodes": 29,
    "read_nodes": 22,
    "terminal_nodes": 7,
@@ -133,9 +133,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 191,
-   "sec_compress": 1.05,
-   "sec_solve": 0.14,
-   "sec_direct": 0.05
+   "sec_compress": 0.62,
+   "sec_solve": 0.1,
+   "sec_direct": 0.07
   },
   {
    "case": {
@@ -155,7 +155,7 @@
    "direct_optimum_projected": 335956.0,
    "milp_value": 335956.0,
    "milp_proven": true,
-   "sec_milp": 0.04,
+   "sec_milp": 0.06,
    "nodes": 29,
    "read_nodes": 22,
    "terminal_nodes": 7,
@@ -166,9 +166,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 189,
-   "sec_compress": 0.88,
-   "sec_solve": 0.13,
-   "sec_direct": 0.05
+   "sec_compress": 0.82,
+   "sec_solve": 0.11,
+   "sec_direct": 0.08
   },
   {
    "case": {
@@ -199,9 +199,9 @@
    "blocks": 7,
    "solver_nodes": 58,
    "solver_arcs": 185,
-   "sec_compress": 0.96,
+   "sec_compress": 0.79,
    "sec_solve": 0.03,
-   "sec_direct": 0.05
+   "sec_direct": 0.04
   },
   {
    "case": {
@@ -223,7 +223,7 @@
    "direct_optimum_projected": 1343093.0,
    "milp_value": 1343093.0,
    "milp_proven": true,
-   "sec_milp": 0.02,
+   "sec_milp": 0.03,
    "nodes": 15,
    "read_nodes": 13,
    "terminal_nodes": 2,
@@ -234,9 +234,9 @@
    "blocks": 5,
    "solver_nodes": 30,
    "solver_arcs": 90,
-   "sec_compress": 0.76,
+   "sec_compress": 0.49,
    "sec_solve": 0.02,
-   "sec_direct": 0.23
+   "sec_direct": 0.24
   }
  ]
 }

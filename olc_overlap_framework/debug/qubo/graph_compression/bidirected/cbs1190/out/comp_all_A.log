@@ -1,0 +1,2 @@
+{"nodes": 3590, "read_nodes": 2693, "terminal_nodes": 897, "edges": 28067, "edges_via_hidden": 9439, "conflicting_edge_pairs": 327258, "of_which_only_in_opposite_directions": 325199, "pair_corrections": 157305, "forbidden_pairs": 141862, "original_reads": 5612, "original_edges": 28765, "hidden": 2919, "visible": 2693, "hidden_candidates_before_certificate": 4665, "hidden_blocks": 897, "largest_hidden_block": 239, "hidden_flipped": 1460, "choice": {"method": "greedy", "strategy": "in"}, "seconds_compress": 532.2}
+exit 0

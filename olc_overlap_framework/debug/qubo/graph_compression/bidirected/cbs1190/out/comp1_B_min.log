@@ -1,0 +1,6 @@
+candidates 4679 sec 2.7
+after shrink: hidden 2389 blocks 1065 sec 68.0
+after re-absorb: hidden 2901 visible 2711 blocks 910 largest 165 sec 79.0
+build sec 154.1 {"nodes": 3621, "read_nodes": 2711, "terminal_nodes": 910, "edges": 27459, "edges_via_hidden": 8701, "conflicting_edge_pairs": 290580, "of_which_only_in_opposite_directions": 289196, "pair_corrections": 129786, "forbidden_pairs": 110766, "original_reads": 5612, "original_edges": 28765, "hidden": 2901, "visible": 2711, "hidden_candidates_before_certificate": 4679, "hidden_blocks": 910, "largest_hidden_block": 165, "choice": {"method": "greedy", "strategy": "min"}, "seconds": {"choose": 2.7085752487182617, "shrink": 68.01831984519958, "shrink_and_reabsorb": 78.99143743515015, "build": 154.05142426490784}}
+block sizes: [(1, 641), (2, 123), (3, 40), (4, 19), (5, 17), (6, 8), (7, 4), (8, 7), (9, 3), (10, 3), (11, 7), (12, 2), (13, 6), (14, 1), (15, 2), (17, 1), (21, 1), (22, 2), (23, 1), (25, 1), (26, 3), (29, 2), (31, 1), (33, 1), (34, 1), (36, 2), (40, 1), (41, 1), (56, 1), (58, 2), (72, 1), (73, 1), (81, 1), (90, 1), (151, 1), (165, 1)]
+exit 0

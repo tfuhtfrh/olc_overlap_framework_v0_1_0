@@ -186,7 +186,14 @@ def solve_cpsat(D, time_limit=600, workers=4, hint=None):
     V = list(D.nodes); vi = {v: i + 1 for i, v in enumerate(V)}        # node 0 = depot (end -> depot -> start)
     coef = [e['w'] for e in D.edges] + [d[k] for d in D.nodes.values() for k in ('c', 'g', 'h') if d[k] != NEG] \
         + [k for k in D.pairs.values() if k != NEG]
-    scale = next((s for s in (1, 2, 4, 5, 10, 20, 100, 1000) if all(abs(x * s - round(x * s)) < 1e-9 for x in coef)), 1000)
+    # CP-SAT needs integer coefficients.  Look for a scale that makes every coefficient an integer; if there is
+    # none (or the integers would get too large) the weights are rounded and the result is NOT reported as proven.
+    top = max([abs(x) for x in coef], default=0.0) or 1.0
+    scales = [s for s in (1, 2, 4, 5, 10, 20, 100, 1000, 10**4, 10**5, 10**6, 10**7, 10**8, 10**9)
+              if top * s * (len(coef) + 1) < 2**60]
+    scale = next((s for s in scales if all(abs(x * s - round(x * s)) < (1e-9 if s <= 1000 else 1e-6) for x in coef)), None)
+    exact = scale is not None
+    if not exact: scale = scales[-1]
     I = lambda x: int(round(x * scale))
     m = cp_model.CpModel(); arcs = []; obj = []
     skip = {}; s_lit = {}; t_lit = {}
@@ -225,11 +232,12 @@ def solve_cpsat(D, time_limit=600, workers=4, hint=None):
         for i, var in x.items(): m.AddHint(var, int(i in hs))
     sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = time_limit; sv.parameters.num_workers = workers
     st = sv.Solve(m)
-    status = dict(optimal=st in (cp_model.OPTIMAL, cp_model.INFEASIBLE), status=sv.StatusName(st),
-                  bound=sv.BestObjectiveBound() / scale if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
-                  scale=scale)
+    slack = 0.0 if exact else 0.5 * len(obj) / scale                  # what rounding the weights can hide
+    status = dict(optimal=st == cp_model.INFEASIBLE or (st == cp_model.OPTIMAL and exact), status=sv.StatusName(st),
+                  bound=sv.BestObjectiveBound() / scale + slack if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
+                  scale=scale, exact_scale=exact)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE): return NEG, None, status
-    if st != cp_model.OPTIMAL: warnings.warn('solve_cpsat: the returned path is not proven optimal')
+    if not status['optimal']: warnings.warn('solve_cpsat: the returned path is not proven optimal')
     start = [v for v in s_lit if sv.Value(s_lit[v])][0]
     nxt = {D_e['u']: D_e for D_e in D.edges if sv.Value(x[D_e['id']])}
     edges = []; cur = start

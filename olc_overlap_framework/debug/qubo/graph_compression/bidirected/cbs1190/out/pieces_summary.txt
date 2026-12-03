@@ -1,0 +1,9 @@
+small components A {"rows": 44, "both_proven": 44, "equal": 44, "mismatch": 0, "reads": 171, "hidden": 71, "direct_by_cpsat": 0, "max_sec_pipeline": 5.16, "max_sec_direct": 0.22}
+small components B {"rows": 44, "both_proven": 44, "equal": 44, "mismatch": 0, "reads": 171, "hidden": 71, "direct_by_cpsat": 0, "max_sec_pipeline": 4.54, "max_sec_direct": 0.68}
+windows of 40 reads A {"rows": 12, "both_proven": 11, "equal": 11, "mismatch": 0, "reads": 480, "hidden": 381, "direct_by_cpsat": 0, "max_sec_pipeline": 5.1, "max_sec_direct": 300.09}
+windows of 40 reads B {"rows": 12, "both_proven": 12, "equal": 12, "mismatch": 0, "reads": 480, "hidden": 381, "direct_by_cpsat": 0, "max_sec_pipeline": 5.3, "max_sec_direct": 174.7}
+windows of 80 reads A {"rows": 12, "both_proven": 12, "equal": 12, "mismatch": 0, "reads": 960, "hidden": 707, "direct_by_cpsat": 0, "max_sec_pipeline": 64.49, "max_sec_direct": 56.88}
+windows of 80 reads B {"rows": 12, "both_proven": 12, "equal": 12, "mismatch": 0, "reads": 960, "hidden": 712, "direct_by_cpsat": 0, "max_sec_pipeline": 58.9, "max_sec_direct": 16.88}
+windows of 150 reads A {"rows": 6, "both_proven": 6, "equal": 6, "mismatch": 0, "reads": 900, "hidden": 699, "direct_by_cpsat": 2, "max_sec_pipeline": 122.74, "max_sec_direct": 65.76}
+windows of 150 reads B {"rows": 6, "both_proven": 5, "equal": 5, "mismatch": 0, "reads": 900, "hidden": 699, "direct_by_cpsat": 0, "max_sec_pipeline": 404.09, "max_sec_direct": 12.53}
+TOTAL {'rows': 148, 'both_proven': 146, 'equal': 146, 'mismatch': 0}
