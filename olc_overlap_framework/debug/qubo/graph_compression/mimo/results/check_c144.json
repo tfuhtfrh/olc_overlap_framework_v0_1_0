@@ -1,0 +1,164 @@
+{
+ "weight_min": 35.0,
+ "weight_q25": 2770.0,
+ "weight_median": 7083.0,
+ "weight_max": 16826.0,
+ "rows": [
+  {
+   "case": {
+    "theta": 0,
+    "lam": 0
+   },
+   "value": 1343093.0,
+   "reads": 144,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 1343093.0,
+   "direct_reads": 144,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 99,
+   "pair_terms": 83,
+   "hidden": 122,
+   "sec_compress": 0.95,
+   "sec_solve": 0.03,
+   "sec_direct": 0.02
+  },
+  {
+   "case": {
+    "theta": 0,
+    "lam": 5000
+   },
+   "value": 2063093.0,
+   "reads": 144,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 2063093.0,
+   "direct_reads": 144,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 99,
+   "pair_terms": 83,
+   "hidden": 122,
+   "sec_compress": 0.26,
+   "sec_solve": 0.05,
+   "sec_direct": 0.03
+  },
+  {
+   "case": {
+    "theta": 0,
+    "lam": 10000000.0
+   },
+   "value": 1441343093.0,
+   "reads": 144,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 1441343093.0,
+   "direct_reads": 144,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 99,
+   "pair_terms": 83,
+   "hidden": 122,
+   "sec_compress": 0.23,
+   "sec_solve": 0.07,
+   "sec_direct": 0.03
+  },
+  {
+   "case": {
+    "theta": 2770.0,
+    "lam": 0
+   },
+   "value": 948402.0,
+   "reads": 143,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 948402.0,
+   "direct_reads": 143,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 99,
+   "pair_terms": 75,
+   "hidden": 122,
+   "sec_compress": 0.26,
+   "sec_solve": 0.02,
+   "sec_direct": 0.02
+  },
+  {
+   "case": {
+    "theta": 7083.0,
+    "lam": 0
+   },
+   "value": 335956.0,
+   "reads": 143,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 335956.0,
+   "direct_reads": 143,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 98,
+   "pair_terms": 67,
+   "hidden": 122,
+   "sec_compress": 0.22,
+   "sec_solve": 0.02,
+   "sec_direct": 0.02
+  },
+  {
+   "case": {
+    "theta": 15143.4,
+    "lam": 0
+   },
+   "value": 1682.6000000000004,
+   "reads": 2,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 1682.6000000000004,
+   "direct_reads": 2,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 36,
+   "real_nodes": 22,
+   "edges": 97,
+   "pair_terms": 38,
+   "hidden": 122,
+   "sec_compress": 0.2,
+   "sec_solve": 0.01,
+   "sec_direct": 0.02
+  },
+  {
+   "case": {
+    "theta": 0,
+    "lam": 0,
+    "start": "m64062_190803_042216/36898953/ccs-",
+    "end": "m64062_190806_063919/1181955/ccs-"
+   },
+   "value": 1343093.0,
+   "reads": 144,
+   "consistent": true,
+   "proven": true,
+   "direct_value": 1343093.0,
+   "direct_reads": 144,
+   "direct_proven": true,
+   "same": true,
+   "nodes": 23,
+   "real_nodes": 21,
+   "edges": 65,
+   "pair_terms": 21,
+   "hidden": 123,
+   "sec_compress": 0.16,
+   "sec_solve": 0.02,
+   "sec_direct": 0.02
+  }
+ ]
+}
