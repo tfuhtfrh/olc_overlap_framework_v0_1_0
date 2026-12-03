@@ -1,0 +1,140 @@
+{
+ "reads": 144,
+ "read_pairs_with_overlap": 342,
+ "pairs_with_both_same_and_opposite_overlap": 1,
+ "example_pair": {
+  "reads": [
+   "m64062_190803_042216/85459505/ccs",
+   "m64062_190806_063919/70518252/ccs"
+  ],
+  "edges": [
+   [
+    "m64062_190803_042216/85459505/ccs+",
+    "m64062_190806_063919/70518252/ccs-",
+    8915
+   ],
+   [
+    "m64062_190803_042216/85459505/ccs-",
+    "m64062_190806_063919/70518252/ccs-",
+    3777
+   ],
+   [
+    "m64062_190806_063919/70518252/ccs+",
+    "m64062_190803_042216/85459505/ccs-",
+    8915
+   ],
+   [
+    "m64062_190806_063919/70518252/ccs+",
+    "m64062_190803_042216/85459505/ccs+",
+    3777
+   ]
+  ]
+ },
+ "read_graph_components": 1,
+ "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "total_pair_weight": 4557642.0,
+ "kept_weight_share_reference_orientation": 0.7434,
+ "kept_weight_share_best_orientation": 0.9915,
+ "best_orientation_reads_agreeing_with_reference": "107/144",
+ "reads_differing": 37,
+ "best_copy": {
+  "vertices": 144,
+  "edges": 348,
+  "same_nodes_as_graph_graphml": false,
+  "same_edges_as_graph_graphml": false
+ }
+}
+{
+ "flipped_read_positions_runs": [
+  [
+   24,
+   60
+  ]
+ ],
+ "reference_path_edges_cut_by_best_orientation": [
+  [
+   23,
+   24
+  ],
+  [
+   60,
+   61
+  ]
+ ],
+ "edges_violated_by_best_orientation": 6,
+ "violated_weight": 38614,
+ "violated_edges": [
+  [
+   21,
+   "-",
+   23,
+   "-",
+   3309
+  ],
+  [
+   23,
+   "+",
+   21,
+   "+",
+   3309
+  ],
+  [
+   23,
+   "+",
+   24,
+   "-",
+   8915
+  ],
+  [
+   24,
+   "+",
+   23,
+   "-",
+   8915
+  ],
+  [
+   60,
+   "-",
+   61,
+   "+",
+   7083
+  ],
+  [
+   61,
+   "-",
+   60,
+   "+",
+   7083
+  ]
+ ],
+ "reference_cross_edge_read_position_runs": [
+  [
+   0,
+   14
+  ],
+  [
+   16,
+   28
+  ],
+  [
+   30,
+   30
+  ],
+  [
+   35,
+   51
+  ],
+  [
+   108,
+   111
+  ],
+  [
+   113,
+   113
+  ],
+  [
+   122,
+   125
+  ]
+ ]
+}

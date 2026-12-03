@@ -1,0 +1,50 @@
+{
+ "full_symmetry": {
+  "edges": 702,
+  "edges_without_mirror": 0,
+  "mirror_weight_differs": 0
+ },
+ "rc_symmetry": {
+  "edges": 522,
+  "edges_without_mirror": 0,
+  "mirror_weight_differs": 0
+ },
+ "full_within_strand_edges": 522,
+ "full_cross_strand_edges": 180,
+ "cross_weight_share": 0.2566,
+ "reads_touched_by_cross_edges": 55,
+ "rc_edges_missing_in_full": 0,
+ "rc": {
+  "weak_components": [
+   144,
+   144
+  ],
+  "scc_sizes": [
+   112,
+   112,
+   11,
+   11
+  ],
+  "scc_vertices_whose_mirror_is_in_same_scc": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "full": {
+  "weak_components": [
+   288
+  ],
+  "scc_sizes": [
+   250,
+   11,
+   11
+  ],
+  "scc_vertices_whose_mirror_is_in_same_scc": [
+   250,
+   0,
+   0
+  ]
+ }
+}
