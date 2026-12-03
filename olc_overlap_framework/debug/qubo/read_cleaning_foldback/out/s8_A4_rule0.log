@@ -1,0 +1,4 @@
+candidates 4111 sec 1.9
+after shrink: hidden 2495 blocks 750 sec 51.1
+after re-absorb: hidden 3309 visible 1149 blocks 404 largest 1035 sec 115.4
+[2026-12-03] the build step (pair tables) was killed by the system: out of memory at about 14 GB. No compressed graph and no model size for this graph.

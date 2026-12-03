@@ -1,0 +1,8 @@
+candidates 880 sec 0.0
+after shrink: hidden 733 blocks 108 sec 1.2
+after re-absorb: hidden 823 visible 98 blocks 47 largest 281 sec 2.0
+build sec 4.7 {"nodes": 145, "read_nodes": 98, "terminal_nodes": 47, "edges": 662, "edges_via_hidden": 355, "conflicting_edge_pairs": 672, "of_which_only_in_opposite_directions": 627, "pair_corrections": 296, "forbidden_pairs": 69, "original_reads": 921, "original_edges": 2284, "hidden": 823, "visible": 98, "hidden_candidates_before_certificate": 880, "hidden_blocks": 47, "largest_hidden_block": 281, "choice": {"method": "greedy", "strategy": "min"}, "seconds": {"choose": 0.04045295715332031, "shrink": 1.232250452041626, "shrink_and_reabsorb": 2.016026496887207, "build": 4.652285099029541}}
+block sizes: [(1, 32), (3, 1), (4, 2), (5, 1), (8, 1), (9, 1), (12, 1), (13, 1), (14, 1), (15, 1), (26, 1), (50, 1), (69, 1), (278, 1), (281, 1)]
+original size 3205 | hide-all size 1172 | blocks 47 kept 15 | reads in kept blocks 791 | predicted size 1112
+block size -> (kept, dropped): [(1, 0, 32), (3, 1, 0), (4, 2, 0), (5, 1, 0), (8, 1, 0), (9, 1, 0), (12, 1, 0), (13, 1, 0), (14, 1, 0), (15, 1, 0), (26, 1, 0), (50, 1, 0), (69, 1, 0), (278, 1, 0), (281, 1, 0)]
+{"nodes": 145, "read_nodes": 130, "terminal_nodes": 15, "edges": 628, "edges_via_hidden": 267, "conflicting_edge_pairs": 645, "of_which_only_in_opposite_directions": 603, "pair_corrections": 296, "forbidden_pairs": 42, "original_reads": 921, "original_edges": 2284, "hidden": 791, "visible": 130, "hidden_candidates_before_certificate": 791, "hidden_blocks": 15, "largest_hidden_block": 281, "hidden_flipped": 400, "choice": {"method": "given", "strategy": "min"}, "seconds_rebuild": 4.5, "model_size": {"original": 3205, "hide_all": 1172, "size_aware": 1111}}

@@ -1,0 +1,3 @@
+(a) reads >= 4 kb with a mitochondrial-like part and a nuclear-like part: 80 of 6008; in the main component 14; of those fold-back 8
+    adjacent pairs joining an AT-rich read and another read: 291; with a GC-switch read on one side: 159
+(b) non-fold-back main reads >= 5 kb: 2963; with an interior point no other read spans: 178 (6.0%); of those with a GC switch: 5

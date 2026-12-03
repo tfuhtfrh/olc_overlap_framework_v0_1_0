@@ -1,0 +1,39 @@
+self-inverted reads: 258 Counter({'foldback': 248, 'spaced': 10}) | yesterday: Counter({'foldback': 3944, 'inverted_repeat_with_spacer': 22}) | spaced yesterday, fold-back now: 2
+
+class by kind and GC group:
+   foldback  AT-rich  artefact_cut       43
+   foldback  AT-rich  real_same_site     24
+   foldback  AT-rich  real_supported     65
+   foldback  other    artefact_cut        1
+   foldback  other    real_same_site     36
+   foldback  other    real_supported     79
+   spaced    AT-rich  artefact_cut        1
+   spaced    other    artefact_cut        6
+   spaced    other    real_same_site      1
+   spaced    other    real_supported      2
+artefact fold-backs: 44 ; no other read has the same structure with flanks (span_support = 0): 40 ; exactly one: 4 ; reads going straight on at the turn >= 1: 41
+  of them with ordinary sequence >= 500 bp on both sides of the palindrome: 27
+
+REAL structures: 207 reads at 21 sites
+   site with  42 reads: kind foldback, half-length 2086-6116 bp, arm-to-arm identity 0.75, GC 0.15, read length 4178-43492, span_support (max) 18, reads stopping at the turn (median) 13
+   site with  30 reads: kind foldback, half-length 1442-5126 bp, arm-to-arm identity 0.89, GC 0.39, read length 5794-12681, span_support (max) 14, reads stopping at the turn (median) 0
+   site with  22 reads: kind foldback, half-length 1506-3202 bp, arm-to-arm identity 0.87, GC 0.39, read length 4787-12929, span_support (max) 11, reads stopping at the turn (median) 1
+   site with  17 reads: kind foldback, half-length 316-764 bp, arm-to-arm identity 0.83, GC 0.38, read length 732-91494, span_support (max) 5, reads stopping at the turn (median) 25
+   site with  17 reads: kind foldback, half-length 2292-2316 bp, arm-to-arm identity 0.77, GC 0.16, read length 5262-21101, span_support (max) 14, reads stopping at the turn (median) 3
+   site with  13 reads: kind foldback, half-length 5776-7006 bp, arm-to-arm identity 0.68, GC 0.16, read length 14200-36378, span_support (max) 4, reads stopping at the turn (median) 1
+   site with  12 reads: kind foldback, half-length 1155-1244 bp, arm-to-arm identity 0.78, GC 0.38, read length 4567-57717, span_support (max) 11, reads stopping at the turn (median) 0
+   site with  12 reads: kind foldback, half-length 3777-4476 bp, arm-to-arm identity 0.76, GC 0.39, read length 16728-71335, span_support (max) 8, reads stopping at the turn (median) 8
+   site with   6 reads: kind foldback, half-length 1670-1789 bp, arm-to-arm identity 0.84, GC 0.38, read length 12235-103174, span_support (max) 5, reads stopping at the turn (median) 0
+   site with   6 reads: kind foldback, half-length 3316-3549 bp, arm-to-arm identity 0.71, GC 0.15, read length 10026-20940, span_support (max) 4, reads stopping at the turn (median) 2
+   site with   5 reads: kind foldback, half-length 1333-1388 bp, arm-to-arm identity 0.80, GC 0.39, read length 21951-50883, span_support (max) 4, reads stopping at the turn (median) 0
+   site with   5 reads: kind foldback, half-length 1498-1549 bp, arm-to-arm identity 0.78, GC 0.39, read length 23297-59523, span_support (max) 3, reads stopping at the turn (median) 0
+   site with   5 reads: kind foldback, half-length 7332-7394 bp, arm-to-arm identity 0.70, GC 0.16, read length 17194-25464, span_support (max) 4, reads stopping at the turn (median) 2
+   site with   4 reads: kind foldback, half-length 520-574 bp, arm-to-arm identity 0.85, GC 0.39, read length 7229-76516, span_support (max) 3, reads stopping at the turn (median) 0
+   site with   4 reads: kind foldback, half-length 4814-4901 bp, arm-to-arm identity 0.92, GC 0.39, read length 12341-12599, span_support (max) 2, reads stopping at the turn (median) 1
+   site with   2 reads: kind foldback, half-length 1496-1630 bp, arm-to-arm identity 0.96, GC 0.12, read length 3108-3295, span_support (max) 0, reads stopping at the turn (median) 117
+   site with   1 reads: kind foldback, half-length 3498-3498 bp, arm-to-arm identity 0.70, GC 0.16, read length 16355-16355, span_support (max) 0, reads stopping at the turn (median) 1
+   site with   1 reads: kind foldback, half-length 794-794 bp, arm-to-arm identity 0.96, GC 0.15, read length 1601-1601, span_support (max) 0, reads stopping at the turn (median) 106
+   site with   1 reads: kind foldback, half-length 890-890 bp, arm-to-arm identity 0.92, GC 0.13, read length 5629-5629, span_support (max) 0, reads stopping at the turn (median) 125
+   site with   1 reads: kind foldback, half-length 3456-3456 bp, arm-to-arm identity 0.70, GC 0.15, read length 14988-14988, span_support (max) 0, reads stopping at the turn (median) 2
+   site with   1 reads: kind foldback, half-length 1380-1380 bp, arm-to-arm identity 0.95, GC 0.16, read length 15319-15319, span_support (max) 0, reads stopping at the turn (median) 144
+done 0

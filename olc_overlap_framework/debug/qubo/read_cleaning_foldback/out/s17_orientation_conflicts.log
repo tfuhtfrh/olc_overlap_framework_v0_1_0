@@ -1,0 +1,9 @@
+A0  collaborator graph as it is                                adjacent pairs  23925 | pairs that disagree  3871 (16.2%) on 1459 reads | both reads not AT-rich:  480 | touching a flagged read: 3329
+A4  artefact fold-back reads deleted                           adjacent pairs  17224 | pairs that disagree   398 (2.3%) on  375 reads | both reads not AT-rich:  348 | touching a flagged read:    0
+D1  artefact fold-backs cut and flagged, real ones kept        adjacent pairs  23895 | pairs that disagree   604 (2.5%) on  482 reads | both reads not AT-rich:  445 | touching a flagged read:    0
+D2  + second pass + "A joined to B" reads split                adjacent pairs  25206 | pairs that disagree   311 (1.2%) on  244 reads | both reads not AT-rich:  207 | touching a flagged read:  146
+D2  with overlap >= 2 kb                                       adjacent pairs  18096 | pairs that disagree   256 (1.4%) on  131 reads | both reads not AT-rich:  190 | touching a flagged read:   95
+D2  without the reads still flagged self-inverted (128)        adjacent pairs  21969 | pairs that disagree    63 (0.3%) on   76 reads | both reads not AT-rich:   48 | touching a flagged read:    0
+D2  without them, overlap >= 2 kb                              adjacent pairs  15542 | pairs that disagree    38 (0.2%) on   41 reads | both reads not AT-rich:   30 | touching a flagged read:    0
+D2c contained reads recomputed                                 adjacent pairs   1270 | pairs that disagree    15 (1.2%) on   21 reads | both reads not AT-rich:    7 | touching a flagged read:   11
+D2c without the reads still flagged self-inverted (40)         adjacent pairs   1118 | pairs that disagree     2 (0.2%) on    3 reads | both reads not AT-rich:    2 | touching a flagged read:    0

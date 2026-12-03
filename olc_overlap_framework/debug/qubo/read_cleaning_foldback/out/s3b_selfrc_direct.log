@@ -1,0 +1,2 @@
+dual {'AT_total': 861, 'AT_foldback': 559, 'other_total': 138, 'other_foldback': 29, 'AT_inverted_spacer': 104, 'other_inverted_spacer': 19} palindromic fraction of read (quartiles): [0.02, 0.95, 0.98, 1.0, 1.0]
+control {'other_total': 581, 'other_foldback': 39, 'AT_total': 19, 'AT_foldback': 10, 'other_inverted_spacer': 6, 'AT_inverted_spacer': 2} palindromic fraction of read (quartiles): [0.01, 0.66, 0.95, 0.99, 1.0]

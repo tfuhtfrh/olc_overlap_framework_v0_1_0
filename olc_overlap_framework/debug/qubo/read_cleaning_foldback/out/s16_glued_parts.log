@@ -1,0 +1,28 @@
+
+D2  overlap >= 1000: reads with overlaps 5441 | strand-coupled 662 (AT-rich 520, flagged REAL 37, flagged unsupported 20)
+     without REAL                 (  96 reads): strand-coupled  612 ; glued groups of >= 5 reads: 4774 reads (AT-rich 540)
+     without unsupported          (  32 reads): strand-coupled  639 ; glued groups of >= 5 reads: 4832 reads (AT-rich 544), 21 reads (AT-rich 0)
+     without REAL + unsupported   ( 128 reads): strand-coupled  581 ; glued groups of >= 5 reads: 4743 reads (AT-rich 520)
+     without AT-rich reads        (1505 reads): strand-coupled   21 ; glued groups of >= 5 reads: 4273 reads (AT-rich 0), 21 reads (AT-rich 0)
+     glued groups now: 4863 reads (AT-rich 564, REAL 77, unsupported 25), 21 reads (AT-rich 0, REAL 15, unsupported 0)
+
+D2  overlap >= 2000: reads with overlaps 4102 | strand-coupled 338 (AT-rich 232, flagged REAL 37, flagged unsupported 20)
+     without REAL                 (  96 reads): strand-coupled  296 ; glued groups of >= 5 reads: 3521 reads (AT-rich 223)
+     without unsupported          (  32 reads): strand-coupled   17 ; glued groups of >= 5 reads: 3575 reads (AT-rich 224), 17 reads (AT-rich 0)
+     without REAL + unsupported   ( 128 reads): strand-coupled    0 ; glued groups of >= 5 reads: 3492 reads (AT-rich 202)
+     without AT-rich reads        (1505 reads): strand-coupled   17 ; glued groups of >= 5 reads: 3346 reads (AT-rich 0), 17 reads (AT-rich 0)
+     glued groups now: 3604 reads (AT-rich 245, REAL 76, unsupported 25), 17 reads (AT-rich 0, REAL 15, unsupported 0)
+
+D2c overlap >= 1000: reads with overlaps 693 | strand-coupled 28 (AT-rich 21, flagged REAL 8, flagged unsupported 10)
+     without REAL                 (  27 reads): strand-coupled    0 ; glued groups of >= 5 reads: 158 reads (AT-rich 34), 152 reads (AT-rich 0)
+     without unsupported          (  13 reads): strand-coupled    4 ; glued groups of >= 5 reads: 149 reads (AT-rich 0), 111 reads (AT-rich 4), 48 reads (AT-rich 21)
+     without REAL + unsupported   (  40 reads): strand-coupled    0 ; glued groups of >= 5 reads: 144 reads (AT-rich 0)
+     without AT-rich reads        ( 115 reads): strand-coupled    4 ; glued groups of >= 5 reads: 157 reads (AT-rich 0), 106 reads (AT-rich 0)
+     glued groups now: 176 reads (AT-rich 41, REAL 11, unsupported 10), 157 reads (AT-rich 0, REAL 3, unsupported 1)
+
+D2c overlap >= 2000: reads with overlaps 669 | strand-coupled 4 (AT-rich 0, flagged REAL 4, flagged unsupported 0)
+     without REAL                 (  27 reads): strand-coupled    0 ; glued groups of >= 5 reads: 137 reads (AT-rich 28), 54 reads (AT-rich 0)
+     without unsupported          (  13 reads): strand-coupled    4 ; glued groups of >= 5 reads: 58 reads (AT-rich 0), 14 reads (AT-rich 0)
+     without REAL + unsupported   (  40 reads): strand-coupled    0 ; glued groups of >= 5 reads: 54 reads (AT-rich 0)
+     without AT-rich reads        ( 115 reads): strand-coupled    4 ; glued groups of >= 5 reads: 58 reads (AT-rich 0), 14 reads (AT-rich 0)
+     glued groups now: 144 reads (AT-rich 34, REAL 5, unsupported 10), 58 reads (AT-rich 0, REAL 2, unsupported 0), 14 reads (AT-rich 0, REAL 6, unsupported 0)

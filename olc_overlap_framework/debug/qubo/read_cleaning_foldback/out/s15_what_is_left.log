@@ -1,0 +1,28 @@
+(a) junctions with >= 500 bp on both sides: 346
+      nuclear-like | nuclear-like   212  (61%)
+      mito-like    | nuclear-like   106  (31%)
+      between      | nuclear-like    19  (5%)
+      between      | mito-like        6  (2%)
+      mito-like    | mito-like        3  (1%)
+    2 kb windows of all reads >= 2 kb: mito-like 12.3%, nuclear-like 86.0%, between 1.8%
+    two random pieces would be mito | nuclear in 21% of joins, mito | mito in 2%, nuclear | nuclear in 74%
+    control, random interior points of 3000 reads without a junction: mito | nuclear 0.0%
+    yesterday's reads with a mito-like and a nuclear-like part, not cut as fold-back: 57; the junction test splits 44 of them
+
+(b) D2: strand-coupled reads 662 of 5441 with overlaps
+    without the 96 reads kept as REAL inverted structures: 612
+    without the 32 self-inverted reads that have no support: 639
+    without both: 581
+    overlap >= 2000 bp: coupled 338 of 4102 reads with overlaps; without REAL + unsupported: 0
+    overlap >= 3000 bp: coupled 218 of 3660 reads with overlaps; without REAL + unsupported: 0
+    overlap >= 5000 bp: coupled 186 of 3102 reads with overlaps; without REAL + unsupported: 0
+    overlap >= 8000 bp: coupled 128 of 2597 reads with overlaps; without REAL + unsupported: 0
+    greedy: reads whose removal ends the coupling (largest part first): 60 reads removed, coupled reads left 522
+    kinds of the removed reads: {'cut_at_turn, cut_at_turn': 3, 'self-inverted, no support, cut_at_turn, cut_at_turn': 4, 'REAL inverted structure': 5, 'REAL inverted structure, cut_at_turn': 9, 'cut_at_turn': 21, 'self-inverted, no support': 1, 'cut_at_turn, split_at_junction': 1, 'plain': 12, 'self-inverted, no support, cut_at_turn': 3, 'REAL inverted structure, cut_at_turn, cut_at_turn': 1}
+
+(c) components (* = both strands glued together)
+    D2  collaborator read set: groups of >= 5 reads: 2 with both strands glued together, 5 clean (two separate mirror copies); largest: 4863 reads/79.3 Mb*, 347 reads/5.6 Mb, 21 reads/0.1 Mb*, 6 reads/0.0 Mb, 5 reads/0.0 Mb, 5 reads/0.0 Mb, 5 reads/0.0 Mb
+    D2c contained reads recomputed: groups of >= 5 reads: 2 with both strands glued together, 16 clean (two separate mirror copies); largest: 176 reads/5.7 Mb*, 157 reads/7.6 Mb*, 41 reads/2.1 Mb, 38 reads/1.8 Mb, 34 reads/1.7 Mb, 31 reads/1.3 Mb, 30 reads/1.2 Mb, 26 reads/1.2 Mb
+    D1  collaborator read set: groups of >= 5 reads: 2 with both strands glued together, 3 clean (two separate mirror copies); largest: 5061 reads/85.6 Mb*, 21 reads/0.1 Mb*, 6 reads/0.0 Mb, 5 reads/0.0 Mb, 5 reads/0.0 Mb
+    D1c contained reads recomputed: groups of >= 5 reads: 1 with both strands glued together, 3 clean (two separate mirror copies); largest: 829 reads/33.2 Mb*, 23 reads/0.8 Mb, 11 reads/0.4 Mb, 5 reads/0.2 Mb
+    D1c minus the 263 reads with a junction (deleted, not split): groups of >= 5 reads: 3 with both strands glued together, 25 clean (two separate mirror copies); largest: 119 reads/3.8 Mb*, 52 reads/2.8 Mb*, 35 reads/1.9 Mb, 34 reads/1.6 Mb, 32 reads/1.6 Mb, 31 reads/1.3 Mb, 14 reads/0.5 Mb*, 22 reads/1.1 Mb

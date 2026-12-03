@@ -1,0 +1,59 @@
+fold-back reads, AT-rich (mitochondrial-like)  (n = 2733)
+    straight=0   none            478  17.5%
+    straight=0   same_turn>=1     42  1.5%
+    straight=1   cross_only        1  0.0%
+    straight=1   none            109  4.0%
+    straight=1   same_turn>=1     64  2.3%
+    straight>=2  cross_only       14  0.5%
+    straight>=2  none            300  11.0%
+    straight>=2  same_turn>=1   1725  63.1%
+    => at least one read goes straight on: 2213 (81.0% of all, 98.1% of those reached by any read)
+fold-back reads, others (nuclear-like)  (n = 1211)
+    straight=0   cross_only      103  8.5%
+    straight=0   none            340  28.1%
+    straight=0   same_turn>=1     80  6.6%
+    straight=1   cross_only        3  0.2%
+    straight=1   none             17  1.4%
+    straight=1   same_turn>=1     20  1.7%
+    straight>=2  cross_only       28  2.3%
+    straight>=2  none            542  44.8%
+    straight>=2  same_turn>=1     78  6.4%
+    => at least one read goes straight on: 688 (56.8% of all, 79.0% of those reached by any read)
+fold-back reads in the main component, AT-rich  (n = 732)
+    straight=0   none              1  0.1%
+    straight=0   same_turn>=1     17  2.3%
+    straight=1   cross_only        1  0.1%
+    straight=1   same_turn>=1     22  3.0%
+    straight>=2  cross_only        6  0.8%
+    straight>=2  none             10  1.4%
+    straight>=2  same_turn>=1    675  92.2%
+    => at least one read goes straight on: 714 (97.5% of all, 97.7% of those reached by any read)
+fold-back reads in the main component, others  (n = 324)
+    straight=0   cross_only       81  25.0%
+    straight=0   none             25  7.7%
+    straight=0   same_turn>=1     39  12.0%
+    straight=1   cross_only        2  0.6%
+    straight=1   none              3  0.9%
+    straight=1   same_turn>=1      1  0.3%
+    straight>=2  cross_only       12  3.7%
+    straight>=2  none            121  37.3%
+    straight>=2  same_turn>=1     40  12.3%
+    => at least one read goes straight on: 179 (55.2% of all, 59.9% of those reached by any read)
+CONTROL random interior point, linear main reads, AT-rich  (n = 57)
+    straight=0   cross_only        3  5.3%
+    straight=0   same_turn>=1     11  19.3%
+    straight=1   cross_only        1  1.8%
+    straight=1   same_turn>=1     15  26.3%
+    straight>=2  cross_only        1  1.8%
+    straight>=2  same_turn>=1     26  45.6%
+    => at least one read goes straight on: 43 (75.4% of all, 75.4% of those reached by any read)
+CONTROL random interior point, linear main reads, others  (n = 400)
+    straight=0   cross_only      348  87.0%
+    straight=0   none              2  0.5%
+    straight=0   same_turn>=1      3  0.8%
+    straight=1   cross_only       23  5.8%
+    straight=1   same_turn>=1      2  0.5%
+    straight>=2  cross_only       16  4.0%
+    straight>=2  same_turn>=1      6  1.5%
+    => at least one read goes straight on: 47 (11.8% of all, 11.8% of those reached by any read)
+turning sites (fold-back reads grouped when they turn at the same place): 1251 sites; largest [2491, 29, 27, 25, 15, 12, 12, 11, 10, 8, 8, 8, 6, 5, 5] ; reads in sites of size 1: 1216 , size 2-5: 66 , size > 5: 2662

@@ -1,0 +1,1 @@
+reads >= 2 kb with overlaps: 7215 ; reads with a junction (>= 2 reads stopping on each side): 322 (346 junctions) ; looser setting (>= 1 each side, >= 3 in all): 370 junctions

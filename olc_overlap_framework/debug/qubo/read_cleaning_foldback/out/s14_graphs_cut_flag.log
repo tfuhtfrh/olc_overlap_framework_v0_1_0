@@ -1,0 +1,33 @@
+
+== A0 collaborator graph as it is 
+   reads with overlaps 5955, arcs 59088, adjacent pairs 23925 | DUAL pairs 2690 on 1093 reads | main component 5614 reads, 90736271 bp, own mirror image: True | strand-coupled reads 2769 (largest part 2667)
+
+== A4 delete artefact fold-back reads (real ones stay) [2838 reads deleted]
+   reads with overlaps 4796, arcs 35892, adjacent pairs 17224 | DUAL pairs 11 on 12 reads | main component 4553 reads, 79979265 bp, own mirror image: True | strand-coupled reads 1040 (largest part 1025)
+
+== G1 graph rule: drop the arcs of every dual pair (reads untouched) 
+   reads with overlaps 5699, arcs 44680, adjacent pairs 21235 | DUAL pairs 0 on 0 reads | main component 5379 reads, 90147064 bp, own mirror image: True | strand-coupled reads 2002 (largest part 1982)
+
+== G2 graph rule: flagged fold-back reads are dead ends (reads untouched) 
+   reads with overlaps 5861, arcs 45468, adjacent pairs 21999 | DUAL pairs 24 on 32 reads | main component 5495 reads, 90455927 bp, own mirror image: True | strand-coupled reads 1040 (largest part 1025)
+
+== D1 artefact fold-backs cut at the turn and flagged, real ones kept whole [9627 reads/parts]
+   reads with overlaps 5289, arcs 49782, adjacent pairs 23895 | DUAL pairs 32 on 26 reads | main component 5061 reads, 85626244 bp, own mirror image: True | strand-coupled reads 1930 (largest part 1909)
+   dual pairs by cause: {'a REAL inverted structure in the pair': 27, 'a self-inverted read without support in the pair': 5}
+   what cutting gives back: {'cut reads in the graph': 1249, 'with overlaps at the turn end': 429, 'with overlaps at the other end': 411, 'arcs at turn ends': 4999}
+
+== D1e + the 111 still self-inverted, unsupported reads as dead ends 
+   reads with overlaps 5288, arcs 47148, adjacent pairs 22619 | DUAL pairs 21 on 17 reads | main component 5055 reads, 85581421 bp, own mirror image: True | strand-coupled reads 1460 (largest part 1440)
+
+== D1c same reads, contained reads recomputed (>= 1 kb; <= 1000 bp uncovered) [1659 reads/parts]
+   reads with overlaps 880, arcs 3672, adjacent pairs 1820 | DUAL pairs 11 on 10 reads | main component 829 reads, 33181537 bp, own mirror image: True | strand-coupled reads 107 (largest part 107)
+
+== D2 = D1 + second pass + reads split at "A joined to B" junctions [9833 reads/parts]
+   reads with overlaps 5441, arcs 52690, adjacent pairs 25206 | DUAL pairs 32 on 27 reads | main component 4863 reads, 79302857 bp, own mirror image: True | strand-coupled reads 662 (largest part 641)
+   dual pairs by cause: {'a REAL inverted structure in the pair': 26, 'a self-inverted read without support in the pair': 5, 'neither': 1}
+
+== D2e + the 32 still self-inverted, unsupported reads as dead ends 
+   reads with overlaps 5441, arcs 51552, adjacent pairs 24655 | DUAL pairs 24 on 16 reads | main component 4863 reads, 79302857 bp, own mirror image: True | strand-coupled reads 639 (largest part 618)
+
+== D2c same reads, contained reads recomputed (>= 1 kb; <= 1000 bp uncovered) [1453 reads/parts]
+   reads with overlaps 693, arcs 2560, adjacent pairs 1270 | DUAL pairs 5 on 6 reads | main component 176 reads, 5712006 bp, own mirror image: True | strand-coupled reads 28 (largest part 24)

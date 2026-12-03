@@ -1,0 +1,10 @@
+thresholds (all 13,843 reads kept)                                arcs   pairs dual pairs dual reads pairs w/o fold
+package: overlap >= 1 kb, identity >= 0.92, end tolerance 1000   59088   23925       2690       1093              0
+overlap >= 2 kb                                                  35298   15973       1086        372              0
+overlap >= 3 kb                                                  29842   13708        810        296              0
+overlap >= 5 kb                                                  22342   10346        550        224              0
+identity >= 0.95                                                 39194   17156       1037        679              0
+identity >= 0.97                                                 17684    8253        226        209              0
+end tolerance 300                                                44032   18600       1795        927              0
+end tolerance 100                                                33994   15150       1224        722              0
+overlap >= 3 kb, identity >= 0.95, end tolerance 300             18276    8839        246        168              0

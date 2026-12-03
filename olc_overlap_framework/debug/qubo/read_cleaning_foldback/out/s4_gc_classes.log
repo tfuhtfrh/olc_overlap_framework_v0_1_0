@@ -1,0 +1,11 @@
+GC bins of width 0.05 from 0 (last bin = 0.55+)
+all reads >= 1 kb     : 1 211 1417 1492 387 106 427 5027 1560 211 12 103
+graph reads (13,843)  : 45 431 991 952 497 260 1172 6517 2074 505 116 283
+main component (5,612): 1 95 404 384 137 33 163 3693 619 77 5 1
+dual reads (999)      : 1 86 350 318 98 17 16 106 7 0 0 0
+main: AT-rich (GC<0.27) reads 1037 bases 6337738 | other reads 4575 bases 84384360
+dual reads AT-rich: 861 / 999
+dual pairs by (longer AT-rich, shorter AT-rich): {(False, False): 83, (True, True): 2465, (False, True): 31, (True, False): 15}
+largest SCC: oriented vertices 5332 reads 2666 both faces inside 2666 | AT-rich reads in it 965
+next SCC sizes [42, 20, 15, 15, 12, 10, 10]
+adjacent pairs in main by class (False = GC>=0.27): {(False, False): 16860, (True, True): 6345, (False, True): 291}

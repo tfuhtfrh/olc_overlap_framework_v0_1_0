@@ -1,0 +1,91 @@
+dovetail candidate rows 506667 | containment candidates 1787556
+CHECK rebuild vs collaborator graph: arcs mine 59088, theirs 58960, common 58942
+fold-back reads: 3944 of all 14363 reads >= 500 bp; 2906 of the 13843 reads in the collaborator graph
+
+#### A: on the collaborator graph (its own list of contained reads stays removed)
+
+== A0  collaborator graph as it is
+   removed: {}
+   reads 13843 (5955 with overlaps), arcs 59088, adjacent pairs 23925, DUAL pairs 2690 on 1093 reads
+   main component: 5614 reads (90736271 bp), arcs 57658, reads with both strands in it 5614, dual pairs 2593 on 999 reads, AT-rich 1037, fold-back 1056
+   largest strongly connected part: 2667 reads, 2667 with both faces inside; components with >= 100 reads: 1
+
+== A1  + rule 1 (>= 2 kb)
+   removed: {'rule1_short': 8593}
+   reads 5250 (4461 with overlaps), arcs 41634, adjacent pairs 18472, DUAL pairs 1537 on 475 reads
+   main component: 4334 reads (88698169 bp), arcs 41034, reads with both strands in it 4334, dual pairs 1504 on 458 reads, AT-rich 371, fold-back 599
+   largest strongly connected part: 1790 reads, 1790 with both faces inside; components with >= 100 reads: 1
+
+== A1  + rule 1 (>= 3 kb)
+   removed: {'rule1_short': 9341}
+   reads 4502 (3940 with overlaps), arcs 37624, adjacent pairs 16921, DUAL pairs 1311 on 393 reads
+   main component: 3871 reads (87468666 bp), arcs 37156, reads with both strands in it 3871, dual pairs 1279 on 377 reads, AT-rich 273, fold-back 473
+   largest strongly connected part: 1650 reads, 1650 with both faces inside; components with >= 100 reads: 1
+
+== A1  + rule 1 (>= 5 kb)
+   removed: {'rule1_short': 10126}
+   reads 3717 (3375 with overlaps), arcs 32530, adjacent pairs 14696, DUAL pairs 1100 on 318 reads
+   main component: 3344 reads (85328905 bp), arcs 32140, reads with both strands in it 3344, dual pairs 1070 on 303 reads, AT-rich 218, fold-back 387
+   largest strongly connected part: 1322 reads, 1322 with both faces inside; components with >= 100 reads: 1
+
+== A2  + rules 1, 2 (>= 3 kb; contained, <= 300 bp uncovered)
+   removed: {'rule1_short': 9341, 'rule2_contained': 2814}
+   reads 1688 (1059 with overlaps), arcs 4918, adjacent pairs 2187, DUAL pairs 226 on 139 reads
+   main component: 938 reads (36298534 bp), arcs 4572, reads with both strands in it 938, dual pairs 216 on 124 reads, AT-rich 110, fold-back 218
+   largest strongly connected part: 215 reads, 215 with both faces inside; components with >= 100 reads: 1
+
+== A2  + rules 1, 2 (>= 3 kb; contained, <= 1000 bp uncovered)
+   removed: {'rule1_short': 9341, 'rule2_contained': 3002}
+   reads 1500 (883 with overlaps), arcs 3688, adjacent pairs 1657, DUAL pairs 157 on 94 reads
+   main component: 730 reads (30991644 bp), arcs 3284, reads with both strands in it 730, dual pairs 151 on 83 reads, AT-rich 79, fold-back 166
+   largest strongly connected part: 145 reads, 145 with both faces inside; components with >= 100 reads: 1
+
+== A3  + rules 1, 2, 3 (>= 3 kb; contained 300; overlap >= 2 kb, identity >= 0.92, end tolerance 1000)
+   removed: {'rule1_short': 9341, 'rule2_contained': 2814}
+   reads 1688 (1005 with overlaps), arcs 4446, adjacent pairs 1993, DUAL pairs 192 on 116 reads
+   main component: 821 reads (32787191 bp), arcs 3900, reads with both strands in it 821, dual pairs 180 on 98 reads, AT-rich 101, fold-back 188
+   largest strongly connected part: 81 reads, 81 with both faces inside; components with >= 100 reads: 1
+
+== A3s + rules 1, 2, 3 strict (>= 5 kb; contained 1000; overlap >= 3 kb, identity >= 0.95, end tolerance 300)
+   removed: {'rule1_short': 10126, 'rule2_contained': 2436}
+   reads 1281 (662 with overlaps), arcs 2046, adjacent pairs 984, DUAL pairs 36 on 35 reads
+   main component: 73 reads (2796666 bp), arcs 486, reads with both strands in it 73, dual pairs 31 on 25 reads, AT-rich 57, fold-back 56
+   largest strongly connected part: 13 reads, 13 with both faces inside; components with >= 100 reads: 0
+
+== A4  rule 0 only (drop fold-back reads)
+   removed: {'rule0_foldback': 2906}
+   reads 10937 (4716 with overlaps), arcs 34194, adjacent pairs 16421, DUAL pairs 0 on 0 reads
+   main component: 4458 reads (77785002 bp), arcs 33612, reads with both strands in it 4458, dual pairs 0 on 0 reads, AT-rich 239, fold-back 0
+   largest strongly connected part: 642 reads, 642 with both faces inside; components with >= 100 reads: 1
+
+== A5  rules 0, 1, 2, 3 (as A3 plus rule 0)
+   removed: {'rule0_foldback': 2906, 'rule1_short': 7028, 'rule2_contained': 2613}
+   reads 1296 (800 with overlaps), arcs 2700, adjacent pairs 1349, DUAL pairs 0 on 0 reads
+   main component: 630 reads (26212633 bp), arcs 2192, reads with both strands in it 630, dual pairs 0 on 0 reads, AT-rich 10, fold-back 0
+   largest strongly connected part: 81 reads, 81 with both faces inside; components with >= 100 reads: 1
+
+#### B: from all reads >= 500 bp; containment decided by rule 2 only (the collaborator list is not used)
+
+== B1  rules 1, 2, 3 (>= 3 kb; contained 300; overlap >= 2 kb, 0.92, 1000)
+   removed: {'rule1_short': 7536, 'rule2_contained': 4928}
+   reads 1899 (1212 with overlaps), arcs 8248, adjacent pairs 3728, DUAL pairs 353 on 210 reads
+   main component: 1085 reads (38789699 bp), arcs 7912, reads with both strands in it 1085, dual pairs 349 on 203 reads, AT-rich 188, fold-back 275
+   largest strongly connected part: 319 reads, 319 with both faces inside; components with >= 100 reads: 1
+
+== B1p rules 1, 2, 3 at the package thresholds (>= 1 kb; contained 1000; overlap >= 1 kb, 0.92, 1000)
+   removed: {'rule1_short': 3409, 'rule2_contained': 8991}
+   reads 1963 (1050 with overlaps), arcs 6062, adjacent pairs 2770, DUAL pairs 232 on 152 reads
+   main component: 1000 reads (38587207 bp), arcs 5972, reads with both strands in it 1000, dual pairs 231 on 150 reads, AT-rich 127, fold-back 252
+   largest strongly connected part: 238 reads, 238 with both faces inside; components with >= 100 reads: 1
+
+== B2  rule 0 (drop) first, then rules 1, 2, 3 as B1
+   removed: {'rule0_foldback': 3944, 'rule1_short': 4905, 'rule2_contained': 4091}
+   reads 1423 (938 with overlaps), arcs 4206, adjacent pairs 2080, DUAL pairs 16 on 17 reads
+   main component: 854 reads (32121344 bp), arcs 3962, reads with both strands in it 854, dual pairs 16 on 17 reads, AT-rich 77, fold-back 0
+   largest strongly connected part: 162 reads, 162 with both faces inside; components with >= 100 reads: 1
+
+== B2p rule 0 (drop) first, then package thresholds as B1p
+   removed: {'rule0_foldback': 3944, 'rule1_short': 2272, 'rule2_contained': 6682}
+   reads 1465 (817 with overlaps), arcs 3320, adjacent pairs 1639, DUAL pairs 18 on 19 reads
+   main component: 731 reads (29823054 bp), arcs 3076, reads with both strands in it 731, dual pairs 18 on 19 reads, AT-rich 49, fold-back 0
+   largest strongly connected part: 148 reads, 148 with both faces inside; components with >= 100 reads: 1

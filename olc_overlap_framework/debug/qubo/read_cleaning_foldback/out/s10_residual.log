@@ -1,0 +1,6 @@
+C2 main: reads 921 | largest strongly connected part: reads 137
+  whole main component     AT-rich 94, cut fold-back reads 81, inverted repeat with spacer 14, GC-switch 53, coverage-gap 147
+  strongly connected part  AT-rich 35, cut fold-back reads 17, inverted repeat with spacer 3, GC-switch 7, coverage-gap 6
+  without inverted repeat with spacer        ( 14 reads): reads with both faces in one strongly connected part: 60 ; largest component has both strands of 896 reads
+  without + GC-switch + coverage-gap reads   (209 reads): reads with both faces in one strongly connected part: 0 ; largest component has both strands of 316 reads
+  without + AT-rich reads                    (286 reads): reads with both faces in one strongly connected part: 0 ; largest component has both strands of 316 reads

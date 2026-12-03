@@ -1,0 +1,21 @@
+rows 4084234 reads with any hit 14100
+reads >= 500 bp with a self reverse-complement alignment >= 500 bp: 3966 {'foldback': 3944, 'inverted_repeat_with_spacer': 22}
+  all reads >= 1 kb                  reads  10825  fold-back  2807 (25.9%)  inverted repeat with spacer   22
+    AT-rich (GC < 0.27)              reads   3548  fold-back  1954 (55.1%)  inverted repeat with spacer    3
+    others                           reads   7277  fold-back   853 (11.7%)  inverted repeat with spacer   19
+  main component                     reads   5612  fold-back  1056 (18.8%)  inverted repeat with spacer   16
+    AT-rich                          reads   1037  fold-back   732 (70.6%)  inverted repeat with spacer    1
+    others                           reads   4575  fold-back   324 (7.1%)  inverted repeat with spacer   15
+  dual-orientation reads             reads    999  fold-back   697 (69.8%)  inverted repeat with spacer    1
+  main, not dual                     reads   4613  fold-back   359 (7.8%)  inverted repeat with spacer   15
+fold-back reads: fraction of the read inside the palindrome [0.007, 0.886, 0.957, 0.986, 1.0] | arm length [250, 426, 732, 1723, 85216] | arm identity [0.6587, 0.8887, 0.9266, 0.9492, 0.9921]
+  centre position / read length [0.04, 0.49, 0.5, 0.5, 0.99]
+turning point of the fold-back reads, judged by the other reads:
+   crossed by >=2 reads                 2126
+   not crossed, >=2 reads run past      1144
+   no other read reaches the turn       486
+   not crossed, 1 read runs past        156
+   crossed by 1 read                    32
+  same, main component only: {'crossed': 896, 'run past': 135, 'nothing': 25}
+  control, random interior point of 800 main reads without self-inversion: {'crossed': 796, 'run past': 3, 'nothing': 1}
+dual pairs: {'one read self-inverted': 823, 'both reads self-inverted': 1771}
