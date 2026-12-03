@@ -62,7 +62,7 @@ QUBO 一侧需要表达的就是：边变量的线性项 w，起点/终点指示
 
 ## 运行
 
-依赖：Python 3.13，networkx 3.7，scipy 1.18（HiGHS），numpy。
+依赖：Python 3.13，networkx 3.7，scipy 1.18（HiGHS），numpy。确切版本在 `requirements.txt`，用 `pip install -r requirements.txt` 装。
 
 ```bash
 python pipeline.py graph.graphml outdir [--theta T] [--lam L] [--start V] [--end V]

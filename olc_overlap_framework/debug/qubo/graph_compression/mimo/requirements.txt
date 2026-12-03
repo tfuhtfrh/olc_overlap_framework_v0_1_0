@@ -1,0 +1,4 @@
+# Python 3.13 (tested with 3.13.18).  scipy brings its own HiGHS (1.12.0), no other solver is needed.
+networkx==3.7
+numpy==2.5.5
+scipy==1.18.1
