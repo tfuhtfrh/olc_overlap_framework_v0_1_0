@@ -59,6 +59,11 @@ $R check_walks.py $G --weight zero --lam 1 --compressed out/mainA_greedy_min.com
 这个仓库是公开的。不放进来的东西：数据文件、含全部 read 名的压缩图和朝向标签、合作者程序的名字和代码、机器上的路径、个人信息。
 推送前用共享文件夹里的扫描脚本把本目录查一遍（用法见那边的说明）。提交信息里不写模型名；没有被要求时不开 PR。
 
+## 这份说明验证过（2026-12-03）
+
+从 GitHub 重新克隆这个分支，按 `requirements.txt` 新建环境：上面两条快速测试都是 0 个失败，`dev_scratch/complex144_dev/c144_single_strandmode.py` 能直接跑。
+再用共享文件夹里的图和解压出来的缓存跑 `check_walks.py`（目标 B，抽样 300）：0 个失败，压缩图规模（9,242 个节点、52,631 条边）和 `cbs1190/results/mainB_sa.stats.json` 一致。
+
 ## 做到哪了（2026-12-03）
 
 做完的：
