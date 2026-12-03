@@ -277,6 +277,13 @@ B −2.8、−1.4；C +2.8（+3.1）、+2.3（+4.1）。20 kb 的 read 值 16.6 
 
 环境：Python 3.13，mappy 2.31，ortools 9.15，networkx 3.7，numpy 2.5。
 
+换了机器之后接着做：
+
+1. 检出本分支，按下面的方法取求解原型。
+2. 从项目共享文件夹的 `objective-design/` 把 `data/` 和 `results/` 里的大文件拷到本目录的同名位置，用那里的 `SHA256SUMS.txt` 核对。
+   拿不到的话，`graph.json`、`aln.pkl`、`truth.paf` 可以按第 8 节的脚本从输入重新生成（两组各约 35 分钟），输入本身只能从那个文件夹取。
+3. φX174 和 complex144 的试验只需要仓库里的 `test_data/`，不需要第 2 步。
+
 求解用的是双向图压缩原型里的包装（`bidirected.py`、`bi_pipeline.py`、`bi_solve.py`），在分支
 `claude/project-thread-tvb3r0` 的 `olc_overlap_framework/debug/qubo/graph_compression/bidirected/`：
 
