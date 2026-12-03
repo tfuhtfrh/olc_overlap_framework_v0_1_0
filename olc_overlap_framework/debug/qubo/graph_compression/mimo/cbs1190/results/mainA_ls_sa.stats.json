@@ -1,0 +1,40 @@
+{
+ "nodes": 9296,
+ "virtual_start": 250,
+ "virtual_end": 250,
+ "edges": 52634,
+ "edges_via_hidden": 1554,
+ "conflicting_slot_pairs": 922,
+ "pair_corrections": 786,
+ "forbidden_pairs": 76,
+ "pairs_between_mirror_components": 696,
+ "exclusive_pairs": 6042,
+ "mode": "two_strand",
+ "original_vertices": 11224,
+ "original_edges": 57530,
+ "hidden": 2428,
+ "visible": 8796,
+ "symmetric_vertices": 11224,
+ "reads_with_both_faces": 604,
+ "orientation": {
+  "method": "given"
+ },
+ "forced_visible_shared_read": 0,
+ "hidden_components": 250,
+ "mirror_pairs": 125,
+ "largest_hidden_component": 86,
+ "choice": {
+  "fvs": "greedy",
+  "strategy": "min"
+ },
+ "seconds_compress": 31.4,
+ "options": {
+  "obj": "A",
+  "fvs": "greedy",
+  "strategies": "min",
+  "max_cut": "150",
+  "labels": "label_ls.json",
+  "size_aware": "1",
+  "save": "0"
+ }
+}

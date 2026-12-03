@@ -1,0 +1,43 @@
+[   2.2s] orientation: {'reads': 5612, 'constraints': 26090, 'method': 'greedy', 'reads_with_both_faces': 668}
+[   7.2s]   shrink: 500 steps, 9 pieces waiting, 266 accepted, 4199 candidates left
+[  11.1s]   shrink: 1000 steps, 3 pieces waiting, 576 accepted, 3408 candidates left
+[  14.6s]   shrink: 1500 steps, 4 pieces waiting, 851 accepted, 2815 candidates left
+[  17.1s]   size-aware: 134 pieces kept after shrinking, 1182 hidden
+[  17.1s]   re-hide pass 1: 1182 hidden, 3762 to try
+[  33.6s]   re-hide pass 2: 1224 hidden, 3720 to try
+[  34.3s]   re-hide pass 3: 1240 hidden, 3704 to try
+[  34.4s]   re-hide pass 4: 1245 hidden, 3699 to try
+[  34.5s] trial fvs=greedy strategy=in: 2490 vertices hidden, 8734 visible
+[  34.8s]   shrink: 500 steps, 22 pieces waiting, 263 accepted, 4185 candidates left
+[  36.7s]   shrink: 1000 steps, 19 pieces waiting, 522 accepted, 3519 candidates left
+[  38.3s]   shrink: 1500 steps, 3 pieces waiting, 843 accepted, 2817 candidates left
+[  41.1s]   size-aware: 118 pieces kept after shrinking, 1044 hidden
+[  41.1s]   re-hide pass 1: 1044 hidden, 3900 to try
+[  58.1s]   re-hide pass 2: 1094 hidden, 3850 to try
+[  61.1s]   re-hide pass 3: 1110 hidden, 3834 to try
+[  63.1s]   re-hide pass 4: 1116 hidden, 3828 to try
+[  63.2s] trial fvs=greedy strategy=out: 2232 vertices hidden, 8992 visible
+[  63.9s]   shrink: 500 steps, 9 pieces waiting, 266 accepted, 4199 candidates left
+[  67.8s]   shrink: 1000 steps, 3 pieces waiting, 572 accepted, 3407 candidates left
+[  71.4s]   shrink: 1500 steps, 2 pieces waiting, 855 accepted, 2819 candidates left
+[  73.8s]   size-aware: 128 pieces kept after shrinking, 1159 hidden
+[  73.8s]   re-hide pass 1: 1159 hidden, 3785 to try
+[  91.1s]   re-hide pass 2: 1199 hidden, 3745 to try
+[  91.8s]   re-hide pass 3: 1213 hidden, 3731 to try
+[  91.9s]   re-hide pass 4: 1218 hidden, 3726 to try
+[  91.9s] trial fvs=greedy strategy=min: 2436 vertices hidden, 8788 visible
+[  94.1s]   shrink: 500 steps, 5 pieces waiting, 241 accepted, 4313 candidates left
+[  96.7s]   shrink: 1000 steps, 2 pieces waiting, 536 accepted, 3520 candidates left
+[ 106.5s]   shrink: 1500 steps, 4 pieces waiting, 771 accepted, 3008 candidates left
+[ 113.7s]   shrink: 2000 steps, 2 pieces waiting, 986 accepted, 2620 candidates left
+[ 116.5s]   size-aware: 123 pieces kept after shrinking, 835 hidden
+[ 116.5s]   re-hide pass 1: 835 hidden, 4109 to try
+[ 133.0s]   re-hide pass 2: 873 hidden, 4071 to try
+[ 133.8s]   re-hide pass 3: 890 hidden, 4054 to try
+[ 134.1s]   re-hide pass 4: 894 hidden, 4050 to try
+[ 134.2s]   re-hide pass 5: 896 hidden, 4048 to try
+[ 134.2s]   re-hide pass 6: 899 hidden, 4045 to try
+[ 134.2s]   re-hide pass 7: 900 hidden, 4044 to try
+[ 134.3s] trial fvs=greedy strategy=cut: 1800 vertices hidden, 9424 visible
+[ 135.1s] built: 9242 nodes, 52605 edges, 794 pair terms
+{"nodes": 9242, "virtual_start": 254, "virtual_end": 254, "edges": 52605, "edges_via_hidden": 1611, "conflicting_slot_pairs": 860, "pair_corrections": 788, "forbidden_pairs": 86, "pairs_between_mirror_components": 668, "exclusive_pairs": 6192, "mode": "two_strand", "original_vertices": 11224, "original_edges": 57530, "hidden": 2490, "visible": 8734, "symmetric_vertices": 11224, "reads_with_both_faces": 668, "orientation": {"reads": 5612, "constraints": 26090, "method": "greedy", "reads_with_both_faces": 668}, "forced_visible_shared_read": 0, "hidden_components": 254, "mirror_pairs": 127, "largest_hidden_component": 90, "choice": {"fvs": "greedy", "strategy": "in"}, "seconds_compress": 135.1, "options": {"obj": "A", "fvs": "greedy,min", "strategies": "in,out,min,cut", "max_cut": "150", "labels": "", "size_aware": "1", "save": "0"}}

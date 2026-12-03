@@ -1,0 +1,9 @@
+reads 5612 constraints 26090 read pairs with both a same-strand and an opposite-strand overlap 2594
+spanning forest: contradictions 4789
+after flips: contradictions 3880 0.0s
+vertex cover 608 status 0 1.0s
+after give-back 604
+ restart 0 contradictions 4577 both-face reads 883
+ restart 1 contradictions 4350 both-face reads 808
+ restart 2 contradictions 4347 both-face reads 815
+best 604 degree of those reads: median 17 max 135 all reads median 6

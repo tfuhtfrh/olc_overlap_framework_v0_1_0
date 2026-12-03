@@ -1,0 +1,6 @@
+reads 5612 read pairs 23496 pairs overlapping in both relative orientations 2594
+reads in at least one such pair 999 ; of the 604 both-face reads: 456
+both-face reads 604 neighbours median 13.0 share of neighbours overlapped in both orientations: median 0.50, >=0.5 for 303, >=0.9 for 117, 0 for 148 median identity 0.9549 median aln_span 1950
+other reads 5008 neighbours median 5.0 share of neighbours overlapped in both orientations: median 0.00, >=0.5 for 196, >=0.9 for 101, 0 for 4465 median identity 0.9649 median aln_span 3638
+both-face reads without any double pair (pure same/opposite mix) 148
+graph of double pairs: 999 reads, 2594 pairs, components 51 largest [827, 9, 8, 8, 6, 6, 6, 5]

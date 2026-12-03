@@ -1,0 +1,14 @@
+load 11224 57530 2.2s
+symmetric vertices 11224 0.3s
+orientation (default) {'reads': 5612, 'constraints': 26090, 'method': 'greedy', 'reads_with_both_faces': 668} 2.3s
+edges joining the two sides 11454
+side-0 graph 4944 15757
+side-0 SCC sizes [128, 15, 15, 11, 10, 9, 8, 8] nontrivial 232
+greedy FVS 373 2.5s
+hidden candidates 4571 pieces 396 sizes [3976, 124, 43, 6, 5, 4, 3, 3, 3, 3]
+ piece 3976 entries 859 exits 946
+ piece 124 entries 7 exits 6
+ piece 43 entries 12 exits 14
+ piece 6 entries 16 exits 9
+ piece 5 entries 2 exits 3
+out-degree histogram [(0, 1245), (1, 1946), (2, 1639), (3, 1299), (4, 1099), (5, 813), (6, 680), (7, 503), (8, 380), (9, 262), (10, 185), (11, 144), (12, 117), (13, 94), (14, 65)] max 138

@@ -1,0 +1,3 @@
+orientation (MILP) {'reads': 5612, 'constraints': 26090, 'method': 'milp_time_limit', 'reads_with_both_faces': 2762} 301.3s
+edges joining the two sides 28768
+done

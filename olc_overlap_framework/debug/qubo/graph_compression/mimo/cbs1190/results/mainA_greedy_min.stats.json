@@ -1,0 +1,34 @@
+{
+ "nodes": 9078,
+ "virtual_start": 1824,
+ "virtual_end": 1824,
+ "edges": 54884,
+ "edges_via_hidden": 16246,
+ "conflicting_slot_pairs": 317140,
+ "pair_corrections": 310460,
+ "forbidden_pairs": 247574,
+ "pairs_between_mirror_components": 310549,
+ "exclusive_pairs": 627594,
+ "mode": "two_strand",
+ "original_vertices": 11224,
+ "original_edges": 57530,
+ "hidden": 5794,
+ "visible": 5430,
+ "symmetric_vertices": 11224,
+ "reads_with_both_faces": 668,
+ "orientation": {
+  "reads": 5612,
+  "constraints": 26090,
+  "method": "greedy",
+  "reads_with_both_faces": 668
+ },
+ "forced_visible_shared_read": 0,
+ "hidden_components": 1824,
+ "mirror_pairs": 912,
+ "largest_hidden_component": 182,
+ "choice": {
+  "fvs": "greedy",
+  "strategy": "min"
+ },
+ "seconds_compress": 68.9
+}

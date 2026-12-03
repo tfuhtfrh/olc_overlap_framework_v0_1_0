@@ -1,0 +1,10 @@
+one strand without the 668 two-face reads: 4944 vertices, 15757 edges, 275 weak components, largest 4445
+[   0.0s] orientation: {}
+[   2.5s]   shrink: 500 steps, 0 pieces waiting, 449 accepted, 4324 candidates left
+[   4.4s]   shrink: 1000 steps, 3 pieces waiting, 812 accepted, 3606 candidates left
+[   4.4s]   re-hide pass 1: 3603 hidden, 1341 to try
+[  14.2s]   re-hide pass 2: 4299 hidden, 645 to try
+[  19.8s]   re-hide pass 3: 4306 hidden, 638 to try
+[  21.5s] trial fvs=greedy strategy=min: 4306 vertices hidden, 638 visible
+[  61.0s] built: 1590 nodes, 6249 edges, 1946 pair terms
+{"nodes": 1590, "virtual_start": 476, "virtual_end": 476, "edges": 6249, "edges_via_hidden": 4329, "conflicting_slot_pairs": 2149, "pair_corrections": 1856, "forbidden_pairs": 435, "pairs_between_mirror_components": 0, "exclusive_pairs": 251286, "mode": "two_strand", "original_vertices": 4944, "original_edges": 15757, "hidden": 4306, "visible": 638, "symmetric_vertices": 0, "reads_with_both_faces": 0, "orientation": {}, "forced_visible_shared_read": 0, "hidden_components": 476, "mirror_pairs": 0, "largest_hidden_component": 974, "choice": {"fvs": "greedy", "strategy": "min"}, "seconds_compress": 61.1}

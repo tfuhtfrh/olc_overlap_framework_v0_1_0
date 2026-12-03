@@ -1,0 +1,12 @@
+[   3.3s] orientation: {'reads': 5612, 'constraints': 26090, 'method': 'greedy', 'reads_with_both_faces': 668}
+[   7.1s]   shrink: 500 steps, 9 pieces waiting, 266 accepted, 4199 candidates left
+[  10.7s]   shrink: 1000 steps, 3 pieces waiting, 576 accepted, 3408 candidates left
+[  14.6s]   shrink: 1500 steps, 4 pieces waiting, 851 accepted, 2815 candidates left
+[  17.0s]   size-aware: 134 pieces kept after shrinking, 1182 hidden
+[  17.0s]   re-hide pass 1: 1182 hidden, 3762 to try
+[  37.3s]   re-hide pass 2: 1224 hidden, 3720 to try
+[  37.9s]   re-hide pass 3: 1240 hidden, 3704 to try
+[  38.2s]   re-hide pass 4: 1245 hidden, 3699 to try
+[  38.3s] trial fvs=greedy strategy=in: 2490 vertices hidden, 8734 visible
+[  39.3s] built: 9242 nodes, 52631 edges, 742 pair terms
+{"nodes": 9242, "virtual_start": 254, "virtual_end": 254, "edges": 52631, "edges_via_hidden": 1597, "conflicting_slot_pairs": 860, "pair_corrections": 742, "forbidden_pairs": 86, "pairs_between_mirror_components": 612, "exclusive_pairs": 6096, "mode": "two_strand", "original_vertices": 11224, "original_edges": 57530, "hidden": 2490, "visible": 8734, "symmetric_vertices": 11224, "reads_with_both_faces": 668, "orientation": {"reads": 5612, "constraints": 26090, "method": "greedy", "reads_with_both_faces": 668}, "forced_visible_shared_read": 0, "hidden_components": 254, "mirror_pairs": 127, "largest_hidden_component": 90, "choice": {"fvs": "greedy", "strategy": "in"}, "seconds_compress": 39.4, "options": {"obj": "B", "fvs": "greedy", "strategies": "in", "max_cut": "150", "labels": "", "size_aware": "1", "save": "1"}}

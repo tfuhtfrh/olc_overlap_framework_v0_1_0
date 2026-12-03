@@ -1,0 +1,4 @@
+compressed graph: 9242 nodes, 52631 edges, 742 pair terms (0.3s)
+compressed -> original {"paths": 3000, "with_hidden_block": 777, "with_pair_term": 3, "failures": 0, "longest": 73}
+original -> compressed {"paths": 3000, "with_hidden_block": 1132, "with_pair_term": 3, "strictly_better": 1000, "failures": 0, "longest": 90}
+pair terms {"pairs_sampled": 656, "pairs_tested": 131, "with_correction_below_zero": 131, "failures": 0}

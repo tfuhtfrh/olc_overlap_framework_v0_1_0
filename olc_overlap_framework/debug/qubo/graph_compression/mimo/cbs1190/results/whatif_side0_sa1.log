@@ -1,0 +1,15 @@
+one strand without the 668 two-face reads: 4944 vertices, 15757 edges, 275 weak components, largest 4445
+[   0.0s] orientation: {}
+[   3.3s]   shrink: 500 steps, 0 pieces waiting, 449 accepted, 4324 candidates left
+[   5.0s]   shrink: 1000 steps, 3 pieces waiting, 812 accepted, 3606 candidates left
+[   5.0s]   size-aware: 126 pieces kept after shrinking, 2836 hidden
+[   5.0s]   re-hide pass 1: 2836 hidden, 2108 to try
+[   9.2s]   re-hide pass 2: 3041 hidden, 1903 to try
+[  13.8s]   re-hide pass 3: 3164 hidden, 1780 to try
+[  19.0s]   re-hide pass 4: 3208 hidden, 1736 to try
+[  24.7s]   re-hide pass 5: 3228 hidden, 1716 to try
+[  30.4s]   re-hide pass 6: 3246 hidden, 1698 to try
+[  34.0s]   re-hide pass 7: 3251 hidden, 1693 to try
+[  35.7s] trial fvs=greedy strategy=min: 3251 vertices hidden, 1693 visible
+[  36.4s] built: 1823 nodes, 7140 edges, 263 pair terms
+{"nodes": 1823, "virtual_start": 65, "virtual_end": 65, "edges": 7140, "edges_via_hidden": 1341, "conflicting_slot_pairs": 280, "pair_corrections": 260, "forbidden_pairs": 30, "pairs_between_mirror_components": 0, "exclusive_pairs": 5702, "mode": "two_strand", "original_vertices": 4944, "original_edges": 15757, "hidden": 3251, "visible": 1693, "symmetric_vertices": 0, "reads_with_both_faces": 0, "orientation": {}, "forced_visible_shared_read": 0, "hidden_components": 65, "mirror_pairs": 0, "largest_hidden_component": 814, "choice": {"fvs": "greedy", "strategy": "min"}, "seconds_compress": 36.4}

@@ -1,0 +1,59 @@
+{
+ "compressed_to_original": {
+  "paths": 3000,
+  "with_hidden_block": 2692,
+  "with_pair_term": 21,
+  "failures": 0,
+  "longest": 36
+ },
+ "original_to_compressed": {
+  "paths": 3000,
+  "with_hidden_block": 2578,
+  "with_pair_term": 36,
+  "strictly_better": 1585,
+  "failures": 0,
+  "longest": 90
+ },
+ "pair_terms": {
+  "pairs_sampled": 3000,
+  "pairs_tested": 1321,
+  "with_correction_below_zero": 1303,
+  "failures": 0
+ },
+ "stats": {
+  "nodes": 9078,
+  "virtual_start": 1824,
+  "virtual_end": 1824,
+  "edges": 54884,
+  "edges_via_hidden": 16246,
+  "conflicting_slot_pairs": 317140,
+  "pair_corrections": 310460,
+  "forbidden_pairs": 247574,
+  "pairs_between_mirror_components": 310549,
+  "exclusive_pairs": 627594,
+  "mode": "two_strand",
+  "original_vertices": 11224,
+  "original_edges": 57530,
+  "hidden": 5794,
+  "visible": 5430,
+  "symmetric_vertices": 11224,
+  "reads_with_both_faces": 668,
+  "orientation": {
+   "reads": 5612,
+   "constraints": 26090,
+   "method": "greedy",
+   "reads_with_both_faces": 668
+  },
+  "forced_visible_shared_read": 0,
+  "hidden_components": 1824,
+  "mirror_pairs": 912,
+  "largest_hidden_component": 182,
+  "choice": {
+   "fvs": "greedy",
+   "strategy": "min"
+  },
+  "seconds_compress": 68.9
+ },
+ "n": 3000,
+ "seed": 1
+}
