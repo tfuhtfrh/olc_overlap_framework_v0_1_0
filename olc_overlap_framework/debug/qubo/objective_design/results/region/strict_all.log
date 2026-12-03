@@ -1,0 +1,7 @@
+arcs: consistent 197249, clearly wrong 50622, left out (unplaced or near miss) 1319
+2eps 2.992e-04, delta 8.977e-04, k 1543
+  overlap length               AUC 0.466 | read ends with both a consistent and a clearly wrong arc: best arc is consistent at 2079 of 3630 (57.3%)
+  M - 49*(all differences)     AUC 0.626 | read ends with both a consistent and a clearly wrong arc: best arc is consistent at 2930 of 3630 (80.7%)
+  identity (all differences)   AUC 0.669 | read ends with both a consistent and a clearly wrong arc: best arc is consistent at 3030 of 3630 (83.5%)
+  new score, unvoted           AUC 0.792 | read ends with both a consistent and a clearly wrong arc: best arc is consistent at 3317 of 3630 (91.4%)
+  new score, voted             AUC 0.850 | read ends with both a consistent and a clearly wrong arc: best arc is consistent at 3393 of 3630 (93.5%)

@@ -1,0 +1,4 @@
+{"k": 199.0, "beta": 0.9233, "optimum": 3054305.6, "proven": true, "gap_vs_ref": 824.3, "reads": 144, "ref_adjacent": 140, "cross": 3, "check": "ok"}
+   segments: 49'..25' | 22..24 | 21'..0' | 50..143
+{"k": 499.0, "beta": 0.8108, "optimum": 2688431.0, "proven": true, "gap_vs_ref": 2059.0, "reads": 144, "ref_adjacent": 140, "cross": 3, "check": "ok"}
+   segments: 143'..50' | 0..21 | 24'..22' | 25..49

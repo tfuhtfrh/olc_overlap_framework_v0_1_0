@@ -1,0 +1,11 @@
+targets 0/4664 edges 100 missing 0  1s
+targets 500/4664 edges 33303 missing 291  440s
+targets 1000/4664 edges 56361 missing 499  1070s
+targets 1500/4664 edges 75331 missing 670  1261s
+targets 2000/4664 edges 90711 missing 771  1484s
+targets 2500/4664 edges 102708 missing 863  1734s
+targets 3000/4664 edges 111824 missing 961  1871s
+targets 3500/4664 edges 118431 missing 1016  1945s
+targets 4000/4664 edges 122591 missing 1077  2018s
+targets 4500/4664 edges 124418 missing 1118  2051s
+done: edges 124595 aligned, 1128 without a hit at the expected ends, 2055s

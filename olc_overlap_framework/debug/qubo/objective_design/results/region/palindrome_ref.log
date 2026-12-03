@@ -1,0 +1,43 @@
+self reverse complement, preset asm5
+  rc of 397.7-400.0 kb aligns to 170.0-172.2 kb: 2272 bp, substitutions 31, indels 6
+  rc of 395.7-396.9 kb aligns to 173.5-174.6 kb: 1125 bp, substitutions 26, indels 3
+  rc of 394.2-395.7 kb aligns to 174.9-176.6 kb: 1581 bp, substitutions 29, indels 4
+  rc of 393.0-393.7 kb aligns to 176.6-177.2 kb: 686 bp, substitutions 10, indels 3
+  rc of 391.3-392.5 kb aligns to 177.4-178.7 kb: 1206 bp, substitutions 21, indels 4
+  rc of 390.9-391.7 kb aligns to 178.7-179.5 kb: 871 bp, substitutions 10, indels 4
+  rc of 388.5-389.7 kb aligns to 181.0-182.3 kb: 1221 bp, substitutions 16, indels 6
+  rc of 387.6-388.2 kb aligns to 182.3-182.9 kb: 571 bp, substitutions 8, indels 2
+  rc of 385.0-387.1 kb aligns to 184.2-186.3 kb: 2102 bp, substitutions 27, indels 5
+  rc of 383.4-384.7 kb aligns to 186.3-187.5 kb: 1296 bp, substitutions 14, indels 4
+  rc of 289.9-383.3 kb aligns to 187.5-281.1 kb: 93431 bp, substitutions 81, indels 25
+  rc of 186.3-281.2 kb aligns to 289.7-384.4 kb: 94833 bp, substitutions 99, indels 30
+  rc of 184.2-186.3 kb aligns to 385.0-387.1 kb: 2083 bp, substitutions 27, indels 5
+  rc of 180.4-183.5 kb aligns to 387.1-389.9 kb: 3052 bp, substitutions 50, indels 13
+  rc of 178.7-179.7 kb aligns to 390.6-391.8 kb: 1000 bp, substitutions 18, indels 6
+  rc of 177.6-178.2 kb aligns to 391.8-392.4 kb: 579 bp, substitutions 9, indels 2
+  rc of 176.6-177.2 kb aligns to 392.9-393.6 kb: 591 bp, substitutions 10, indels 3
+  rc of 175.0-176.6 kb aligns to 394.1-395.7 kb: 1668 bp, substitutions 32, indels 4
+  rc of 173.6-174.8 kb aligns to 395.7-396.8 kb: 1216 bp, substitutions 21, indels 4
+  rc of 172.3-173.3 kb aligns to 396.7-397.6 kb: 945 bp, substitutions 18, indels 2
+  rc of 170.0-171.5 kb aligns to 398.6-400.0 kb: 1427 bp, substitutions 21, indels 5
+self reverse complement, preset asm20
+  rc of 289.6-400.0 kb aligns to 170.0-281.2 kb: 110447 bp, substitutions 839, indels 189
+  rc of 170.0-281.3 kb aligns to 286.0-400.0 kb: 111314 bp, substitutions 854, indels 185
+arms: left 187.5-281.1 kb against the mirror of right 289.9-383.3 kb; differences 106
+differences with left-arm position 200-281 kb (left kb, right kb, type):
+   201.76  369.17  sub
+   202.42  368.50  indel1
+   215.82  355.11  sub
+   217.17  353.75  sub
+   217.22  353.70  indel29
+   217.95  353.01  indel3
+   218.02  352.93  indel29
+   218.06  352.87  indel3
+   218.27  352.65  indel25
+   218.32  352.63  sub
+   219.24  351.70  indel23
+   238.23  332.74  sub
+   238.32  332.64  sub
+   238.99  331.97  sub
+   242.23  328.74  indel1
+reads 5075, longest [30192, 30224, 31859, 32311, 37427], median 17241

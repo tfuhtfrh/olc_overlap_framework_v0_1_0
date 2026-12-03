@@ -1,0 +1,14 @@
+island complex144 174-393 kb: 339 reads, 19822 arcs (10830 reference-consistent)
+unvoted: reference-consistent layout 96 reads, F = 1215.2
+  reference-consistent layout: contig 217147 bp from 96 reads
+    contig 0-217147 (100.0%) on reference 1239531-1456593 (complex144 174.3-391.4 kb) strand +1 primary=True: substitutions 4, 1-bp indels 227, longer indels 11 (total 120 bp, largest 90)
+  CP-SAT 151s proven=False: 115 reads, joins consistent with reference positions 74 of 114, F - F(reference-consistent) = +196.6
+  solved layout: contig 217030 bp from 115 reads
+    contig 0-217030 (100.0%) on reference 1239531-1456593 (complex144 174.3-391.4 kb) strand -1 primary=True: substitutions 9, 1-bp indels 218, longer indels 11 (total 68 bp, largest 23)
+voted: reference-consistent layout 90 reads, F = 1249.8
+  reference-consistent layout: contig 212406 bp from 90 reads
+    contig 0-212406 (100.0%) on reference 1244319-1456593 (complex144 179.1-391.4 kb) strand +1 primary=True: substitutions 20, 1-bp indels 253, longer indels 19 (total 201 bp, largest 90)
+  CP-SAT 150s proven=False: 103 reads, joins consistent with reference positions 80 of 102, F - F(reference-consistent) = +174.8
+  solved layout: contig 212405 bp from 103 reads
+    contig 8072-204603 (92.5%) on reference 1252675-1449202 (complex144 187.5-384.0 kb) strand +1 primary=True: substitutions 151, 1-bp indels 225, longer indels 46 (total 929 bp, largest 134)
+    contig 204746-211823 (3.3%) on reference 1449267-1460435 (complex144 384.0-395.2 kb) strand +1 primary=True: substitutions 104, 1-bp indels 3, longer indels 28 (total 4748 bp, largest 1271)

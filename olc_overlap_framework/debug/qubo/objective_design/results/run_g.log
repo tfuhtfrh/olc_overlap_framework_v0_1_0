@@ -1,0 +1,2 @@
+{"variant": "subspan=499,0.9", "optimum": 2938349.7, "proven": true, "reference_value": 2935615.9, "gap_opt_minus_ref": 2733.8, "seconds": 4.4, "check": "ok", "reads": 144, "ref_adjacent": 138, "cross": 5, "long_jump": 0, "backward": 0, "span": 1643413}
+{"variant": "subspan=199,0.95", "optimum": 3139400.0, "proven": true, "reference_value": 3138270.0, "gap_opt_minus_ref": 1130.0, "seconds": 5.5, "check": "ok", "reads": 144, "ref_adjacent": 138, "cross": 5, "long_jump": 0, "backward": 0, "span": 1633621}

@@ -1,0 +1,10 @@
+cycle12: reads 12 (bases 13381, depth 2.5x), bidirected edges 16
+reads mapped to reference: 12 of 12
+difference rate per edge: q25 8.85e-03 median 1.17e-02 q75 1.54e-02 q90 2.10e-02 pooled 1.36e-02 | edges with 0 differences: 0 of 16
+mixture: 2eps = 1.037e-02, delta = 7.157e-03, low share 0.57
+final parameters: delta = 3 x 2eps = 3.110e-02, uniform split prior
+a = 3.193e-02, b1 = 1.386, k = 43
+[unvoted, beta=median*(1-0.00) 1.538e-02] S: min -12.733 median -0.0137 max 9.835 | solved in 3s proven=True: reads 12 of 12, correct joins 11 of 11, layout length 7010 (genome 5386, 1.30 laps), F=213.635
+[unvoted, beta=median*(1-0.05) 1.461e-02] S: min -11.997 median 0.5691 max 10.693 | solved in 0s proven=True: reads 12 of 12, correct joins 11 of 11, layout length 7010 (genome 5386, 1.30 laps), F=208.244
+[voted, beta=median*(1-0.00) 2.082e-02] S: min -4.495 median 0.0027 max 5.847 | solved in 0s proven=True: reads 12 of 12, correct joins 11 of 11, layout length 7010 (genome 5386, 1.30 laps), F=287.210
+[voted, beta=median*(1-0.05) 1.978e-02] S: min -3.576 median 0.3884 max 7.009 | solved in 0s proven=True: reads 12 of 12, correct joins 11 of 11, layout length 7010 (genome 5386, 1.30 laps), F=279.913

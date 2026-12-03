@@ -1,0 +1,22 @@
+2eps 2.992e-04 delta 8.977e-04 a 8.984e-04 b1 1.386 cap 8.114 k 1543
+
+(a) junction A, right copy: reads covering both the copy differences (complex144 591.0 kb) and sequence beyond the repeat end (612.5 kb): 0
+    reads crossing the repeat end at all: 30
+    spanning reads: no arcs to the left copy
+    spanning reads: no arcs to the left copy
+    non-spanning reads at the repeat end, unvoted: arcs to true neighbours 1228 (median S 0.4, S<0: 42%) | arcs to reads of the left copy in reverse 1355 (median S -0.0, S<0: 50%; median differences 2 over 8601 bp, of which seen by >=3 reads on both sides: 1)
+    non-spanning reads at the repeat end, voted: arcs to true neighbours 1228 (median S -5.7, S<0: 55%) | arcs to reads of the left copy in reverse 1355 (median S -5.3, S<0: 54%; median differences 2 over 8601 bp, of which seen by >=3 reads on both sides: 1)
+(b) island complex144 -1066-178 kb (2340 reads), unvoted: reference-consistent layout uses 780 reads, F = 10108 (one read is worth about 11); best layout with one reversed segment: none possible
+(b) island complex144 -1066-178 kb (2340 reads), voted: reference-consistent layout uses 758 reads, F = 10690 (one read is worth about 15); best layout with one reversed segment: none possible
+(b) island complex144 174-393 kb (338 reads), unvoted: reference-consistent layout uses 96 reads, F = 1215 (one read is worth about 11); best layout with one reversed segment: F - F(reference) = +26.6 (reversed segment complex144 258-312 kb, 24 reads)
+(b) island complex144 174-393 kb (338 reads), voted: reference-consistent layout uses 90 reads, F = 1250 (one read is worth about 15); best layout with one reversed segment: F - F(reference) = +31.3 (reversed segment complex144 260-312 kb, 24 reads)
+(b) island complex144 431-1332 kb (1502 reads), unvoted: reference-consistent layout uses 462 reads, F = 6086 (one read is worth about 11); best layout with one reversed segment: F - F(reference) = -203.0 (reversed segment complex144 464-1270 kb, 445 reads)
+(b) island complex144 431-1332 kb (1502 reads), voted: reference-consistent layout uses 457 reads, F = 6519 (one read is worth about 15); best layout with one reversed segment: F - F(reference) = -262.2 (reversed segment complex144 464-1265 kb, 437 reads)
+(b) island complex144 1323-1635 kb (720 reads), unvoted: reference-consistent layout uses 199 reads, F = 2793 (one read is worth about 11); best layout with one reversed segment: none possible
+(b) island complex144 1323-1635 kb (720 reads), voted: reference-consistent layout uses 188 reads, F = 2722 (one read is worth about 15); best layout with one reversed segment: none possible
+
+(c) palindrome island: 339 reads, 19822 arcs (10830 reference-consistent)
+    unvoted: CP-SAT 241s proven=False: 115 reads, joins consistent with reference 76 of 114, length 216659 (island 218814), F - F(reference-consistent) = +186.1
+      joins not consistent with the reference (complex144 kb, direction): [(371, -1, 200, 1), (218, 1, 352, -1), (351, -1, 221, 1), (229, 1, 339, -1), (339, -1, 235, 1), (240, 1, 329, -1), (325, -1, 247, 1), (255, 1, 315, -1), (315, -1, 258, 1), (258, 1, 313, -1), (312, -1, 260, 1), (261, 1, 309, -1)]
+    voted: CP-SAT 241s proven=False: 102 reads, joins consistent with reference 79 of 101, length 211879 (island 218814), F - F(reference-consistent) = +171.3
+      joins not consistent with the reference (complex144 kb, direction): [(202, 1, 368, -1), (352, -1, 219, 1), (240, 1, 329, -1), (329, -1, 242, 1), (248, 1, 321, -1), (321, -1, 254, 1), (254, 1, 316, -1), (313, -1, 258, 1), (258, 1, 312, -1), (310, -1, 262, 1), (264, 1, 306, -1), (306, -1, 265, 1)]

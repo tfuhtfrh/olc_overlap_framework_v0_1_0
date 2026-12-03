@@ -1,0 +1,33 @@
+
+reference: contig 1641487 bp (truth 1647338)
+   contig        0- 1641487  +  ref        0- 1647338  aligned 1648494  differences 8163
+   forward-collinear view (5 kb windows): 1640000 bp align in place with 1180 differences; 0 bp have no in-place forward match
+
+flip A only (0-48 reversed): contig 1634044 bp (truth 1647338)
+   contig        0-  603696  -  ref        0-  603454  aligned  603765  differences 380
+   contig   434061- 1634044  +  ref   429507- 1647338  aligned 1219364  differences 21211
+   forward-collinear view (5 kb windows): 1340000 bp align in place with 2297 differences; 290000 bp have no in-place forward match
+
+flip B only (18-27): contig 1641462 bp (truth 1647338)
+   contig        0-  281193  +  ref        0-  281111  aligned  281292  differences 293
+   contig   283106-  289719  -  ref   281331-  287944  aligned    6613  differences 0
+   contig   289876- 1641462  +  ref   289673- 1647338  aligned 1358735  differences 8237
+   forward-collinear view (5 kb windows): 1630000 bp align in place with 1429 differences; 10000 bp have no in-place forward match
+
+flip C only (22-24): contig 1641495 bp (truth 1647338)
+   contig        0-  281160  +  ref        0-  281047  aligned  281210  differences 213
+   contig   289906- 1641495  +  ref   289673- 1647338  aligned 1358665  differences 8088
+   forward-collinear view (5 kb windows): 1630000 bp align in place with 1184 differences; 10000 bp have no in-place forward match
+
+model-5 (A+B+C): contig 1634027 bp (truth 1647338)
+   contig        0-  603679  -  ref        0-  603454  aligned  603824  differences 524
+   contig   434044- 1634027  +  ref   429507- 1647338  aligned 1219364  differences 21211
+   forward-collinear view (5 kb windows): 1340000 bp align in place with 2297 differences; 290000 bp have no in-place forward match
+
+model-3 (0-49 reversed, 22-24 kept): contig 1643844 bp (truth 1647338)
+   contig        0-  323585  -  ref   289673-  613242  aligned  323724  differences 306
+   contig   200747-  430915  +  ref   183611-  400674  aligned  242947  differences 38923
+   contig   431094-  438425  +  ref   401417-  418085  aligned   16727  differences 9569
+   contig   438796-  443491  +  ref   420333-  427312  aligned    7066  differences 2537
+   contig   443854- 1643844  +  ref   429507- 1647338  aligned 1219364  differences 21204
+   forward-collinear view (5 kb windows): 1340000 bp align in place with 2146 differences; 300000 bp have no in-place forward match

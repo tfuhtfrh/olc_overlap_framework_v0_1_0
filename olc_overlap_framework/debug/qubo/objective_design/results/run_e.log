@@ -1,0 +1,2 @@
+{"variant": "span=0.7", "optimum": 2498292.8, "proven": true, "reference_value": 2491849.7, "gap_opt_minus_ref": 6443.1, "seconds": 6.3, "check": "ok", "reads": 144, "ref_adjacent": 134, "cross": 9, "long_jump": 0, "backward": 0, "span": 1615414}
+{"variant": "span=0.75", "optimum": 2579063.5, "proven": true, "reference_value": 2573903.8, "gap_opt_minus_ref": 5159.8, "seconds": 4.8, "check": "ok", "reads": 144, "ref_adjacent": 134, "cross": 9, "long_jump": 0, "backward": 0, "span": 1615414}

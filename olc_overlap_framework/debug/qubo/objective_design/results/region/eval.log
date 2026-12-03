@@ -1,0 +1,36 @@
+reads 5071, arcs 249190 (of 251446 in the graph; 124595 bidirected edges aligned)
+votes done 17s
+reads with a reliable reference position: 5048 of 5071
+bidirected edges consistent with the reference: 98629 of 124595 (79.2%); edges with both reads placed: 124258
+difference rate per edge: q25 0.00e+00 median 1.65e-04 q75 5.01e-04 q90 1.05e-03 pooled 2.00e-03
+mixture: 2eps = 2.992e-04, delta = 2.995e-02, share of low component 0.96
+diagnostic (uses reference): pooled difference rate of true edges 2.424e-04, of wrong edges 8.727e-03
+a = 3.042e-02, b1 = 4.616, cap = 8.114, k = 152 (zero point at difference rate 6.59e-03)
+difference sites by (minority reads, reads seen, edge):
+    ('m=1', 'n 4-9', 'true') 596
+    ('m=1', 'n 4-9', 'wrong') 192
+    ('m=1', 'n<=3', 'true') 48
+    ('m=1', 'n<=3', 'wrong') 84
+    ('m=1', 'n>=10', 'true') 141067
+    ('m=1', 'n>=10', 'wrong') 31780
+    ('m=2', 'n 4-9', 'true') 1020
+    ('m=2', 'n 4-9', 'wrong') 371
+    ('m=2', 'n>=10', 'true') 15856
+    ('m=2', 'n>=10', 'wrong') 11715
+    ('m>=3', 'n 4-9', 'true') 1755
+    ('m>=3', 'n 4-9', 'wrong') 712
+    ('m>=3', 'n>=10', 'true') 53578
+    ('m>=3', 'n>=10', 'wrong') 1975735
+
+=== unvoted: beta = 2.813e-02, beta*median read = 484.92, S quantiles (5%, 50%, 95%) = -52.73 8.33 30.35
+  edge level: true edges S<0: 16.8% (median S 10.86) | wrong edges S<0: 61.8% (median S -6.59) | AUC = 0.797 | n true 98629 wrong 25629
+  best reference-consistent layout: 824 reads (contig chr2:88500000-91200000), length 1233595 (reference span 1236905), F = 423417.98
+  segment reversals that keep a valid path: 0 ; with higher adjacent-only F than the reference layout: 0
+  of the 0 reversals with the best adjacent-only score, all-pairs F higher than reference: 0
+
+=== voted: beta = 2.875e-02, beta*median read = 495.70, S quantiles (5%, 50%, 95%) = -94.15 7.36 23.30
+  edge level: true edges S<0: 11.4% (median S 9.63) | wrong edges S<0: 70.5% (median S -16.65) | AUC = 0.862 | n true 98629 wrong 25629
+  best reference-consistent layout: 825 reads (contig chr2:88500000-91200000), length 1233312 (reference span 1236905), F = 431825.66
+  segment reversals that keep a valid path: 0 ; with higher adjacent-only F than the reference layout: 0
+  of the 0 reversals with the best adjacent-only score, all-pairs F higher than reference: 0
+total 30s

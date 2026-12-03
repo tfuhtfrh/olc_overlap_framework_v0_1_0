@@ -1,0 +1,41 @@
+reads 19166, arcs 148834 (of 152340 in the graph; 74417 bidirected edges aligned)
+votes done 51s
+reads with a reliable reference position: 12379 of 19166
+bidirected edges consistent with the reference: 33503 of 74417 (45.0%); edges with both reads placed: 42826
+difference rate per edge: q25 3.83e-02 median 5.20e-02 q75 6.92e-02 q90 8.78e-02 pooled 5.70e-02
+mixture: 2eps = 4.184e-02 (upper component would give delta = 4.077e-02, share of low component 0.63); using delta = 3 x 2eps = 1.255e-01
+diagnostic (uses reference): pooled difference rate of true edges 5.249e-02, of wrong edges 7.230e-02
+a = 1.404e-01, b1 = 1.386, cap = 3.174, k = 10 (zero point at difference rate 1.01e-01)
+difference sites by (minority reads, reads seen, edge):
+    ('m=1', 'n 4-9', 'true') 2105140
+    ('m=1', 'n 4-9', 'wrong') 1291177
+    ('m=1', 'n<=3', 'true') 420718
+    ('m=1', 'n<=3', 'wrong') 320469
+    ('m=1', 'n>=10', 'true') 337584
+    ('m=1', 'n>=10', 'wrong') 547224
+    ('m=2', 'n 4-9', 'true') 886032
+    ('m=2', 'n 4-9', 'wrong') 625072
+    ('m=2', 'n>=10', 'true') 192410
+    ('m=2', 'n>=10', 'wrong') 439119
+    ('m>=3', 'n 4-9', 'true') 287350
+    ('m>=3', 'n 4-9', 'wrong') 270206
+    ('m>=3', 'n>=10', 'true') 258213
+    ('m>=3', 'n>=10', 'wrong') 1753157
+  overlap length               AUC 0.517 | best out-arc is reference-consistent at 19529 of 22736 read ends (85.9%); among ends that have both kinds: 1640 of 2988 (54.9%)
+  M - 49*(all differences)     AUC 0.588 | best out-arc is reference-consistent at 19471 of 22736 read ends (85.6%); among ends that have both kinds: 1582 of 2988 (52.9%)
+  identity (all differences)   AUC 0.666 | best out-arc is reference-consistent at 19532 of 22736 read ends (85.9%); among ends that have both kinds: 1643 of 2988 (55.0%)
+  new score, unvoted           AUC 0.667 | best out-arc is reference-consistent at 19543 of 22736 read ends (86.0%); among ends that have both kinds: 1654 of 2988 (55.4%)
+
+=== unvoted: beta = 5.931e-02, beta*median read = 160.14, S quantiles (5%, 50%, 95%) = -163.28 5.65 109.84
+  edge level: true edges S<0: 41.8% (median S 11.59) | wrong edges S<0: 65.5% (median S -28.69) | AUC = 0.667 | n true 33503 wrong 9323
+  best reference-consistent layout: 104 reads (contig NC_000521.4), length 433258 (reference span 430760), F = 62602.49
+  segment reversals that keep a valid path: 0 ; with higher adjacent-only F than the reference layout: 0
+  of the 0 reversals with the best adjacent-only score, all-pairs F higher than reference: 0
+  new score, voted             AUC 0.777 | best out-arc is reference-consistent at 19536 of 22736 read ends (85.9%); among ends that have both kinds: 1647 of 2988 (55.1%)
+
+=== voted: beta = 8.335e-02, beta*median read = 225.05, S quantiles (5%, 50%, 95%) = -281.03 7.76 87.51
+  edge level: true edges S<0: 32.3% (median S 18.68) | wrong edges S<0: 72.8% (median S -60.98) | AUC = 0.777 | n true 33503 wrong 9323
+  best reference-consistent layout: 101 reads (contig NC_000521.4), length 431368 (reference span 431781), F = 89038.11
+  segment reversals that keep a valid path: 0 ; with higher adjacent-only F than the reference layout: 0
+  of the 0 reversals with the best adjacent-only score, all-pairs F higher than reference: 0
+total 65s

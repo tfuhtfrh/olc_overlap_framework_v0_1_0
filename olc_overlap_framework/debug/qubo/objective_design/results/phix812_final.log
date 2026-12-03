@@ -1,0 +1,16 @@
+graph812: reads 812 (bases 122197, depth 22.7x), bidirected edges 8385
+reads mapped to reference: 812 of 812
+difference rate per edge: q25 0.00e+00 median 0.00e+00 q75 0.00e+00 q90 0.00e+00 pooled 4.30e-04 | edges with 0 differences: 7970 of 8385
+rates below one difference in all aligned bases (1.04e-06): floored
+mixture: 2eps = 4.300e-04, delta = 1.036e-06, low share 0.49
+final parameters: delta = 3 x 2eps = 1.290e-03, uniform split prior
+a = 1.291e-03, b1 = 1.386, k = 1073
+[unvoted, beta=median*(1-0.00) 1.291e-03] S: min -1.388 median 0.0000 max 0.000 | solved in 151s proven=False: reads 777 of 812, correct joins 776 of 776, layout length 11902 (genome 5386, 2.21 laps), F=151.018
+Traceback (most recent call last):
+  File "scripts/phix.py", line 134, in <module>
+    ok, ln = evaluate(P, 30 if MODE != 'cycle12' else 100)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/phix.py", line 88, in evaluate
+    for u, v in zip(P, P[1:]):
+                       ~^^^^
+TypeError: 'NoneType' object is not subscriptable

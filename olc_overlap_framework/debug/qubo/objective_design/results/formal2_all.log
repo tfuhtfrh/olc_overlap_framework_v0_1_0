@@ -1,0 +1,25 @@
+edges 351 | per-edge difference rate: q25 9.58e-05 median 3.76e-04 q75 1.14e-03 q90 4.55e-03
+mixture (no reference): same-locus rate 2eps = 4.656e-04, other component = 4.500e-03, delta = 1.397e-03, share of low component = 0.83
+diagnostic: pooled rate same-orientation edges 8.586e-04 (n=261), cross edges 1.813e-03 (n=90)
+a = 1.398e-03 per matched base; b(n=2,m=1) = 1.386; b(3,1) = 0.693; b(4,1) = 0.405; b(6,1) = 0.182; b(4,2) = 7.267; cap = 7.672; k = b1/a = 991 (zero point at difference rate 1.01e-03)
+site classes (n, m): [((2, 1), 449), ((3, 1), 413), ((4, 1), 301), ((4, 2), 192), ((5, 1), 177), ((5, 2), 654), ((6, 1), 84), ((6, 2), 391), ((6, 3), 320), ((7, 1), 77), ((7, 2), 79), ((7, 3), 346), ((8, 1), 6), ((8, 2), 30), ((8, 3), 28), ((8, 4), 4), ((9, 3), 7)]
+
+=== unvoted weights: beta = median W/o = 8.318e-04 per base; edges with W<0: 99 of 351
+  mu = median penalty per overlapped base = 5.202e-04 ; rho = a - mu = 8.783e-04 ; beta = 8.318e-04 ; dropping a 20 kb read costs 16.6, i.e. 12.0 undecided differences
+  reference        adjacent-only F - ref =   +0.000 | centred all-pairs F - ref =   +0.000 (non-adjacent pairs 76, length 1641081)
+  flip A (0-48)    adjacent-only F - ref =   +1.445 | centred all-pairs F - ref =   +6.752 (non-adjacent pairs 79, length 1633638)
+  flip A2 (0-49)   adjacent-only F - ref =   +2.844 | centred all-pairs F - ref =   +1.033 (non-adjacent pairs 75, length 1643430)
+  flip B (18-27)   adjacent-only F - ref =   -2.810 | centred all-pairs F - ref =   -2.810 (non-adjacent pairs 76, length 1641056)
+  flip C (22-24)   adjacent-only F - ref =   +2.765 | centred all-pairs F - ref =   +3.114 (non-adjacent pairs 78, length 1641089)
+  solved (adjacent-only): reads=143 ref_adjacent=138 cross=3 length=1643437 proven=True F-ref=+22.552
+   segments: 49'..25' | 22..24 | 21'..0' | 50..131 | 133..143
+
+=== voted weights: beta = median W/o = 9.522e-04 per base; edges with W<0: 98 of 351
+  mu = median penalty per overlapped base = 3.956e-04 ; rho = a - mu = 1.003e-03 ; beta = 9.522e-04 ; dropping a 20 kb read costs 19.0, i.e. 13.7 undecided differences
+  reference        adjacent-only F - ref =   +0.000 | centred all-pairs F - ref =   +0.000 (non-adjacent pairs 76, length 1641081)
+  flip A (0-48)    adjacent-only F - ref =   +2.367 | centred all-pairs F - ref =   +7.333 (non-adjacent pairs 79, length 1633638)
+  flip A2 (0-49)   adjacent-only F - ref =   +1.741 | centred all-pairs F - ref =   +0.315 (non-adjacent pairs 75, length 1643430)
+  flip B (18-27)   adjacent-only F - ref =   -1.427 | centred all-pairs F - ref =   -1.427 (non-adjacent pairs 76, length 1641056)
+  flip C (22-24)   adjacent-only F - ref =   +2.335 | centred all-pairs F - ref =   +4.123 (non-adjacent pairs 78, length 1641089)
+  solved (adjacent-only): reads=143 ref_adjacent=133 cross=5 length=1657086 proven=True F-ref=+20.113
+   segments: 48'..34' | 32'..33' | 31'..27' | 20..21 | 24'..22' | 25..26 | 19'..0' | 49..131 | 133..143

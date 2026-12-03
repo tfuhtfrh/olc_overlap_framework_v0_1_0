@@ -1,0 +1,3 @@
+{"variant": "subspan=199,0.4", "optimum": 2262189.4, "proven": true, "reference_value": 2235675.4, "gap_opt_minus_ref": 26514.0, "seconds": 26.0, "check": "ok", "reads": 144, "ref_adjacent": 122, "cross": 21, "long_jump": 0, "backward": 0, "span": 1533941}
+{"variant": "subspan=49,0.4", "optimum": 2365101.4, "proven": true, "reference_value": 2295975.4, "gap_opt_minus_ref": 69126.0, "seconds": 20.0, "check": "ok", "reads": 144, "ref_adjacent": 115, "cross": 28, "long_jump": 0, "backward": 0, "span": 1498596}
+{"variant": "ext", "optimum": 1759584.0, "proven": true, "reference_value": 1641081.0, "gap_opt_minus_ref": 118503.0, "seconds": 26.4, "check": "ok", "reads": 137, "ref_adjacent": 78, "cross": 29, "long_jump": 4, "backward": 6, "span": 1759584}

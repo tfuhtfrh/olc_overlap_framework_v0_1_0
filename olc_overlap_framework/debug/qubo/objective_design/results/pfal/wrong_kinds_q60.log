@@ -1,0 +1,7 @@
+  unplaced                                      41039
+  consistent                                    32023
+  same direction, offset <3 kb                  890
+  different chromosome                          329
+  same direction, offset 3-20 kb                73
+  same direction, offset >20 kb                 43
+  same chromosome, opposite direction           20

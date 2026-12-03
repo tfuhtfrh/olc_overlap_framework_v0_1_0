@@ -1,0 +1,36 @@
+unvoted ref_path: 96 reads, 217147 bp
+    as spelled: contig 0-217147 of 217147 on complex144 174.3-391.4 kb: substitutions 4, 1-bp indels 227, longer indels 11 (120 bp)
+      substitutions + longer indels per 10 kb of contig: 2:1 5:1 6:1 12:1 13:1 14:2 15:2 16:1 18:3 20:2
+    reverse complement: contig 110159-205111 of 217147 on complex144 289.7-384.4 kb: substitutions 98, 1-bp indels 93, longer indels 27 (851 bp)
+      substitutions + longer indels per 10 kb of contig: 11:13 14:1 15:3 16:1 17:9 18:1 19:24 20:73
+    reverse complement: contig 8072-101413 of 217147 on complex144 187.5-281.0 kb: substitutions 76, 1-bp indels 110, longer indels 26 (431 bp)
+      substitutions + longer indels per 10 kb of contig: 0:20 1:59 2:1 3:12 5:6 7:2 8:2
+    reverse complement: contig 207974-216534 of 217147 on complex144 387.1-399.1 kb: substitutions 176, 1-bp indels 10, longer indels 28 (3976 bp)
+      substitutions + longer indels per 10 kb of contig: 20:45 21:159
+unvoted path: 115 reads, 217030 bp
+    as spelled: contig 110182-204994 of 217030 on complex144 289.7-384.4 kb: substitutions 94, 1-bp indels 77, longer indels 25 (737 bp)
+      substitutions + longer indels per 10 kb of contig: 11:13 13:2 14:1 17:8 19:22 20:73
+    as spelled: contig 8072-101502 of 217030 on complex144 187.5-281.1 kb: substitutions 76, 1-bp indels 111, longer indels 24 (429 bp)
+      substitutions + longer indels per 10 kb of contig: 0:20 1:61 2:1 3:8 4:1 6:1 9:1 10:7
+    as spelled: contig 207857-216417 of 217030 on complex144 387.1-399.1 kb: substitutions 176, 1-bp indels 10, longer indels 28 (3976 bp)
+      substitutions + longer indels per 10 kb of contig: 20:46 21:158
+    reverse complement: contig 0-217030 of 217030 on complex144 174.3-391.4 kb: substitutions 9, 1-bp indels 218, longer indels 11 (68 bp)
+      substitutions + longer indels per 10 kb of contig: 2:2 4:1 6:3 7:1 8:2 12:1 15:4 16:1 17:1 18:1 20:3
+voted ref_path: 90 reads, 212406 bp
+    as spelled: contig 0-212406 of 212406 on complex144 179.1-391.4 kb: substitutions 20, 1-bp indels 253, longer indels 19 (201 bp)
+      substitutions + longer indels per 10 kb of contig: 1:1 3:1 4:1 6:5 7:1 9:1 11:9 12:3 13:3 14:1 15:5 17:1 18:2 19:4 20:1
+    reverse complement: contig 110182-204604 of 212406 on complex144 289.7-384.0 kb: substitutions 95, 1-bp indels 102, longer indels 25 (821 bp)
+      substitutions + longer indels per 10 kb of contig: 11:13 12:1 13:1 14:4 15:4 16:1 17:10 18:1 19:22 20:63
+    reverse complement: contig 8072-101439 of 212406 on complex144 187.5-281.0 kb: substitutions 86, 1-bp indels 133, longer indels 31 (450 bp)
+      substitutions + longer indels per 10 kb of contig: 0:20 1:59 2:6 3:10 5:8 7:4 8:3 9:6 10:1
+    reverse complement: contig 205167-211974 of 212406 on complex144 384.7-396.5 kb: substitutions 92, 1-bp indels 3, longer indels 28 (5487 bp)
+      substitutions + longer indels per 10 kb of contig: 20:80 21:40
+voted path: 103 reads, 212405 bp
+    as spelled: contig 8072-204603 of 212405 on complex144 187.5-384.0 kb: substitutions 151, 1-bp indels 225, longer indels 46 (929 bp)
+      substitutions + longer indels per 10 kb of contig: 0:20 1:61 2:1 3:2 4:1 6:2 7:1 8:1 9:1 10:1 11:8 12:4 13:1 14:1 15:3 16:1 17:1 18:1 19:23 20:63
+    as spelled: contig 205166-211973 of 212405 on complex144 384.7-396.5 kb: substitutions 92, 1-bp indels 3, longer indels 28 (5487 bp)
+      substitutions + longer indels per 10 kb of contig: 20:80 21:40
+    reverse complement: contig 0-101916 of 212405 on complex144 179.1-281.0 kb: substitutions 7, 1-bp indels 90, longer indels 17 (148 bp)
+      substitutions + longer indels per 10 kb of contig: 3:9 4:2 7:2 8:4 9:4 10:3
+    reverse complement: contig 110659-212405 of 212405 on complex144 289.7-391.4 kb: substitutions 20, 1-bp indels 150, longer indels 15 (400 bp)
+      substitutions + longer indels per 10 kb of contig: 11:14 13:2 14:1 15:4 16:1 17:10 19:2 20:1

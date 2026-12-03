@@ -1,0 +1,23 @@
+reads with a reference position: 5048 of 5071
+sites by kind:
+    ('L', 'm=1', 'true') 35607
+    ('L', 'm=1', 'wrong') 7022
+    ('L', 'm=2', 'true') 6178
+    ('L', 'm=2', 'wrong') 1721
+    ('L', 'm>=3', 'true') 27326
+    ('L', 'm>=3', 'wrong') 136071
+    ('X', 'm=1', 'true') 106104
+    ('X', 'm=1', 'wrong') 25034
+    ('X', 'm=2', 'true') 10698
+    ('X', 'm=2', 'wrong') 10365
+    ('X', 'm>=3', 'true') 28007
+    ('X', 'm>=3', 'wrong') 1840376
+true edges: 1-bp indels per base 2.17e-03, substitutions 1.64e-04, long indels 7.83e-05
+islands of reads linked by reference-consistent arcs (start, end, reads): [(-581, 1242924, 2340), (1239531, 1458345, 338), (1496377, 2396825, 1502), (2387963, 2700280, 720)] | small islands: 148
+2eps = 2.992e-04 ; delta(mixture) = 2.995e-02 ; delta(3x) = 8.977e-04
+  overlap length                     AUC 0.465 | best out-arc is reference-consistent: 7415 of 9073 read ends (81.7%); among ends that have both kinds: 2107 of 3661 (57.6%)
+  M - 49*(all differences)           AUC 0.628 | best out-arc is reference-consistent: 8268 of 9073 read ends (91.1%); among ends that have both kinds: 2960 of 3661 (80.9%)
+  identity (all differences)         AUC 0.672 | best out-arc is reference-consistent: 8365 of 9073 read ends (92.2%); among ends that have both kinds: 3057 of 3661 (83.5%)
+  S delta=3x vote=none gamma=0.05 (k=1543) AUC 0.794 | best out-arc is reference-consistent: 8655 of 9073 read ends (95.4%); among ends that have both kinds: 3347 of 3661 (91.4%)
+  S delta=3x vote=unif gamma=0.05 (k=1543) AUC 0.852 | best out-arc is reference-consistent: 8732 of 9073 read ends (96.2%); among ends that have both kinds: 3424 of 3661 (93.5%)
+  S delta=3x vote=xonly gamma=0.05 (k=1543) AUC 0.854 | best out-arc is reference-consistent: 8727 of 9073 read ends (96.2%); among ends that have both kinds: 3419 of 3661 (93.4%)

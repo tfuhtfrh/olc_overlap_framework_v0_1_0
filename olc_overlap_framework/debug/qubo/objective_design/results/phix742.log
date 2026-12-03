@@ -1,0 +1,15 @@
+cycle742: reads 742 (bases 111657, depth 20.7x), bidirected edges 7137
+reads mapped to reference: 742 of 742
+difference rate per edge: q25 0.00e+00 median 0.00e+00 q75 0.00e+00 q90 0.00e+00 pooled 0.00e+00 | edges with 0 differences: 7137 of 7137
+rates below one difference in all aligned bases (1.22e-06): floored
+mixture: 2eps = 1.221e-06, delta = 1.221e-06, low share 0.50
+a = 1.221e-06, b1 = 0.693, k = 567673
+[unvoted, beta=median*(1-0.00) 1.221e-06] S: min 0.000 median 0.0000 max 0.000 | solved in 30s proven=True: reads 742 of 742, correct joins 741 of 741, layout length 9180 (genome 5386, 1.70 laps), F=0.136
+Traceback (most recent call last):
+  File "scripts/phix.py", line 125, in <module>
+    print('[%s] truth cycle as a path: %d reads, missing arcs %d, F = %.4f (%s), layout length %d; sum of S over its edges %.5f; total read reward %.4f' % (brule, len(cyc), len(missing), vt / sc, why, lt, sum(w[e] for e in zip(cyc, cyc[1:])), beta * sum(L.values())))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/phix.py", line 88, in evaluate
+    for u, v in zip(P, P[1:]):
+                       ~^^^^
+TypeError: 'NoneType' object is not subscriptable
