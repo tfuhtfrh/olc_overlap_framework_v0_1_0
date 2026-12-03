@@ -1,0 +1,71 @@
+(a) D2: adjacent pairs 25206, pairs that disagree 311; not touching a flagged read 165
+    kinds: {'fewer than 3 shared neighbours': 203, 'shared neighbours split': 74, 'the pair itself has both orientations': 32, 'overlap contradicted by >= 3 shared neighbours, supported by none': 2}
+    triangles of three ordinary (unflagged, not AT-rich) reads whose three overlaps contradict each other: 6
+    example: X 31771 bp, Y 48753 bp, Z 32810 bp
+        X-Y: opposite strands overlap  2815 bp, identity 0.980; on X at 28953-31768 of 31771, on Y at 45917-48743 of 48753
+        X-Z: same strand      overlap  3211 bp, identity 0.982; on X at 3-3214 of 31771, on Z at 29596-32809 of 32810
+        Y-Z: same strand      overlap 14517 bp, identity 0.984; on Z at 18292-32809 of 32810, on Y at 2-14561 of 48753
+    example: X 31771 bp, Y 48753 bp, Z 24432 bp
+        X-Y: opposite strands overlap  2815 bp, identity 0.980; on X at 28953-31768 of 31771, on Y at 45917-48743 of 48753
+        X-Z: opposite strands overlap  8821 bp, identity 0.976; on X at 3-8824 of 31771, on Z at 14-8893 of 24432
+        Y-Z: opposite strands overlap 20170 bp, identity 0.976; on Z at 2-20172 of 24432, on Y at 2-20205 of 48753
+
+(b) D2 (collaborator read set): blocks of >= 5 reads: 2 glued (both strands in one piece), 5 clean (two separate mirror copies)
+            reads  bases Mb  AT-rich   REAL  unsupported  conflicts (not touching a flagged read)
+    glued    4863     79.30      564     77           25        259 165
+    glued      21      0.14        0     15            0         52 0
+    clean     347      5.65        1      0            0          0 0
+    clean       6      0.01        0      0            0          0 0
+    clean       5      0.01        0      0            0          0 0
+    clean       5      0.03        0      0            0          0 0
+    clean       5      0.02        0      0            0          0 0
+    clean blocks together: 368 reads, 5.7 Mb; glued blocks together: 4884 reads, 79.4 Mb
+
+(b) D2c (contained reads recomputed): blocks of >= 5 reads: 2 glued (both strands in one piece), 16 clean (two separate mirror copies)
+            reads  bases Mb  AT-rich   REAL  unsupported  conflicts (not touching a flagged read)
+    glued     176      5.71       41     11           10         13 2
+    glued     157      7.62        0      3            1          2 2
+    clean      41      2.11        0      0            0          0 0
+    clean      38      1.85        0      4            0          0 0
+    clean      34      1.74        0      1            0          0 0
+    clean      31      1.31        0      0            0          0 0
+    clean      30      1.17        0      0            0          0 0
+    clean      26      1.17        0      0            0          0 0
+    clean      24      1.15        0      0            0          0 0
+    clean      23      1.04        0      0            0          0 0
+    clean      18      0.67        0      2            0          0 0
+    clean      17      0.74        0      0            0          0 0
+    clean      15      0.55        0      3            0          0 0
+    clean      12      0.50        0      0            0          0 0
+    clean      12      0.45        1      0            0          0 0
+    clean       8      0.27        0      0            0          0 0
+    clean       7      0.37        0      0            0          0 0
+    clean       7      0.23        0      0            0          0 0
+    clean blocks together: 343 reads, 15.3 Mb; glued blocks together: 333 reads, 13.3 Mb
+
+(b) D2c without the 40 flagged reads: blocks of >= 5 reads: 1 glued (both strands in one piece), 22 clean (two separate mirror copies)
+            reads  bases Mb  AT-rich   REAL  unsupported  conflicts (not touching a flagged read)
+    glued     144      6.83        0      0            0          2 2
+    clean     101      3.50        4      0            0          0 0
+    clean      41      2.11        0      0            0          0 0
+    clean      40      1.34       13      0            0          0 0
+    clean      31      1.31        0      0            0          0 0
+    clean      30      1.17        0      0            0          0 0
+    clean      28      1.38        0      0            0          0 0
+    clean      27      1.37        0      0            0          0 0
+    clean      26      1.17        0      0            0          0 0
+    clean      24      1.15        0      0            0          0 0
+    clean      23      1.04        0      0            0          0 0
+    clean      17      0.74        0      0            0          0 0
+    clean      12      0.42        0      0            0          0 0
+    clean      12      0.50        0      0            0          0 0
+    clean      12      0.45        1      0            0          0 0
+    clean      11      0.48        0      0            0          0 0
+    clean       8      0.27        0      0            0          0 0
+    clean       7      0.23        0      0            0          0 0
+    clean       7      0.26        0      0            0          0 0
+    clean       7      0.37        0      0            0          0 0
+    clean       6      0.24        0      0            0          0 0
+    clean       5      0.10        0      0            0          0 0
+    clean       5      0.27        0      0            0          0 0
+    clean blocks together: 480 reads, 19.8 Mb; glued blocks together: 144 reads, 6.8 Mb

@@ -1,0 +1,6 @@
+(a) artefact fold-backs >= 3 kb, base-level self comparison
+    not AT-rich  250 reads: arms start to match at distance (quartiles) 150 / 1000 / 4350 bp from the centre; within 200 bp: 81; never: 14; share of matching windows in the first 1 kb: 0.29
+    AT-rich      250 reads: arms start to match at distance (quartiles) 0 / 0 / 550 bp from the centre; within 200 bp: 161; never: 3; share of matching windows in the first 1 kb: 0.65
+(b) where other reads stop inside the structure (the 100 bp bin where most of them stop), distance to the centre
+    not AT-rich  368 reads, 345 with >= 2 reads stopping at one place: distance quartiles 172 / 340 / 942 bp; within 150 bp: 69 (20%); beyond 500 bp: 130 (38%); beyond 1 kb: 83 (24%)
+    AT-rich      801 reads, 795 with >= 2 reads stopping at one place: distance quartiles 89 / 169 / 394 bp; within 150 bp: 357 (45%); beyond 500 bp: 160 (20%); beyond 1 kb: 67 (8%)

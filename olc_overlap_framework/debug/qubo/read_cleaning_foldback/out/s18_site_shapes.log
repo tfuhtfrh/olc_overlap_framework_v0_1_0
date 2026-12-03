@@ -1,0 +1,28 @@
+REAL structures, one line per site (medians over the reads of the site; lengths in bp)
+reads GC group       arm   spacer      whole  read length  shorter flank reads where the arm runs to the read end
+   26 other          600     2300       3500   5873-12681            718 6
+   19 other          550     2700       3800   4787-12929            340 7
+   17 other          250      500       1000    732-91494           8418 2
+   15 AT-rich        450     6400       7300   8702-23111           1729 1
+   14 AT-rich        400    11100      11900  15277-67839           4909 1
+   10 other          200     2100       2500   4567-57717           1244 0
+   10 other          450     7100       8000  20427-71335           7548 0
+    6 other          200     3200       3600 12235-103174          15602 0
+    5 other          200     2400       2800  21951-50883           4986 0
+    5 other          250     2600       3100  23297-63742          11223 0
+    5 AT-rich        500     6300       7300  19467-34745           4550 0
+    4 AT-rich        250    21100      21600  21873-46014           5260 1
+    4 AT-rich        250     8300       8800  19317-25464           2266 0
+    4 other          250      700       1200   7229-76516           7888 0
+    4 other         2400     2700       7500  12341-12599           1883 0
+    4 AT-rich        350    17500      18200  28590-58731           5153 0
+    2 AT-rich       1600      400       3600    3108-3295             44 2
+    2 AT-rich        200     4400       4800  10757-16585           2931 0
+    1 AT-rich        300    12700      13300  24036-24036           1599 0
+    1 AT-rich        750        0       1500    1601-1601             38 1
+    1 AT-rich       1200      200       2600  15319-15319             71 1
+    1 AT-rich       2350     1200       5900    5929-5929              7 1
+    1 AT-rich        350        0        700    5905-5905             39 1
+    1 AT-rich       1250     1600       4100    4178-4178             34 1
+
+for comparison, 295 artefact fold-backs (reads >= 3 kb): spacer median 1900 bp (90% below 22300); arm runs to the read end in 120; arm as a share of half the read: median 0.43
