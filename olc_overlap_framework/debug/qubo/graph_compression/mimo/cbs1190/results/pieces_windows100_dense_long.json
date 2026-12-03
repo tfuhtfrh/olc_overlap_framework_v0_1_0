@@ -1,0 +1,25 @@
+[
+ {
+  "kind": "window",
+  "objective": "B",
+  "vertices": 200,
+  "edges": 2694,
+  "value": 9.270560199999984,
+  "direct_value": 9.270560199999984,
+  "same": true,
+  "proven": true,
+  "direct_proven": true,
+  "consistent": true,
+  "mode": "two_strand",
+  "mirror_dropped": 0,
+  "nodes": 216,
+  "visible": 180,
+  "hidden": 20,
+  "c_edges": 2708,
+  "pair_terms": 2242,
+  "two_face_reads": 38,
+  "sec_compress": 65.27,
+  "sec_solve": 1318.85,
+  "sec_direct": 1606.31
+ }
+]
