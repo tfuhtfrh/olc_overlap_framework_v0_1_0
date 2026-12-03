@@ -30,6 +30,9 @@ import networkx as nx
 from mimo_compress import (NEG, START, END, Compressed, Component, greedy_fvs, min_fvs, _frontiers, _assemble)
 
 
+SELF_CHECK = False                                           # tests: compare the bit-mask certificate with the plain one
+
+
 def read_key(P, v):
     p = P.phys[v]
     return ('v', v) if p is None else ('p', p)
@@ -183,7 +186,7 @@ class Group:
                 return out
             pd = {t: remap(m) for t, m in K.desc.items()}; pa = {h: remap(m) for h, m in K.anc.items()}
             for s in K.slots: self.inst.append((k, s)); self.reach[(k, s)] = pd[s[0]] & pa[s[1]]
-        self._key = {}
+        self._key = {}; self._m = None; self._conf = None
 
     def _rk(self, v):
         r = self._key.get(v)
@@ -216,29 +219,110 @@ class Group:
         return ((f(a, b) and (f(b, c) or f(c, a))) or (f(b, a) and (f(a, c) or f(c, b)))
                 or (f(a, c) and f(c, b)) or (f(b, c) and f(c, a)))
 
+    # ---- the same rules as bit masks over the instances (bit i = self.inst[i]); this is what the code below uses.
+    # co_usable / follows / jointly_usable above are the definition; SELF_CHECK compares the two.
+    def _masks(self):
+        if self._m is not None: return self._m
+        inst = self.inst; rk = self._rk; R = self.R
+        m_start = m_end = m_se = 0
+        by_tail = {}; by_head = {}; by_tread = {}; by_hread = {}
+        for i, (_, (t, h)) in enumerate(inst):
+            b = 1 << i
+            if t == START: m_start |= b
+            else: by_tail[t] = by_tail.get(t, 0) | b; r = rk(t); by_tread[r] = by_tread.get(r, 0) | b
+            if h == END: m_end |= b
+            else: by_head[h] = by_head.get(h, 0) | b; r = rk(h); by_hread[r] = by_hread.get(r, 0) | b
+            if t == START and h == END: m_se |= b
+        after = dict.fromkeys(by_head, 0)                    # head vertex -> edges that can follow an edge ending there
+        prior = dict.fromkeys(by_tail, 0)                    # tail vertex -> edges that an edge starting there can follow
+        for hv, mh in by_head.items():
+            for tv, mt in by_tail.items():
+                if R is None or R.before(hv, tv): after[hv] |= mt; prior[tv] |= mh
+        fol = []; pre = []; cou = []; same_t = []; same_h = []
+        for i, (_, (t, h)) in enumerate(inst):
+            f = 0 if h == END else after[h]; p = 0 if t == START else prior[t]
+            fol.append(f); pre.append(p)
+            same_t.append(m_start if t == START else by_tail[t]); same_h.append(m_end if h == END else by_head[h])
+            if t == START and h == END: cou.append(0); continue
+            m = (f | p) & ~m_se
+            if t == START: m &= ~m_start
+            else: r = rk(t); m &= ~by_tread[r]; m &= ~(by_hread.get(r, 0) & ~by_head.get(t, 0))
+            if h == END: m &= ~m_end
+            else: r = rk(h); m &= ~by_hread[r]; m &= ~(by_tread.get(r, 0) & ~by_tail.get(h, 0))
+            cou.append(m & ~(1 << i))
+        self._m = dict(fol=fol, pre=pre, cou=cou, same_t=same_t, same_h=same_h, reach=[self.reach[a] for a in inst])
+        return self._m
+
+    def _conflict_masks(self):
+        """conf[i] = edges that are co-usable with edge i and can share a read with it."""
+        if self._conf is None:
+            M = self._masks(); cou = M['cou']; reach = M['reach']; conf = [0] * len(self.inst)
+            for i, ri in enumerate(reach):
+                m = cou[i] >> (i + 1); j = i + 1
+                while m:
+                    low = (m & -m).bit_length() - 1
+                    j += low; m >>= low + 1
+                    if ri & reach[j]: conf[i] |= 1 << j; conf[j] |= 1 << i
+                    j += 1
+            self._conf = conf
+        return self._conf
+
+    @staticmethod
+    def _bits(m):
+        while m:
+            low = m & -m; yield low.bit_length() - 1; m ^= low
+
     def conflicts(self):
-        N = {a: [] for a in self.inst}
-        for i, a in enumerate(self.inst):
-            ra = self.reach[a]
-            for b in self.inst[i + 1:]:
-                if ra & self.reach[b] and self.co_usable(a, b): N[a].append(b); N[b].append(a)
-        return N
+        """{edge: [edges that are co-usable with it and may share a read with it]}"""
+        inst = self.inst
+        return {a: [inst[j] for j in self._bits(c)] for a, c in zip(inst, self._conflict_masks())}
 
     def exclusive(self):
         """Pairs of edges that could share a read but that no path can contain together because of their order
         (neither can follow the other).  Redundant for an exact solver; useful as cuts for an LP-based one."""
-        out = []
-        for i, a in enumerate(self.inst):
-            ra = self.reach[a]
-            for b in self.inst[i + 1:]:
-                if not ra & self.reach[b] or a[1][0] == b[1][0] or a[1][1] == b[1][1]: continue
-                if not self.follows(a, b) and not self.follows(b, a): out.append((a, b))
+        M = self._masks(); reach = M['reach']; inst = self.inst; out = []
+        full = (1 << len(inst)) - 1
+        for i, ri in enumerate(reach):
+            m = (full & ~(M['same_t'][i] | M['same_h'][i] | M['fol'][i] | M['pre'][i])) >> (i + 1)
+            for d in self._bits(m):
+                if ri & reach[i + 1 + d]: out.append((inst[i], inst[i + 1 + d]))
         return out
 
     def certified(self, max_inst=2500):
+        """No edge conflicts with two edges that are co-usable with each other and jointly usable with it."""
         if len(self.comps) == 1 and (len(self.comps[0].tails) <= 2 or len(self.comps[0].heads) <= 2): return True
         if len(self.inst) > max_inst: return False
-        for a, ns in self.conflicts().items():
+        conf = self._conflict_masks(); M = self._masks(); cou = M['cou']; fol = M['fol']; ok = True
+        for a, ca in enumerate(conf):
+            if ok and ca & (ca - 1):                         # at least two conflicts
+                fa = fol[a]; m = ca
+                while m and ok:
+                    low = m & -m; b = low.bit_length() - 1; m ^= low
+                    fb = fol[b]; ab = fa >> b & 1; ba = fb >> a & 1
+                    for c in self._bits(m & cou[b]):         # c > b, conflicts with a, co-usable with b
+                        fc = fol[c]; bc = fb >> c & 1; cb = fc >> b & 1; ac = fa >> c & 1; ca_ = fc >> a & 1
+                        if (ab and (bc or ca_)) or (ba and (ac or cb)) or (ac and cb) or (bc and ca_): ok = False; break
+        if SELF_CHECK: assert ok == self._certified_reference(max_inst)
+        return ok
+
+    def _certified_reference(self, max_inst=2500):
+        """Plain version of certified() and of the masks, straight from the definitions (slow; for tests)."""
+        inst = self.inst; M = self._masks()
+        for i, a in enumerate(inst):
+            for j, b in enumerate(inst):
+                if i == j: continue
+                assert bool(M['cou'][i] >> j & 1) == self.co_usable(a, b), (a, b)
+                assert bool(M['fol'][i] >> j & 1) == self.follows(a, b), (a, b)
+        N = {a: [] for a in inst}
+        for i, a in enumerate(inst):
+            for b in inst[i + 1:]:
+                if self.reach[a] & self.reach[b] and self.co_usable(a, b): N[a].append(b); N[b].append(a)
+        assert N == self.conflicts()
+        ex = [(a, b) for i, a in enumerate(inst) for b in inst[i + 1:]
+              if self.reach[a] & self.reach[b] and a[1][0] != b[1][0] and a[1][1] != b[1][1]
+              and not self.follows(a, b) and not self.follows(b, a)]
+        assert ex == self.exclusive()
+        for a, ns in N.items():
             for i, b in enumerate(ns):
                 for c in ns[i + 1:]:
                     if self.co_usable(b, c) and self.jointly_usable(a, b, c): return False
@@ -263,6 +347,36 @@ def _group(P, C, mate, reach=None):
     return Group(P, comps, mate, reach)
 
 
+def _boundary(P, C):
+    """(number of entries, number of exits) of a hidden component, counting 'the path starts / ends inside'."""
+    G = P.G; tails = set(); heads = set(); s = e = 0
+    for x in C:
+        for u in G.predecessors(x):
+            if u not in C: tails.add(u)
+        for v in G.successors(x):
+            if v not in C: heads.add(v)
+        if P.g[x] != NEG: s = 1
+        if P.h[x] != NEG: e = 1
+    return len(tails) + s, len(heads) + e
+
+
+def _hopeless(P, C, paired, max_pairs):
+    """Cheap pre-test for large graphs: with this many entry / exit pairs the group is treated as not certified
+    without building it (Group.certified gives up above max_inst edges anyway).  Only affects speed and
+    which vertices end up hidden."""
+    nt, nh = _boundary(P, C)
+    return nt * nh * (2 if paired else 1) > max_pairs
+
+
+def _net_saving(P, C, g):
+    """Size of what hiding the group removes (vertices and edges) minus what it adds (edges, virtual vertices and
+    pair terms; every conflicting pair is counted as a pair term).  Only used by size_aware selection."""
+    G = P.G
+    removed = len(C) + sum(G.in_degree(x) + G.out_degree(x) for x in C) - G.subgraph(C).number_of_edges()
+    added = len(g.inst) + sum(c.bit_count() for c in g._conflict_masks()) // 2 + 2 * len(g.comps)
+    return removed * len(g.comps) - added
+
+
 def _shape_ok(P, C, paired):
     """Cheap sufficient shapes (only used to rank cut candidates; acceptance always uses Group.certified)."""
     G = P.G; tails = set(); heads = set(); s = e = 0
@@ -279,14 +393,17 @@ def _shape_ok(P, C, paired):
 
 
 def choose_hidden_strand(P, candidates, mate, strategy='min', certify=True, rehide=True, pool=None, reach=None,
-                         max_cut=600):
+                         max_cut=600, max_pairs=10000, log=None, size_aware=False):
     """candidates: acyclic set of vertices, at most one side of every symmetric read.  Their mates are hidden
     with them.  Shrinks the set until every group is certified, then (rehide) tries to hide visible vertices
     of `pool` again one at a time.  Returns (hidden set, groups).
 
     strategy 'in' / 'out' / 'min': make the first merge points / last split points of a rejected component
     visible (as in mimo_compress).  'cut': make visible the single vertex that leaves the fewest hidden
-    vertices in pieces of a bad shape.  All of this is heuristic; every group returned is certified."""
+    vertices in pieces of a bad shape.  All of this is heuristic; every group returned is certified.
+
+    size_aware: keep a group only if hiding it makes the model smaller (_net_saving > 0), and re-hide a vertex
+    only if that increases the total saving.  Default off: hide as many vertices as possible."""
     G = P.G; X0 = set(candidates)
     good = {}                                                # frozenset(component on the canonical side) -> Group
     todo = [frozenset(C) for C in nx.weakly_connected_components(G.subgraph(X0))]
@@ -296,10 +413,15 @@ def choose_hidden_strand(P, candidates, mate, strategy='min', certify=True, rehi
         C = frozenset(C)
         if C not in shape: shape[C] = _shape_ok(P, C, next(iter(C)) in mate)
         return shape[C]
+    n_iter = 0
     while todo:
-        C = todo.pop()
-        g = _group(P, C, mate, reach)
-        if not certify or g.certified(): good[C] = g; continue
+        C = todo.pop(); n_iter += 1
+        if log and n_iter % 500 == 0:
+            log('  shrink: %d steps, %d pieces waiting, %d accepted, %d candidates left' % (n_iter, len(todo), len(good), len(X0)))
+        g = None
+        if not (certify and _hopeless(P, C, next(iter(C)) in mate, max_pairs)):
+            g = _group(P, C, mate, reach)
+            if not certify or g.certified(): good[C] = g; continue
         if strategy == 'cut' and len(C) <= max_cut:
             best = None
             for x in sorted(C, key=str):
@@ -311,8 +433,7 @@ def choose_hidden_strand(P, candidates, mate, strategy='min', certify=True, rehi
                 if best is None or (mass, bnd) < best[0]: best = ((mass, bnd), x, pieces)
             pick = {best[1]}
         else:
-            X = X0 | {mate[x] for x in X0 if x in mate}
-            In, Out, _ = _frontiers(G, X); sub = G.subgraph(C)
+            In, Out, sub = _frontiers(G, C)                  # every hidden neighbour of C is in C
             inv = {x for x in C if len(In[x]) >= 2}; outv = {x for x in C if len(Out[x]) >= 2}
             m_in = {x for x in inv if not any(q in inv for q in sub.predecessors(x))}
             m_out = {x for x in outv if not any(q in outv for q in sub.successors(x))}
@@ -323,17 +444,32 @@ def choose_hidden_strand(P, candidates, mate, strategy='min', certify=True, rehi
             else: pick = min(opts, key=len)
         X0 -= pick
         todo += [frozenset(p) for p in nx.weakly_connected_components(G.subgraph(C - pick))]
+    gain = {}
+    if size_aware:
+        for C in list(good):
+            gain[C] = _net_saving(P, C, good[C])
+            if gain[C] <= 0: del good[C], gain[C]; X0 -= C
+        if log: log('  size-aware: %d pieces kept after shrinking, %d hidden' % (len(good), len(X0)))
     if rehide and certify and pool is not None:
         comp = {x: C for C in good for x in C}
-        changed = True
+        changed = True; n_pass = 0; failed = set()           # failed: candidate components already rejected
         while changed:
-            changed = False
+            changed = False; n_pass += 1
+            if log: log('  re-hide pass %d: %d hidden, %d to try' % (n_pass, len(X0), len(set(pool) - X0)))
             for v in sorted(set(pool) - X0, key=str):
                 near = {comp[y] for y in list(G.predecessors(v)) + list(G.successors(v)) if y in comp}
                 C = frozenset({v}.union(*near))
+                if C in failed: continue
+                failed.add(C)
+                if _hopeless(P, C, v in mate, max_pairs): continue
                 if not nx.is_directed_acyclic_graph(G.subgraph(C)): continue
                 g = _group(P, C, mate, reach)
                 if not g.certified(): continue
+                if size_aware:
+                    gn = _net_saving(P, C, g)
+                    if gn <= sum(gain[D] for D in near): continue
+                    for D in near: del gain[D]
+                    gain[C] = gn
                 for D in near: del good[D]
                 good[C] = g; X0.add(v); changed = True
                 for x in C: comp[x] = C
@@ -345,8 +481,16 @@ def choose_hidden_strand(P, candidates, mate, strategy='min', certify=True, rehi
 # compression
 # ----------------------------------------------------------------------------------------------
 def compress_strand(P, fvs=('greedy', 'min'), strategies=('in', 'out', 'min', 'cut'), prune=True, certify=True,
-                    rehide=True, use_reach=True, labeling=None):
-    """Like mimo_compress.compress, for graphs that contain both orientations of their reads."""
+                    rehide=True, use_reach=True, labeling=None, max_cut=600, max_pairs=10000,
+                    orient_exact_limit=3000, orient_time_limit=120, log=None, size_aware=False):
+    """Like mimo_compress.compress, for graphs that contain both orientations of their reads.
+    max_cut, max_pairs, orient_*: speed limits for large graphs (see choose_hidden_strand, two_face_reads);
+    size_aware: hide a block only when that makes the model smaller, and pick the trial with the largest saving
+    (default: hide as many vertices as possible);
+    log: optional function(str) for progress messages."""
+    import time
+    t0 = time.time()
+    say = (lambda s: log('[%6.1fs] %s' % (time.time() - t0, s))) if log else (lambda s: None)
     G = P.G
     mate, sym = strand_structure(P)
     count = {}
@@ -354,7 +498,8 @@ def compress_strand(P, fvs=('greedy', 'min'), strategies=('in', 'out', 'min', 'c
         if P.phys[v] is not None: count[P.phys[v]] = count.get(P.phys[v], 0) + 1
     forced = {v for v in G if v not in sym and P.phys[v] is not None and count[P.phys[v]] > 1}
     if labeling is not None: side, both = labeling; info = dict(method='given')        # for experiments
-    else: side, both, info = two_face_reads(P, mate, sym) if sym else ({}, set(), {})
+    else: side, both, info = two_face_reads(P, mate, sym, orient_exact_limit, orient_time_limit) if sym else ({}, set(), {})
+    say('orientation: %s' % info)
     two_face = {v for v in sym if P.phys[v] in both}
     rest = G.subgraph([v for v in G if v not in forced and v not in two_face and side.get(v, 0) == 0])
     reach = Reach(G) if use_reach else None
@@ -366,11 +511,15 @@ def compress_strand(P, fvs=('greedy', 'min'), strategies=('in', 'out', 'min', 'c
         for st in strategies: trials.append((name, st, set(rest) - F))
     best = None
     for name, st, cand in trials:
-        X, groups = choose_hidden_strand(P, cand, mate, st, certify, rehide, set(rest), reach)
+        X, groups = choose_hidden_strand(P, cand, mate, st, certify, rehide, set(rest), reach, max_cut, max_pairs,
+                                         log and say, size_aware)
+        say('trial fvs=%s strategy=%s: %d vertices hidden, %d visible' % (name, st, len(X), len(G) - len(X)))
         key = (len(G) - len(X), name, st)
+        if size_aware: key = (-sum(_net_saving(P, g.comps[0].C, g) for g in groups), name, st)
         if best is None or key < best[0]: best = (key, X, groups)
     (_, name, st), X, groups = best
     K = _build_strand(P, X, groups, prune)
+    say('built: %d nodes, %d edges, %d pair terms' % (len(K.nodes), len(K.edges), len(K.pairs)))
     sizes = [len(c.C) for g in groups for c in g.comps]
     K.stats.update(mode='two_strand', original_vertices=len(G), original_edges=G.number_of_edges(), hidden=len(X),
                    visible=len(G) - len(X), symmetric_vertices=len(sym), reads_with_both_faces=len(both),

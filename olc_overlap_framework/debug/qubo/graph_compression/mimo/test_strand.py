@@ -1,7 +1,10 @@
 """Random small two-strand graphs (both orientations of every read, coupled by cross edges):
 two-strand compression vs brute force on the original graph.
 
-    python test_strand.py [N=1000] [seed=1] [ablation] [brute|milp] [big]
+    python test_strand.py [N=1000] [seed=1] [ablation] [brute|milp] [big] [selfcheck] [size_aware]
+
+selfcheck: also compare the bit-mask certificate in mimo_strand with the plain definition on every group.
+size_aware: use the selection that only hides blocks which make the model smaller.
 
 ablation: none | no_cross (drop corrections between a component and its mirror) | no_kappa (drop all
           corrections) | no_cert (accept every hidden component) | no_virtual (drop virtual start / end)
@@ -95,6 +98,7 @@ def gen_dna2(rng):
 
 
 BIG = False
+SIZE_AWARE = False
 
 
 def gen_big2(rng):
@@ -141,7 +145,7 @@ def run(N=1000, seed=1, ablation='none', solver='brute'):
         kind, P = make(rng)
         ref, refp = T1.brute_original(P)
         Q, _ = drop_mirror_components(P)
-        K = compress_strand(Q, certify=ablation != 'no_cert')
+        K = compress_strand(Q, certify=ablation != 'no_cert', size_aware=SIZE_AWARE)
         K = Compressed.from_json(json.loads(json.dumps(K.to_json())))
         via = {e['id']: e['via'] for e in K.edges}
         if ablation == 'no_kappa': K.pairs = {k: 0.0 for k in K.pairs}
@@ -182,6 +186,9 @@ def run(N=1000, seed=1, ablation='none', solver='brute'):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 5 and sys.argv[5] == 'big': BIG = True
+    if 'big' in sys.argv[5:]: BIG = True
+    if 'size_aware' in sys.argv[5:]: SIZE_AWARE = True
+    if 'selfcheck' in sys.argv[5:]:
+        import mimo_strand; mimo_strand.SELF_CHECK = True
     run(int(sys.argv[1]) if len(sys.argv) > 1 else 1000, int(sys.argv[2]) if len(sys.argv) > 2 else 1,
         sys.argv[3] if len(sys.argv) > 3 else 'none', sys.argv[4] if len(sys.argv) > 4 else 'brute')

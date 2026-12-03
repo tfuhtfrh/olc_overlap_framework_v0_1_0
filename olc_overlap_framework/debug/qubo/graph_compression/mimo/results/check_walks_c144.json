@@ -1,0 +1,46 @@
+{
+ "compressed_to_original": {
+  "paths": 3000,
+  "with_hidden_block": 2975,
+  "with_pair_term": 301,
+  "failures": 0,
+  "longest": 18
+ },
+ "original_to_compressed": {
+  "paths": 3000,
+  "with_hidden_block": 2985,
+  "with_pair_term": 1747,
+  "strictly_better": 2968,
+  "failures": 0,
+  "longest": 112
+ },
+ "pair_terms": {
+  "pairs_sampled": 47,
+  "pairs_tested": 8,
+  "with_correction_below_zero": 8,
+  "failures": 0
+ },
+ "stats": {
+  "nodes": 36,
+  "virtual_start": 7,
+  "virtual_end": 7,
+  "edges": 99,
+  "edges_via_hidden": 59,
+  "conflicting_slot_pairs": 83,
+  "pair_corrections": 83,
+  "forbidden_pairs": 36,
+  "original_vertices": 144,
+  "original_edges": 261,
+  "hidden": 122,
+  "visible": 22,
+  "forced_visible_shared_read": 0,
+  "hidden_components": 7,
+  "largest_hidden_component": 88,
+  "choice": {
+   "fvs": "min",
+   "strategy": "out"
+  }
+ },
+ "n": 3000,
+ "seed": 1
+}

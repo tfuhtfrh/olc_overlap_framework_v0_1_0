@@ -73,6 +73,9 @@ PYTHONHASHSEED=0 python check_c144.py $C144/graph.graphml out.json
 PYTHONHASHSEED=0 python test_strand.py 1000 1              # 两条链耦合的随机小图对照暴力搜索
 PYTHONHASHSEED=0 python test_strand.py 1000 9 no_cross     # 消融：应当出现失败
 PYTHONHASHSEED=0 python check_c144_full.py $C144/graph_full_oriented.graphml out.json
+PYTHONHASHSEED=0 python test_strand.py 1000 1 none brute selfcheck    # 同时核对按位运算的证书和逐对写法一致
+PYTHONHASHSEED=0 python test_strand.py 1000 1 none brute size_aware   # “只隐藏划算的块”的选法
+PYTHONHASHSEED=0 python check_walks.py $C144/graph_full_oriented.graphml -n 3000   # 抽样双向核对，不需要求解器
 ```
 
 `diag/` 里是下面几处数字用到的诊断脚本（侧图的结构、可见 read 为什么改不回隐藏、参考朝向的对照、线性松弛的上界）。
@@ -149,6 +152,25 @@ PYTHONHASHSEED=0 python check_c144_full.py $C144/graph_full_oriented.graphml out
 
 - 加了“每个隐藏 read 最多用一次”和 `exclusive` 两类约束（见上面的更正）。不加时，完整正反图的压缩图 200 s 只把上界从 1.81M 降到 1.72M；加上后根节点的上界就是 1,436,393（和原图的松弛相同），0.2 s 解完。
 - 关掉了 HiGHS 的预处理。带着新约束时，HiGHS 1.12.0 的预处理在 1,300 个随机实例里有 7 个误报“无解”（把暴力搜索的最优解固定进去是可行的，关掉预处理也能解出同样的最优值）。关掉后 3,900 个 MILP 随机实例全部一致，complex144 上速度没有变慢。
+
+## 大图上的用法（2026-12-03 夜）
+
+为了能在上万个顶点的图上跑，`mimo_strand.py` 做了几处改动。默认行为不变，上面 complex144 和随机小图的结果和之前相同。
+
+- 证书检查改成按位运算（规则不变）。原来的逐对写法留作参照，`test_strand.py ... selfcheck` 会逐个块比较两者。
+- “改回隐藏”时记住已经被拒绝的候选块；入口数 × 出口数太大的块不建表直接拒绝（`max_pairs`）。这两处只影响速度和隐藏哪些顶点。
+- 新选项 `size_aware=True`：一个块只有在“去掉的顶点和边”多于“新增的边、虚拟顶点和成对项”时才隐藏。默认仍然是隐藏尽量多的顶点。
+  隐藏块的入口出口很多时（图很密，或者两条链被很多 read 缠在一起），默认选法得到的成对项会远多于去掉的边，这时应当用这个选项。
+- `log=print` 输出进度。
+
+`check_walks.py` 是整图解不到最优时用的抽样核对，不需要求解器：
+
+1. 压缩图上随机走合法路径，还原后必须是原图的合法路径，得分相同；
+2. 原图上随机走合法路径，映射到压缩图后必须可行，得分不低于原路径；
+3. 随机抽成对项，构造同时用到两条边的路径，还原后核对得分。
+
+complex144 上每项 3,000 条，单链图和完整正反图都是 0 失败（`results/check_walks_c144.json`、`results/check_walks_c144_full.json`）。
+在完整正反图上故意破坏压缩（跳过证书、去掉成对项）时，第 1 项分别报 1,176 和 182 个错。这个核对只能发现错误，不能代替最优性证明。
 
 ## 局限
 
