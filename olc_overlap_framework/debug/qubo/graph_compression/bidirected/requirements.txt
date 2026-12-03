@@ -1,0 +1,5 @@
+# versions the results in this folder were produced with (Python 3.13)
+networkx==3.7
+numpy==2.5.3
+scipy==1.18.1      # HiGHS MILP through scipy.optimize.milp
+ortools==9.15.6755 # CP-SAT; only needed for the cpsat solver, check_c144_bi.py and the cbs1190 checks

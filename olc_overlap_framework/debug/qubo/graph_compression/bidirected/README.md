@@ -59,6 +59,7 @@ val(P) = τ(首 read, 空着的端) + Σ c_r + Σ w_e + τ(末 read, 空着的�
 | `check_c144_bi.py` | complex144：7 种目标，压缩后（CP-SAT）对照不压缩（单链版的 HiGHS MILP）；另外用带容量约束的 HiGHS MILP 把压缩图再解一遍，记录用时 |
 | `results/` | 日志和结果 JSON；`c144_*/compressed.json` 是压缩图、修正表和还原表 |
 | `cbs1190/` | 酵母 CBS1190 重叠图上的脚本、日志和笔记（数据不在仓库里） |
+| `RESUME.md`、`requirements.txt` | 容器回收之后怎么接着做：东西在哪里、怎么重建环境和结果、还有什么没做 |
 
 `compressed.json`：`nodes`（`id`、`c`、`tauL`、`tauR`、`kind` = read / terminal）、`edges`（`a`、`ea`、`b`、`eb`、`w`、`via`）、
 `pairs`（`e1`、`e2`、`kappa`，null 表示禁止同用）、`restore`、`pair_restore`、`hidden_orientation`、`hidden_block`。
