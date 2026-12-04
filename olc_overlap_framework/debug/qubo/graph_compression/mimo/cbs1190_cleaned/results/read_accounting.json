@@ -1,0 +1,138 @@
+{
+ "original_reads": {
+  "reads": 16978,
+  "bases": 132685419
+ },
+ "original_reads_shorter_than_500": 2615,
+ "collaborator_graph": {
+  "reads": 13843,
+  "reads_without_any_overlap": 7890,
+  "main_component": {
+   "reads": 5612,
+   "bases": 90722098
+  },
+  "main_component_mito_like": 1037
+ },
+ "trimmed_pieces": {
+  "all": {
+   "reads": 14954,
+   "bases": 131491222
+  },
+  "mito_like": {
+   "reads": 4815,
+   "bases": 23318657
+  },
+  "shorter_than_1kb": {
+   "reads": 2435,
+   "bases": 1753644
+  },
+  "contained": {
+   "reads": 6180,
+   "bases": 67176861
+  },
+  "kept": {
+   "reads": 1524,
+   "bases": 39242060
+  },
+  "kept_in_blocks": {
+   "reads": 676,
+   "bases": 29192754
+  },
+  "kept_not_in_blocks": {
+   "reads": 848,
+   "bases": 10049306
+  },
+  "kept_without_any_overlap": {
+   "reads": 820,
+   "bases": 9089288
+  },
+  "kept_in_components_of_2_to_4": {
+   "reads": 28,
+   "bases": 960018
+  },
+  "median_length": {
+   "contained": 5310.5,
+   "kept": 17310.0,
+   "kept_in_blocks": 40495.0,
+   "kept_not_in_blocks": 4540.5
+  }
+ },
+ "main_component_reads_end_up": {
+  "reads": {
+   "in a block of the cleaned graph": 616,
+   "contained in another piece": 3774,
+   "mitochondrial-like": 1030,
+   "kept, not in a block": 181,
+   "shorter than 1 kb": 11
+  },
+  "bases": {
+   "in a block of the cleaned graph": 28281003,
+   "contained in another piece": 52003948,
+   "mitochondrial-like": 6277637,
+   "kept, not in a block": 4125252,
+   "shorter than 1 kb": 34258
+  }
+ },
+ "reference": {
+  "nuclear_bases": 12071326,
+  "covered": {
+   "all_pieces": 11965175,
+   "nuclear_like": 11965175,
+   "mito_like": 42821,
+   "short": 1009006,
+   "contained": 11542290,
+   "kept": 11945763,
+   "in_block": 11516550,
+   "kept_out": 5151855,
+   "original": 11969591,
+   "U": 11889854
+  },
+  "median_depth": {
+   "all_pieces": 7.0,
+   "nuclear_like": 7.0,
+   "mito_like": 0.0,
+   "short": 0.0,
+   "contained": 4.0,
+   "kept": 3.0,
+   "in_block": 2.0,
+   "kept_out": 0.0,
+   "original": 7.0,
+   "U": 7.0
+  },
+  "best_possible": {
+   "main_component": {
+    "stretches": 28,
+    "bases": 11864242,
+    "half_in_stretches_of_at_least": 743621
+   },
+   "original_reads": {
+    "stretches": 27,
+    "bases": 11937617,
+    "half_in_stretches_of_at_least": 755791
+   },
+   "nuclear_like_pieces": {
+    "stretches": 28,
+    "bases": 11930578,
+    "half_in_stretches_of_at_least": 755791
+   },
+   "kept": {
+    "stretches": 27,
+    "bases": 11884033,
+    "half_in_stretches_of_at_least": 755791
+   },
+   "kept_in_blocks": {
+    "stretches": 25,
+    "bases": 11463649,
+    "half_in_stretches_of_at_least": 743621
+   }
+  },
+  "covered_by_contained_but_by_no_kept_piece": 17835,
+  "covered_by_short_but_by_no_kept_piece": 2680,
+  "covered_by_nuclear_like_pieces_but_by_no_kept_piece": 19412,
+  "covered_by_main_component_but_by_no_kept_piece": 6187,
+  "covered_by_main_component_but_by_no_block_piece": 401389,
+  "covered_by_kept_but_by_no_block_piece": 429213,
+  "covered_by_kept_but_not_by_main_component": 62096,
+  "covered_by_blocks_but_not_by_main_component": 28085
+ }
+}

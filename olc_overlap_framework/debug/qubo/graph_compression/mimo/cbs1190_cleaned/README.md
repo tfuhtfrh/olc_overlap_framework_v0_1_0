@@ -48,8 +48,44 @@
 | C2 | 全部 read 按 T2 切开，线粒体样的分出去，重算包含关系。清洗那条线推荐的做法 | 1,524 / 676 | 25 块，2 块两条链连在一起（165 和 79 条） |
 
 U 和 C2 之间差了三件事（去线粒体、切、重算包含关系），所以加了 Un、C1、U2 把它们分开看。
+read 数从 5,612 降到 1,524，主要是重算包含关系去掉的，下一节说明去掉的是什么。
 Un 没有求解的数字，压缩只有一遍的数字：它的大块（4,556 条 read）两次都没有跑完。第一次整条流程在 28 分钟处被后台任务的时间上限停掉，第二次只压缩，25 分钟仍然没完。慢的是“尽量多隐藏”那一遍：单跑“只隐藏划算的块”（`pays_only.py`）只用了 26 秒，大块的模型从 43,078 到 37,454，小 13.1%（`results/Un_big_block_pays_only.json`）。
 表里是建图时的数。打分时在预期两端比不上的弧被丢掉，块会再小一点（比如 C2 丢掉以后只剩 1 块连着两条链），后面的表用的是丢掉以后的数。
+
+## read 少了这么多，序列丢了没有（2026-12-04 补）
+
+按条数看，确实去掉了大部分。按序列看，几乎没丢：少掉的是同一段序列的重复份数。数字来自 `read_accounting.py`（`results/read_accounting.json`）。
+
+原图主分量（U）那 5,612 条 read 的去向：
+
+| 去向 | 条数 | 碱基 |
+| --- | ---: | ---: |
+| 被另一条 read 包含，重算包含关系时去掉 | 3,774 | 52.0 Mb |
+| 线粒体样，分出去 | 1,030 | 6.3 Mb |
+| 留下，进到块里 | 616 | 28.3 Mb |
+| 留下，没进块（和别的留下的 read 连不成 5 条以上的分量） | 181 | 4.1 Mb |
+| 切完以后不到 1 kb | 11 | 0.03 Mb |
+
+“被包含”的意思：另一条 read 和它重叠的范围盖住了它的全长，两端各最多差 1 kb。这样的 read 不带来新的序列。
+清洗后的图不是只从这 5,612 条做的，是从全部原始 read 重新做的。16,978 条原始 read 里不到 500 bp 的 2,615 条先去掉，其余切成 14,954 段：
+线粒体样 4,815 段，不到 1 kb 的 2,435 段，被包含 6,180 段，留下 1,524 段；留下的里面 676 段进了块，848 段没进（长度中位数 4.5 kb，其中 820 段和别的留下的 read 没有一条够建图标准的重叠）。
+
+对着 S288C 的核基因组（12.07 Mb，线粒体不算；比对短于 500 bp 的不算）：
+
+| read 集合 | 条数 | 盖住的参考 | 深度的中位数 | 只看参考位置，最好能连成 |
+| --- | ---: | ---: | ---: | --- |
+| 全部原始 read | 16,978 | 11.97 Mb（99.2%） | 7 | 27 段，一半的碱基在 756 kb 以上的段里 |
+| 原图主分量（U） | 5,612 | 11.89 Mb（98.5%） | 7 | 28 段，744 kb |
+| 清洗后留下的 | 1,524 | 11.95 Mb（99.0%） | 3 | 27 段，756 kb |
+| 其中进到块里的 | 676 | 11.52 Mb（95.4%） | 2 | 25 段，744 kb |
+
+最后一列：把这些 read 在参考上的位置排开，相邻的重叠 1 kb 以上就算连着，数含 5 条以上比对的连续段。它不看图，是这批 read 能达到的上限。
+
+- 被包含而去掉的 6,180 段盖住参考 11.54 Mb，其中没有被留下的 read 盖住的只有 1.8 万个碱基（0.15%）。
+- 原图主分量盖住、留下的 read 没盖住的只有 6 千个碱基。
+- 留下的 read 能达到的连续性和全部原始 read 一样（27 段，756 kb）。少掉的是深度：从 7 层到 3 层。
+- 代价有两处。一是没进块的 848 段：它们盖住的参考里有 0.43 Mb 是块里的 read 没盖住的（原图主分量盖住、块没盖住的是 0.40 Mb）。这部分序列还在，只是在图里没连上。
+  二是深度薄了以后，按位点投票能用的 read 少了（见“图里的弧和参考”）；拼完以后要算一致序列，也得把被包含的 read 放回来。被包含的 read 没有删，只是不进布局图。
 
 ## 每张图上做什么
 
@@ -239,6 +275,7 @@ $R solve_blocks.py $M $W/out/C2/scored.json unvoted $W/out/C2/unvoted jobs=1    
 # 4. 只重做对照参考（不重新求解）、弧的统计、并排的表
 $R solve_blocks.py $M $W/out/C2/scored.json voted $W/out/C2/voted reuse=1
 $R pays_only.py $M $W/out/Un/scored.json $W/out/Un/pays_only.json
+$R read_accounting.py $CLEAN <合作者的图，全部分量 .graphml> $W/data/reads_orig.fa $W/data/reads_T2.fa $W/data/ava_T2.paf $W/data/T2_ref.paf $W/data/orig_ref.paf $W/out/read_accounting.json
 $R arc_check.py $W/out/U/scored.json $W/out/Un/scored.json $W/out/C1/scored.json $W/out/U2/scored.json $W/out/C2/scored.json
 python compare.py results U=U_voted C1=C1_voted U2=U2_voted C2=C2_voted C2_unvoted=C2_unvoted > results/comparison.md
 ```
@@ -261,10 +298,12 @@ C2 的大块几秒钟解完；U2 约 2 分钟（主要是压缩）；U、C1 各�
 | `run_variant.sh` | 一张图从导出到求解的全过程 |
 | `arc_check.py` | 图里的弧按参考分成四类，各类里 S 为正的比例 |
 | `pays_only.py` | 只对一张图最大的块跑“只隐藏划算的块”那一遍压缩 |
+| `read_accounting.py` | 每条 read 的去向，以及各组 read 在参考上盖住多少、最好能连成几段 |
 | `compare.py` | 把几张图的汇总并排成表 |
 | `results/build_graphs*.json` | 五张图建图时的规模 |
 | `results/<图>.params.json` | 每张图估计出的参数（2ε、δ、a、β 等） |
 | `results/<图>_voted.summary.json`、`results/C2_unvoted.summary.json` | 压缩规模、求解状态、对照参考的数字，含逐块的记录 |
 | `results/arc_check.txt` | `arc_check.py` 的输出 |
 | `results/Un_big_block_pays_only.json` | `pays_only.py` 在 Un 上的输出 |
+| `results/read_accounting.json` | `read_accounting.py` 的输出 |
 | `results/comparison.md` | `compare.py` 的输出（比上面的表全） |
