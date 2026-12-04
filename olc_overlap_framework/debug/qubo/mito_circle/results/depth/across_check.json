@@ -1,0 +1,12 @@
+{
+ "options": [],
+ "anchors_with_a_tour": 9,
+ "anchors_with_missed_reads": 0,
+ "missed_reads_by_anchor": {
+  "0": 9
+ },
+ "tours_of_more_than_one_turn": 0,
+ "of_these_with_missed_reads": 0,
+ "anchors_with_missed_reads_and_one_turn": 0,
+ "per_anchor_with_missed_reads": []
+}

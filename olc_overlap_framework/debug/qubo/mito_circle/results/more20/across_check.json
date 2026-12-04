@@ -1,0 +1,170 @@
+{
+ "options": [],
+ "anchors_with_a_tour": 83,
+ "anchors_with_missed_reads": 3,
+ "missed_reads_by_anchor": {
+  "0": 80,
+  "1": 3
+ },
+ "tours_of_more_than_one_turn": 0,
+ "of_these_with_missed_reads": 0,
+ "anchors_with_missed_reads_and_one_turn": 3,
+ "per_anchor_with_missed_reads": [
+  {
+   "anchor_length": 27754,
+   "cut_point": 23750,
+   "taken_out": 10,
+   "truly_across": 11,
+   "missed": 1,
+   "reads_in_tour": 43,
+   "length": 81455,
+   "turns_by_reference": 1.0,
+   "overlaps_of_missed_reads": [
+    {
+     "on_anchor_from": 0,
+     "on_anchor_to": 5516,
+     "strand": "+",
+     "identity": 0.9595
+    },
+    {
+     "on_anchor_from": 5895,
+     "on_anchor_to": 23626,
+     "strand": "+",
+     "identity": 0.6774
+    },
+    {
+     "on_anchor_from": 2727,
+     "on_anchor_to": 18438,
+     "strand": "+",
+     "identity": 0.691
+    },
+    {
+     "on_anchor_from": 1209,
+     "on_anchor_to": 12764,
+     "strand": "-",
+     "identity": 0.7221
+    },
+    {
+     "on_anchor_from": 11037,
+     "on_anchor_to": 27504,
+     "strand": "-",
+     "identity": 0.6547
+    },
+    {
+     "on_anchor_from": 5335,
+     "on_anchor_to": 21911,
+     "strand": "-",
+     "identity": 0.6907
+    },
+    {
+     "on_anchor_from": 8480,
+     "on_anchor_to": 25750,
+     "strand": "+",
+     "identity": 0.686
+    }
+   ]
+  },
+  {
+   "anchor_length": 26978,
+   "cut_point": 23750,
+   "taken_out": 10,
+   "truly_across": 11,
+   "missed": 1,
+   "reads_in_tour": 43,
+   "length": 81432,
+   "turns_by_reference": 1.0,
+   "overlaps_of_missed_reads": [
+    {
+     "on_anchor_from": 0,
+     "on_anchor_to": 5564,
+     "strand": "+",
+     "identity": 0.9744
+    },
+    {
+     "on_anchor_from": 6206,
+     "on_anchor_to": 23652,
+     "strand": "+",
+     "identity": 0.6932
+    },
+    {
+     "on_anchor_from": 7894,
+     "on_anchor_to": 25820,
+     "strand": "-",
+     "identity": 0.6797
+    },
+    {
+     "on_anchor_from": 13084,
+     "on_anchor_to": 25076,
+     "strand": "+",
+     "identity": 0.7291
+    },
+    {
+     "on_anchor_from": 4104,
+     "on_anchor_to": 22272,
+     "strand": "+",
+     "identity": 0.6766
+    },
+    {
+     "on_anchor_from": 1275,
+     "on_anchor_to": 12663,
+     "strand": "-",
+     "identity": 0.7196
+    },
+    {
+     "on_anchor_from": 10175,
+     "on_anchor_to": 24537,
+     "strand": "-",
+     "identity": 0.6842
+    },
+    {
+     "on_anchor_from": 3644,
+     "on_anchor_to": 20721,
+     "strand": "+",
+     "identity": 0.6765
+    }
+   ]
+  },
+  {
+   "anchor_length": 20764,
+   "cut_point": 17500,
+   "taken_out": 10,
+   "truly_across": 11,
+   "missed": 1,
+   "reads_in_tour": 43,
+   "length": 80958,
+   "turns_by_reference": 1.0,
+   "overlaps_of_missed_reads": [
+    {
+     "on_anchor_from": 32,
+     "on_anchor_to": 17290,
+     "strand": "+",
+     "identity": 0.692
+    },
+    {
+     "on_anchor_from": 2997,
+     "on_anchor_to": 18753,
+     "strand": "+",
+     "identity": 0.7162
+    },
+    {
+     "on_anchor_from": 2118,
+     "on_anchor_to": 16942,
+     "strand": "+",
+     "identity": 0.7126
+    },
+    {
+     "on_anchor_from": 1521,
+     "on_anchor_to": 19499,
+     "strand": "-",
+     "identity": 0.6734
+    },
+    {
+     "on_anchor_from": 10685,
+     "on_anchor_to": 16464,
+     "strand": "-",
+     "identity": 0.7307
+    }
+   ]
+  }
+ ]
+}

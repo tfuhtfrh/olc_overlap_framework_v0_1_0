@@ -3,7 +3,11 @@
     python solve_circle.py <mimo dir> <scored.json> <unvoted|voted> <all-vs-all PAF of the reads | none>
                            <reads against the DOUBLED reference, PAF | none> <mito contig> <its length> <out prefix> [key=value ...]
     keys: tl=120 (seconds per MILP)  min_reads=5  anchors=all|<n> (how many anchor reads to try, longest first)
-          margin=300 (bp around the cut point)  direct=1 (also solve the uncompressed model)
+          margin=300 (bp around the cut point)  across_idn=0.88 (identity from which an overlap may say "lies across")
+          direct=1 (also solve the uncompressed model)  linear=1 (also solve the unchanged problem)
+          jobs=1 (anchors solved in parallel processes; the result does not depend on it)
+          across_full=0 with across_idn=0.92: the first, too strict reading of "lies across" (aligned part only,
+          threshold of the graph), kept to reproduce the test in which it let a few tours go round twice
 
 The objective is unchanged (score.py):  value = sum over used reads of beta * length + sum over adjacent pairs of S.
 What a circle needs, and how it is done here without touching the compression or the solver:
@@ -20,12 +24,18 @@ What a circle needs, and how it is done here without touching the compression or
            once.  The cut point is the point of the anchor (1 kb away from its ends) that the fewest reads lie
            across, among the points that leave a way round at all (a point near an end of the anchor takes out
            every read that overlaps that end; such points are skipped: candidates are tried in order, fewest
-           reads first).  "Lies across" is read off the overlaps: the all-vs-all PAF if given, and always the arcs
-           of the graph (an arc anchor -> x with overlap o says x covers the last o bases of the anchor).
+           reads first).  "Lies across" is read off the overlaps: the arcs of the graph (an arc anchor -> x with
+           overlap o says x covers the last o bases of the anchor) and, if given, the all-vs-all PAF.  From the
+           PAF every overlap of >= 1 kb with identity >= across_idn counts, and the other read is taken at its
+           full length: laid on the anchor the way the overlap says, also where the alignment itself stops early.
+           The threshold is deliberately lower than that of the graph (0.92): a read that is wrongly kept across
+           the cut point opens a second way round and the objective takes it (more reads, more value), a read
+           that is wrongly taken out costs nothing but its place in the layout.
            The price: the reads taken out are not placed.  The anchor itself covers that stretch.
 
-Every read of the block is tried as anchor (or the <n> longest); the tour with the highest value is the answer, the
-others show how much the result depends on the choice.  Each problem is compressed twice (hide as much as possible /
+Every read of the block is tried as anchor (or the <n> longest).  The tours of the different anchors should have about
+the same length; the answer is the tour with the highest value among those within 20 % of the median length, and the
+tours set aside are reported (a tour of twice the common length is a tour that found a way round twice).  Each problem is compressed twice (hide as much as possible /
 hide only what pays) and solved as compressed and as uncompressed model with HiGHS, like the nuclear blocks.
 
 Check against the reference (never used above): reads are placed on the doubled mitochondrial contig, positions are
@@ -43,8 +53,8 @@ from mimo_solve import solve_milp, restore                       # noqa: E402
 from mimo_strand import compress_strand                          # noqa: E402
 
 SCORED, VAR, AVA, RPAF, MITO, GLEN, PREFIX = sys.argv[2:9]; GLEN = int(GLEN)
-o = dict(tl='120', min_reads='5', anchors='all', margin='300', direct='1'); o.update(a.split('=', 1) for a in sys.argv[9:])
-TL = float(o['tl']); MINR = int(o['min_reads']); MARGIN = int(o['margin'])
+o = dict(tl='120', min_reads='5', anchors='all', margin='300', across_idn='0.88', direct='1', linear='1', jobs='1'); o.update(a.split('=', 1) for a in sys.argv[9:])
+TL = float(o['tl']); MINR = int(o['min_reads']); MARGIN = int(o['margin']); ACROSS = float(o['across_idn']); JOBS = int(o['jobs'])
 sc = json.load(open(SCORED)); beta = sc['params']['beta'][VAR]; col = 3 if VAR == 'unvoted' else 4
 flip = lambda x: x[:-1] + ('-' if x[-1] == '+' else '+')
 L = sc['nodes']
@@ -75,8 +85,11 @@ if AVA != 'none':
         qs, qe, ts, te = int(c[2]), int(c[3]), int(c[7]), int(c[8])
         if min(qe - qs, te - ts) < 1000: continue
         dv = [x for x in c[12].split('\t') if x.startswith('dv:f:')]
-        if (1.0 - float(dv[0][5:]) if dv else int(c[9]) / max(1, int(c[10]))) < 0.92: continue      # the thresholds of the graph
-        ON[q].append((qs, qe, t)); ON[t].append((ts, te, q))
+        if (1.0 - float(dv[0][5:]) if dv else int(c[9]) / max(1, int(c[10]))) < ACROSS: continue
+        ql, tl = int(c[1]), int(c[6])                 # the other read at its full length, laid on this read as the overlap says
+        if o.get('across_full', '1') != '1': ON[q].append((qs, qe, t)); ON[t].append((ts, te, q))        # (aligned part only)
+        elif c[4] == '+': ON[q].append((qs - ts, qe + (tl - te), t)); ON[t].append((ts - qs, te + (ql - qe), q))
+        else:           ON[q].append((qs - (tl - te), qe + ts, t)); ON[t].append((ts - (ql - qe), te + qs, q))
 
 
 def cut_points(r, reads):
@@ -212,15 +225,22 @@ def judge(seq, closed):
                 contig_covered=cov, contig_length=GLEN)
 
 
+def _one(job): return circle(BLOCKS[job[0]][0], BLOCKS[job[0]][1], job[1])
+
+
 if __name__ == '__main__':
-    t0 = time.time(); out = []; private = []
+    t0 = time.time(); out = []; private = []; pool = None
+    if JOBS > 1:                                   # started before the first solve: the solver's own threads do not survive a fork
+        import multiprocessing
+        pool = multiprocessing.get_context('fork').Pool(JOBS)
     for bi, (C, reads, glued) in enumerate(BLOCKS):
         H = G.subgraph(C); scc = sorted(nx.strongly_connected_components(H), key=len, reverse=True)
         row = dict(block=bi, reads=len(reads), vertices=len(C), arcs=H.number_of_edges(), both_strands_inside=glued,
                    strongly_connected_parts=[len(x) for x in scc[:6]],
                    reads_on_mito_contig=sum(1 for r in reads if r in TRUTH), reads_placed=sum(1 for r in reads if travel(r + '+')))
         # 1. the problem as it is: one path, free ends
-        r, best = linear(C); row['linear'] = r
+        r, best = linear(C) if o['linear'] == '1' else ({}, None)
+        if o['linear'] == '1': row['linear'] = r
         if best:
             row['linear'].update(value=best[0], reads_in_path=len(best[1]), source=best[2])
             if TRUTH: row['linear']['against_reference'] = judge(best[1], False)
@@ -228,17 +248,23 @@ if __name__ == '__main__':
         cand = sorted(reads, key=lambda x: -L[x + '+'])
         if o['anchors'] != 'all': cand = cand[:int(o['anchors'])]
         tours = []
-        for a in cand:
-            ar, tour = circle(C, reads, a); ar['anchor'] = len(tours)
+        results = pool.map(_one, [(bi, a) for a in cand], chunksize=1) if pool else map(_one, [(bi, a) for a in cand])
+        for ar, tour in results:
+            ar['anchor'] = len(tours)
             if tour and TRUTH: ar['against_reference'] = judge(tour, True)
             tours.append((ar, tour)); print(json.dumps(ar), flush=True)
         ok = [(ar, t) for ar, t in tours if t]
         row['anchors_tried'] = len(tours); row['anchors_with_a_tour'] = len(ok)
         if ok:
-            bar, bt = max(ok, key=lambda x: x[0]['value'])
+            med = sorted(ar['length'] for ar, _ in ok)[len(ok) // 2]
+            common = [x for x in ok if abs(x[0]['length'] - med) <= 0.2 * med]            # tours of about the common length
+            bar, bt = max(common, key=lambda x: x[0]['value'])
             canon = lambda t: tuple(t[t.index(min(t)):] + t[:t.index(min(t))])
             kinds = collections.Counter(canon(t) for _, t in ok)
-            row['circle'] = dict(bar, distinct_tours=len(kinds), anchors_giving_the_best_tour=kinds[canon(bt)],
+            row['circle'] = dict(bar, median_length_over_anchors=med, anchors_within_20_percent_of_it=len(common),
+                                 lengths_set_aside=sorted(ar['length'] for ar, _ in ok if abs(ar['length'] - med) > 0.2 * med),
+                                 highest_value_of_all_anchors=round(max(ar['value'] for ar, _ in ok), 1),
+                                 distinct_tours=len(kinds), anchors_giving_the_best_tour=kinds[canon(bt)],
                                  lengths_over_anchors=sorted(ar['length'] for ar, _ in ok), values_over_anchors=sorted(round(ar['value'], 1) for ar, _ in ok),
                                  all_proven_and_equal=all(ar.get('both_proven') and ar.get('same_value') for ar, _ in ok) if o['direct'] == '1' else None,
                                  model_before_total=sum(ar['model_before'] for ar, _ in ok), model_pays_total=sum(ar['pays']['model'] for ar, _ in ok),
@@ -248,6 +274,7 @@ if __name__ == '__main__':
         row['per_anchor'] = [ar for ar, _ in tours]
         out.append(row)
         print('BLOCK ' + json.dumps({k: v for k, v in row.items() if k != 'per_anchor'}), flush=True)
+    if pool: pool.close(); pool.join()
     S = dict(variant=VAR, beta=beta, options=o, graph_reads=len({v[:-1] for v in G}), graph_arcs=G.number_of_edges(),
              blocks=len(BLOCKS), reads_in_blocks=sum(len(b[1]) for b in BLOCKS), seconds_total=round(time.time() - t0, 1), per_block=out)
     json.dump(S, open(PREFIX + '.summary.json', 'w'), indent=1)

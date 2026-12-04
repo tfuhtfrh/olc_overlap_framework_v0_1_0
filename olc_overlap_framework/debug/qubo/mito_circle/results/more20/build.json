@@ -1,0 +1,37 @@
+{
+ "options": {
+  "min_len": "20000",
+  "tol": "1000",
+  "contained": "0"
+ },
+ "reads": 2558,
+ "bases": 15106389,
+ "at_least_min_len": 84,
+ "contained": 0,
+ "kept": 84,
+ "kept_bases": 2198364,
+ "kept_length_quartiles": [
+  20379,
+  22096,
+  24313,
+  29021,
+  49054
+ ],
+ "arcs": 4120,
+ "reads_without_arcs": 0,
+ "components_with_2_or_more_reads": [
+  {
+   "reads": 84,
+   "vertices": 168,
+   "both_strands_inside": true,
+   "bases": 2198364,
+   "arcs": 4120,
+   "largest_strongly_connected_parts": [
+    83,
+    83,
+    1,
+    1
+   ]
+  }
+ ]
+}

@@ -6,13 +6,16 @@
   "min_reads": "5",
   "anchors": "all",
   "margin": "300",
-  "direct": "1"
+  "across_idn": "0.88",
+  "direct": "1",
+  "linear": "1",
+  "jobs": "1"
  },
  "graph_reads": 12,
  "graph_arcs": 72,
  "blocks": 1,
  "reads_in_blocks": 11,
- "seconds_total": 1.2,
+ "seconds_total": 1.4,
  "per_block": [
   {
    "block": 0,
@@ -34,14 +37,14 @@
      "edges": 80,
      "pairs": 2,
      "model": 108,
-     "seconds": 0.91
+     "seconds": 1.04
     },
     "pays": {
      "nodes": 22,
      "edges": 72,
      "pairs": 0,
      "model": 94,
-     "seconds": 0.06
+     "seconds": 0.08
     },
     "model_before": 94,
     "compressed": {
@@ -96,10 +99,10 @@
     }
    },
    "anchors_tried": 11,
-   "anchors_with_a_tour": 10,
+   "anchors_with_a_tour": 9,
    "circle": {
     "anchor_length": 49054,
-    "cut_point": 26500,
+    "cut_point": 26750,
     "cut_points_tried": 1,
     "reads_across_cut_point": 1,
     "reads_left": 10,
@@ -171,6 +174,10 @@
      "contig_covered": 84800,
      "contig_length": 85779
     },
+    "median_length_over_anchors": 77212,
+    "anchors_within_20_percent_of_it": 9,
+    "lengths_set_aside": [],
+    "highest_value_of_all_anchors": 11332.7,
     "distinct_tours": 9,
     "anchors_giving_the_best_tour": 1,
     "lengths_over_anchors": [
@@ -182,7 +189,6 @@
      77343,
      77364,
      77543,
-     79467,
      79467
     ],
     "values_over_anchors": [
@@ -193,19 +199,18 @@
      9808.0,
      10320.6,
      10579.3,
-     10579.3,
      11270.4,
      11332.7
     ],
     "all_proven_and_equal": true,
-    "model_before_total": 253,
-    "model_pays_total": 30,
-    "model_max_hide_total": 30
+    "model_before_total": 223,
+    "model_pays_total": 27,
+    "model_max_hide_total": 27
    },
    "per_anchor": [
     {
      "anchor_length": 49054,
-     "cut_point": 26500,
+     "cut_point": 26750,
      "cut_points_tried": 1,
      "reads_across_cut_point": 1,
      "reads_left": 10,
@@ -717,8 +722,8 @@
      "anchor_length": 24664,
      "cut_point": 5750,
      "cut_points_tried": 1,
-     "reads_across_cut_point": 2,
-     "reads_left": 9,
+     "reads_across_cut_point": 3,
+     "reads_left": 8,
      "max_hide": {
       "nodes": 2,
       "edges": 1,
@@ -865,86 +870,20 @@
     {
      "anchor_length": 23466,
      "cut_point": 17750,
-     "cut_points_tried": 10,
-     "reads_across_cut_point": 7,
-     "reads_left": 4,
+     "cut_points_tried": 8,
+     "reads_across_cut_point": 9,
+     "reads_left": 2,
      "feasible": false,
      "anchor": 9
     },
     {
      "anchor_length": 12650,
-     "cut_point": 8250,
-     "cut_points_tried": 1,
-     "reads_across_cut_point": 3,
-     "reads_left": 8,
-     "max_hide": {
-      "nodes": 2,
-      "edges": 1,
-      "pairs": 0,
-      "model": 3,
-      "seconds": 0.0
-     },
-     "pays": {
-      "nodes": 2,
-      "edges": 1,
-      "pairs": 0,
-      "model": 3,
-      "seconds": 0.0
-     },
-     "model_before": 30,
-     "compressed": {
-      "value": 10579.344876547144,
-      "optimal": true,
-      "status": "optimal",
-      "seconds": 0.01,
-      "reads_used": 9,
-      "check": "ok",
-      "revalued": 10579.344876547144,
-      "consistent": true
-     },
-     "direct": {
-      "value": 10579.344876547144,
-      "optimal": true,
-      "status": "optimal",
-      "seconds": 0.01,
-      "reads_used": 9,
-      "check": "ok",
-      "revalued": 10579.344876547144,
-      "consistent": true
-     },
-     "both_proven": true,
-     "same_value": true,
-     "feasible": true,
-     "value": 10579.344876547144,
-     "reads_in_tour": 8,
-     "source": "compressed",
-     "length": 79467,
-     "anchor": 10,
-     "against_reference": {
-      "reads": 8,
-      "reads_placed": 7,
-      "reads_on_the_contig_in_pieces": 1,
-      "reads_not_on_the_contig": 0,
-      "joins": {
-       "offset": 2,
-       "consistent": 5
-      },
-      "layout_length": 79467,
-      "reference_steps_sum": 85779,
-      "turns_by_reference": 1.0,
-      "turns_by_length": 0.926,
-      "step_differences_layout_minus_reference": [
-       2781,
-       -422,
-       -245,
-       106,
-       -286,
-       213,
-       -8459
-      ],
-      "contig_covered": 84800,
-      "contig_length": 85779
-     }
+     "cut_point": 7750,
+     "cut_points_tried": 4,
+     "reads_across_cut_point": 5,
+     "reads_left": 6,
+     "feasible": false,
+     "anchor": 10
     }
    ]
   }
