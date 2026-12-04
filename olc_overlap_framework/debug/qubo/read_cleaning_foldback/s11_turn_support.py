@@ -21,6 +21,7 @@ Everything else is treated as an artefact of this one molecule: cut at the turn,
 minimap2 chains the two arms of an inverted repeat across a spacer of up to ~10 kb into one alignment, so "fold-back" here
 includes inverted repeats with a short spacer; "arm" below is half of the whole structure (arms + spacer).
 Also counted, for information: reads without any self-inverted structure whose alignment stops at the turn while they go on.
+For the artefacts the places where such reads stop are written out ('stops', 50 bp bins): s12 uses them to find the real switch point.
 """
 import sys, json, collections
 sys.path.insert(0, '.')
@@ -50,6 +51,7 @@ print('self-inverted reads:', len(F), collections.Counter(b['kind'] for b in F.v
 
 # evidence from the other reads
 span = collections.defaultdict(set); cross = collections.defaultdict(list); straight = collections.defaultdict(set)
+stops = collections.defaultdict(collections.Counter)   # A -> {50 bp bin: reads without a self-inverted structure that stop aligning there and go on >= 500 bp}
 for q, ql, qs, qe, sd, t, tl, ts, te, idn in other:
     for A, B, bl, bs, be, s, e in ((t, q, ql, qs, qe, ts, te), (q, t, tl, ts, te, qs, qe)):
         f = F.get(A)
@@ -60,6 +62,9 @@ for q, ql, qs, qe, sd, t, tl, ts, te, idn in other:
             if g is not None:
                 pos = s + (g['c'] - bs) if sd == '+' else s + (be - g['c'])
                 if abs(pos - c) <= 100 and abs((g['hi'] - g['lo']) - (f['hi'] - f['lo'])) <= 600: span[A].add(B)
+        if B not in F and e - s >= 600 and idn >= 0.9:
+            if ((bl - be) if sd == '+' else bs) >= 500 and f['lo'] + 200 < e < f['hi'] - 200: stops[A][e // 50] += 1
+            if (bs if sd == '+' else (bl - be)) >= 500 and f['lo'] + 200 < s < f['hi'] - 200: stops[A][s // 50] += 1
         if s <= c - 300 and e >= c + 300: cross[A].append((B, bs, be, sd, s, e))
         elif B not in F and e - s >= 500 and f['kind'] == 'foldback':
             if abs(e - c) <= 300 and ((bl - be) if sd == '+' else bs) >= 500: straight[A].add(B)
@@ -76,6 +81,8 @@ for A, f in F.items():
             cb = F[B]['c']; pos = s + (cb - bs) if sd == '+' else s + (be - cb)
             if abs(pos - f['c']) <= 100 and f['hi'] - f['lo'] <= F[B]['hi'] - F[B]['lo'] + 400: cls[A] = 'real_same_site'; break
 for A in F: F[A]['class'] = cls.get(A, 'artefact_cut')
+for A in F:
+    if F[A]['class'] == 'artefact_cut': F[A]['stops'] = sorted(stops[A].items())
 AT = lambda r: gc[r] < 0.27
 print('\nclass by kind and GC group:')
 tab = collections.Counter((f['kind'], 'AT-rich' if AT(r) else 'other', f['class']) for r, f in F.items())

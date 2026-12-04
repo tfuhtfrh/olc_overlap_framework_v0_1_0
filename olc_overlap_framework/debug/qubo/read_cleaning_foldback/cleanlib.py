@@ -93,3 +93,35 @@ class Runner:
             Cm = max(nx.weakly_connected_components(G), key=len)
             nx.write_graphml(G.subgraph(sorted(Cm)).copy(), '%s/cbs1190_%s_main.graphml' % (self.gdir, tag))
         self.res.append(dict(config=name, removed=rem, **s)); return G
+
+def orientation_assign(G):
+    """Give every read one direction so that as many overlaps as possible agree (spanning forest, longest overlaps
+    first, then single-read flips).  Returns (pairs, direction, pairs that still disagree); the last is an upper bound."""
+    P = collections.defaultdict(lambda: [0, 0])          # pair -> [best overlap saying "same strand", best saying "opposite"]
+    for u, v, d in G.edges(data=True):
+        a, b = u[:-1], v[:-1]
+        if a == b: continue
+        k = (a, b) if a < b else (b, a); i = 0 if u[-1] == v[-1] else 1; P[k][i] = max(P[k][i], d['aln_span'])
+    root = {}; sgn = {}
+    def fnd(x):
+        if x not in root: root[x] = x; sgn[x] = 1
+        stack = []
+        while root[x] != x: stack.append(x); x = root[x]
+        acc = 1
+        for y in reversed(stack): acc *= sgn[y]; root[y] = x; sgn[y] = acc
+        return x
+    for (a, b), (ss, so) in sorted(P.items(), key=lambda kv: -max(kv[1])):
+        sign = 1 if ss >= so else -1; ra = fnd(a); rb = fnd(b)
+        if ra != rb: root[ra] = rb; sgn[ra] = sgn[a] * sgn[b] * sign
+    for r in list(root): fnd(r)
+    sig = dict(sgn); nb = collections.defaultdict(list)
+    for (a, b), (ss, so) in P.items():
+        for sign, sp in ((1, ss), (-1, so)):
+            if sp: nb[a].append((b, sign)); nb[b].append((a, sign))
+    improved = True
+    while improved:
+        improved = False
+        for r in nb:
+            if 2 * sum(1 for o, sign in nb[r] if sig[r] * sig[o] != sign) > len(nb[r]): sig[r] = -sig[r]; improved = True
+    bad = [(a, b) for (a, b), (ss, so) in P.items() if (ss and sig[a] * sig[b] != 1) or (so and sig[a] * sig[b] != -1)]
+    return P, sig, bad

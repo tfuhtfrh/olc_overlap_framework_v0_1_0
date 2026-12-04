@@ -1,0 +1,56 @@
+
+== A0  original reads
+   pieces 14363, 131.8 Mb | real structures still in one piece 162 of 162 | reads that still fold back: 2906 (not AT-rich 1105)
+   collaborator read set                      reads with overlaps  5955 | adjacent pairs  23925 | dual pairs  2690 | disagreeing pairs  3784 | strand-coupled reads  2769
+     ... mitochondrial-like pieces set aside  reads with overlaps  4815 | adjacent pairs  17210 | dual pairs   117 | disagreeing pairs   480 | strand-coupled reads  1291
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 92, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 1 (1000 reads, 38.6 Mb; largest 1000 reads) | clean blocks 2 (17 reads, 0.6 Mb) | dual pairs 232 | disagreeing pairs 405
+     ... mitochondrial-like pieces set aside  glued blocks 1 (848 reads, 34.7 Mb; largest 848 reads) | clean blocks 3 (25 reads, 0.9 Mb) | dual pairs 47 | disagreeing pairs 78
+
+== P2  special cases: cut at the symmetry centre + split joins
+   pieces 13087, 121.1 Mb | real structures still in one piece 147 of 162 | reads that still fold back: 119 (not AT-rich 70)
+   collaborator read set                      reads with overlaps  5441 | adjacent pairs  25206 | dual pairs    32 | disagreeing pairs   311 | strand-coupled reads   662
+     ... mitochondrial-like pieces set aside  reads with overlaps  4857 | adjacent pairs  18287 | dual pairs    23 | disagreeing pairs   207 | strand-coupled reads    21
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read with a real inverted structure': 19, 'a read that still folds back': 4}
+   contained reads recomputed                 glued blocks 2 (333 reads, 13.3 Mb; largest 176 reads) | clean blocks 16 (343 reads, 15.3 Mb) | dual pairs 5 | disagreeing pairs 15
+     ... mitochondrial-like pieces set aside  glued blocks 2 (263 reads, 11.4 Mb; largest 157 reads) | clean blocks 17 (367 reads, 16.4 Mb) | dual pairs 4 | disagreeing pairs 7
+
+== P3  special cases: cut at the switch point + split joins
+   pieces 13197, 121.6 Mb | real structures still in one piece 146 of 162 | reads that still fold back: 117 (not AT-rich 71)
+   collaborator read set                      reads with overlaps  5552 | adjacent pairs  26718 | dual pairs    39 | disagreeing pairs   308 | strand-coupled reads   706
+     ... mitochondrial-like pieces set aside  reads with overlaps  4937 | adjacent pairs  18766 | dual pairs    28 | disagreeing pairs   204 | strand-coupled reads    21
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read with a real inverted structure': 24, 'a read that still folds back': 4}
+   contained reads recomputed                 glued blocks 2 (336 reads, 13.6 Mb; largest 199 reads) | clean blocks 16 (327 reads, 14.9 Mb) | dual pairs 5 | disagreeing pairs 14
+     ... mitochondrial-like pieces set aside  glued blocks 2 (300 reads, 12.9 Mb; largest 199 reads) | clean blocks 16 (327 reads, 14.9 Mb) | dual pairs 4 | disagreeing pairs 7
+
+== T1k1  one rule: cut where no other read runs through
+   pieces 15331, 131.4 Mb | real structures still in one piece 162 of 162 | reads that still fold back: 2656 (not AT-rich 854)
+   collaborator read set                      reads with overlaps  6237 | adjacent pairs  26030 | dual pairs  2705 | disagreeing pairs  3529 | strand-coupled reads  1100
+     ... mitochondrial-like pieces set aside  reads with overlaps  5085 | adjacent pairs  19093 | dual pairs    41 | disagreeing pairs   104 | strand-coupled reads    27
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 16, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 2 (282 reads, 9.8 Mb; largest 169 reads) | clean blocks 33 (431 reads, 19.5 Mb) | dual pairs 146 | disagreeing pairs 207
+     ... mitochondrial-like pieces set aside  glued blocks 2 (184 reads, 7.0 Mb; largest 113 reads) | clean blocks 33 (431 reads, 19.5 Mb) | dual pairs 3 | disagreeing pairs 6
+
+== T1k2  one rule, at least 2 reads must run through
+   pieces 15646, 131.4 Mb | real structures still in one piece 162 of 162 | reads that still fold back: 2690 (not AT-rich 889)
+   collaborator read set                      reads with overlaps  6623 | adjacent pairs  26641 | dual pairs  2714 | disagreeing pairs  3529 | strand-coupled reads  1099
+     ... mitochondrial-like pieces set aside  reads with overlaps  5471 | adjacent pairs  19687 | dual pairs    42 | disagreeing pairs    93 | strand-coupled reads    27
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 17, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 2 (227 reads, 7.4 Mb; largest 165 reads) | clean blocks 42 (402 reads, 17.5 Mb) | dual pairs 141 | disagreeing pairs 193
+     ... mitochondrial-like pieces set aside  glued blocks 2 (130 reads, 4.6 Mb; largest 68 reads) | clean blocks 42 (402 reads, 17.5 Mb) | dual pairs 2 | disagreeing pairs 2
+
+== T2  one rule, cut only where reads on both sides stop and go on (a join)
+   pieces 14954, 131.5 Mb | real structures still in one piece 162 of 162 | reads that still fold back: 2677 (not AT-rich 872)
+   collaborator read set                      reads with overlaps  6177 | adjacent pairs  25876 | dual pairs  2712 | disagreeing pairs  3728 | strand-coupled reads  1101
+     ... mitochondrial-like pieces set aside  reads with overlaps  5027 | adjacent pairs  18939 | dual pairs    48 | disagreeing pairs   304 | strand-coupled reads    27
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 23, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 2 (343 reads, 12.5 Mb; largest 178 reads) | clean blocks 23 (432 reads, 19.6 Mb) | dual pairs 147 | disagreeing pairs 208
+     ... mitochondrial-like pieces set aside  glued blocks 2 (244 reads, 9.6 Mb; largest 165 reads) | clean blocks 23 (432 reads, 19.6 Mb) | dual pairs 4 | disagreeing pairs 7
+
+== TD  one rule, relative to the local depth (half)
+   pieces 16134, 131.1 Mb | real structures still in one piece 161 of 162 | reads that still fold back: 2548 (not AT-rich 845)
+   collaborator read set                      reads with overlaps  6571 | adjacent pairs  38544 | dual pairs  1825 | disagreeing pairs  2148 | strand-coupled reads  1252
+     ... mitochondrial-like pieces set aside  reads with overlaps  5281 | adjacent pairs  24792 | dual pairs    36 | disagreeing pairs    85 | strand-coupled reads    25
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 11, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 1 (59 reads, 1.4 Mb; largest 59 reads) | clean blocks 40 (536 reads, 23.1 Mb) | dual pairs 78 | disagreeing pairs 83
+     ... mitochondrial-like pieces set aside  glued blocks 0 (0 reads, 0.0 Mb; largest 0 reads) | clean blocks 40 (536 reads, 23.1 Mb) | dual pairs 0 | disagreeing pairs 0
