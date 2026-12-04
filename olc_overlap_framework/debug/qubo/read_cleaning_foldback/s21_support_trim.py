@@ -22,6 +22,11 @@ Variants written in one go (reads_<name>.fa and pieces_<name>.tsv in <out_dir>):
         runs through the read 0.4-1.5 kb to its left and to its right (and always when none does).  Needed where the
         depth is in the hundreds and fold-back reads are dense: there a few other fold-backs that turn close by are
         chained through the turn by the aligner (minimap2 ava-ont allows a 2 kb shift inside one alignment).
+  T3    k = 1, and cut only where at least one other read, on EITHER side, stops aligning at the stretch while it goes
+        on itself for >= 500 bp.  Such a read says "the genome continues differently here".  Where the reads on both
+        sides simply end, the stretch is a thin place of the coverage and the read is the only link across it: not cut.
+        (Added after the check against a reference, s23: T1k1 and TD cut 38 such single links.)
+  TD3   TD with the same condition.
 """
 import sys, os, json, collections
 sys.path.insert(0, '.')
@@ -72,7 +77,9 @@ def pieces(r, k, need_stops):
         if need_stops:
             left = sum(1 for s, e, cb, ca in hs if e1 - 100 <= e <= e1 + 500 and ca)
             right = sum(1 for s, e, cb, ca in hs if s2 - 500 <= s <= s2 + 100 and cb)
-            if left < need_stops or right < need_stops: continue
+            if need_stops == 'either':
+                if left + right < 1: continue
+            elif left < need_stops or right < need_stops: continue
         ncut += 1; out.append((a, e1))
         if s2 - e1 > DROP: out.append((e1, s2))
         a = s2
@@ -81,7 +88,7 @@ def pieces(r, k, need_stops):
 
 os.makedirs(outd, exist_ok=True); summary = {}
 ONLY = sys.argv[4].split(',') if len(sys.argv) > 4 else None
-for name, k, need in (('T1k1', 1, 0), ('T1k2', 2, 0), ('T2', 1, 1), ('TD', 'depth', 0)):
+for name, k, need in (('T1k1', 1, 0), ('T1k2', 2, 0), ('T2', 1, 1), ('TD', 'depth', 0), ('T3', 1, 'either'), ('TD3', 'depth', 'either')):
     if ONLY and name not in ONLY: continue
     st = collections.Counter()
     with open('%s/reads_%s.fa' % (outd, name), 'w') as f, open('%s/pieces_%s.tsv' % (outd, name), 'w') as g:

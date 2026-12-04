@@ -3,7 +3,7 @@
 THE REFERENCE IS USED FOR CHECKING ONLY.  No step that finds, cuts or drops reads ever sees it (rule 4 stays unused).
 
     minimap2 -x map-ont -c --secondary=no -t 4 ref.fa <reads of the set>.fa > <ref_dir>/<label>.paf     # A0 P2 T1k1 TD
-    python -I s23_reference_check.py <scratch_dir> <ref_dir> [labels...]
+    python -I s23_reference_check.py <scratch_dir> <ref_dir> [labels...]      # default A0 P2 T1k1 TD; also T2 T3 TD3
 
 <scratch_dir> as in s22 (work/, r2/, trim/).  The reference here is S. cerevisiae S288C (R64, GCF_000146045.2); the
 strain that was sequenced is a different one, so a difference from the reference is not always an error of the read.
@@ -21,7 +21,9 @@ What is measured
     stretch of the reference; do neighbouring blocks overlap in the reference and why are they not joined;
 (4) overlaps of the graph: do the two reads lie on top of each other in the reference, in the stated orientation;
     which right overlaps of the original graph are gone after cleaning;
-(5) the reads called "real inverted structure" and "artefact fold-back" by s11: what the reference says.
+(5) the reads called "real inverted structure" and "artefact fold-back" by s11: what the reference says;
+(6) with two or more sets: the turns and jumps seen in one read only - which method cuts which, how long the shorter
+    side of the read is, and whether other reads run straight on there (so that reads alone could have told).
 """
 import sys, os, re, json, collections
 sys.path.insert(0, '.')
@@ -115,7 +117,7 @@ def junctions(al):
                 m = {a0['t'] in MITO, b['t'] in MITO}
                 out.append(dict(lo=min(a0['qe'], b['qs']), hi=max(a0['qe'], b['qs']), kind=kind, ends=tuple(sorted(((a0['t'], ea), (b['t'], sb)))),
                                 where='mito' if m == {True} else 'nuclear' if m == {False} else 'mito|nuclear',
-                                uniq=min(a0['mq'], b['mq']) >= UNIQ))
+                                uniq=min(a0['mq'], b['mq']) >= UNIQ, de=(a0['de'], b['de'])))
         prev = a
     return out
 
@@ -205,28 +207,47 @@ byt = {t: (np.array([x[0] for x in v]), np.array([x[1] for x in v]), np.array([x
 def others_across(t, t1, t2, r, pad=500):
     s, e, names = byt[t]; m = (s <= t1 - pad) & (e >= t2 + pad); return int((m & (names != r)).sum())
 
+# why the plain rule of s21 leaves a turn or jump uncut: the same support count as s21, on the original reads
+_h = collections.defaultdict(list)
+for q, ql, qs, qe, sd, t, tl, ts, te, idn in read_paf(S + '/work/ava.paf'):
+    if q == t or idn < 0.90 or qe - qs < 600: continue
+    _h[q].append((qs, qe)); _h[t].append((ts, te))
+def why_not(r, lo, hi):
+    n = L0[r]; d = np.zeros(n + 1, dtype=np.int32)
+    for s_, e_ in _h.get(r, []):
+        s2 = s_ if s_ <= 100 else s_ + 200; e2 = e_ if e_ >= n - 100 else e_ - 200
+        if e2 > s2: d[s2] += 1; d[e2] -= 1
+    c = np.cumsum(d)[:n]; a_, b_ = min(lo, n - 1), min(n, max(hi, lo + 1))
+    if c[a_:b_].min() >= 1: return 'alignments of %s run through it' % ('1 other read' if c[a_:b_].min() == 1 else '2 or more other reads'), None
+    left = c[:a_].max() if a_ > 0 else 0; right = c[b_:].max() if b_ < n else 0
+    if left == 0 or right == 0: return 'no other read aligns to the read on %s' % ('either side' if left == 0 and right == 0 else 'one side'), (None if left == 0 and right == 0 else 0 if left == 0 else 1)
+    return 'nothing runs through and both sides have reads', None
+
 # ------------------------------------------------------------------ the sets
 T1 = json.load(open('out/s11_turn_support.json')); FOLD, SITE = T1['fold'], T1['site']
 M = load_graph(); graph_reads = {d['physical_read'] for _, d in M.nodes(data=True)}
 SETS = [('A0', 'original reads', None, S + '/work/ava.paf'),
         ('P2', 'special cases (cut fold-backs at the centre, drop the shorter half, split joins)', S + '/r2/reads_r2.fa', S + '/r2/ava_r2.paf'),
         ('T1k1', 'one rule: cut where no other read runs through', S + '/trim/reads_T1k1.fa', S + '/trim/ava_T1k1.paf'),
-        ('TD', 'one rule, relative to the local depth', S + '/trim/reads_TD.fa', S + '/trim/ava_TD.paf')]
-res = {}; EDGE0 = None
+        ('TD', 'one rule, relative to the local depth', S + '/trim/reads_TD.fa', S + '/trim/ava_TD.paf'),
+        ('T2', 'one rule, cut only where reads on BOTH sides stop and go on', S + '/trim/reads_T2.fa', S + '/trim/ava_T2.paf'),
+        ('T3', 'one rule, cut only where a read on EITHER side stops and goes on', S + '/trim/reads_T3.fa', S + '/trim/ava_T3.paf'),
+        ('TD3', 'one rule, relative to the local depth, cut only where a read on EITHER side stops and goes on', S + '/trim/reads_TD3.fa', S + '/trim/ava_TD3.paf')]
+res = {}; EDGE0 = None; HITS = {}
 for lab, title, fa, ava in SETS:
-    if only and lab not in only and lab != 'A0': continue
+    if lab not in (only or {'A0', 'P2', 'T1k1', 'TD'}) and lab != 'A0': continue
     print('\n' + '=' * 110 + '\n== %s  %s' % (lab, title)); out = res[lab] = {}
     Q = seqs if fa is None else read_fa(fa)
     L = {r: len(s) for r, s in Q.items()}; gc = {r: (s.count('G') + s.count('C')) / max(1, len(s)) for r, s in Q.items()}
     # kept parts of every original read
-    K = collections.defaultdict(list)
+    K = collections.defaultdict(list); POS = {}
     if fa is not None:
         for p, s in Q.items():
             i = seqs[base(p)].find(s)
             if i < 0: sys.exit('piece %s is not a substring of its read' % p)
-            K[base(p)].append((i, i + len(s)))
+            K[base(p)].append((i, i + len(s))); POS[p] = (i, i + len(s))
     else:
-        for r in L0: K[r].append((0, L0[r]))
+        for r in L0: K[r].append((0, L0[r])); POS[r] = (0, L0[r])
     gone = [r for r in L0 if r not in K]
     cutreads = {r for r in K if sorted(K[r]) != [(0, L0[r])]}
     kept_b = sum(e - a for r in K for a, e in K[r])
@@ -286,7 +307,7 @@ for lab, title, fa, ava in SETS:
                     where = 'mito' if a['t'] in MITO else 'nuclear'; iv = q2t(a, z1, max(z2, z1 + 1))
                     k = others_across(a['t'], iv[0], iv[1], r) if iv else -1
                     bad = indels(a, z1 - 200, z2 + 200)[0] / float(z2 - z1 + 400)
-                    tab[('runs straight on in the reference', where)] += 1; thr.append((where, k, z2 - z1, round(bad, 3))); thr_at.append((where, k, r, z1, z2)); continue
+                    tab[('runs straight on in the reference', where)] += 1; thr.append((where, k, z2 - z1, round(bad, 3))); thr_at.append((where, k, r, z1, z2, a['de'])); continue
                 lf = sum(min(a['qe'], z1) - max(a['qs'], z1 - 1000) for a in al if a['qe'] > z1 - 1000 and a['qs'] < z1)
                 rt = sum(min(a['qe'], z2 + 1000) - max(a['qs'], z2) for a in al if a['qe'] > z2 and a['qs'] < z2 + 1000)
                 wh = 'mito' if al and all(a['t'] in MITO for a in al) else 'nuclear' if al else 'unplaced'
@@ -305,12 +326,15 @@ for lab, title, fa, ava in SETS:
                 if bs: print('             %-22s %4d cuts; the read itself is bad there (more inserted/deleted bases than 99%% of ordinary windows, i.e. > %.0f%%): %d' % (
                     name, len(bs), 100 * BAD, sum(b > BAD for b in bs)))
         for kk, name in ((0, 'no other read'), (1, 'one other read')):
-            sel = sorted((r, z1, z2) for w, k, r, z1, z2 in thr_at if w == 'nuclear' and k == kk); grp = 0; prev = None
+            sel = sorted((r, z1, z2) for w, k, r, z1, z2, d in thr_at if w == 'nuclear' and k == kk); grp = 0; prev = None
             for r, z1, z2 in sel:                                     # two cut places at the two ends of one unsupported stretch are one break
                 if prev is None or prev[0] != r or z1 - prev[2] > 20000: grp += 1
                 prev = (r, z1, z2)
             print('       ... nuclear, runs straight on with %s across: %d cut places on %d reads, %d separate places (cut places of one read within 20 kb of each other counted once)' % (
                 name, len(sel), len({x[0] for x in sel}), grp))
+        for name, sel in (('no other read', lambda k: k == 0), ('one other read', lambda k: k == 1), ('2 or more', lambda k: k >= 2)):
+            ds = [d for w, k, r, z1, z2, d in thr_at if w == 'nuclear' and sel(k) and d is not None]
+            if ds: print('       ... nuclear, runs straight on with %s across: the cut read differs from the reference by %.3f (median; all reads %.3f)' % (name, np.median(ds), med))
         print('       cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: %s' % (
             ', '.join('%s %s %d / %d' % (k, w, shr[(k, w, True)], shr[(k, w, False)]) for k in ('foldback', 'inversion', 'join') for w in ('nuclear', 'mito', 'mito|nuclear') if shr[(k, w, True)] + shr[(k, w, False)])))
         out['cuts'] = {'%s|%s' % k: v for k, v in tab.items()}; out['straight_on'] = thr
@@ -322,6 +346,7 @@ for lab, title, fa, ava in SETS:
                 key = (j['kind'], j['where'], 'unique' if j['uniq'] else 'repeat', 'graph' if r in graph_reads else 'not in graph', 'shared' if j['shared'] else 'single')
                 hit = r not in K or any(j['lo'] <= z2 + TOL and j['hi'] >= z1 - TOL for z1, z2 in cutz.get(r, []))
                 rec[key + ('n',)] += 1; rec[key + ('cut',)] += hit
+                if hit: HITS.setdefault(lab, set()).add((r, j['lo'], j['hi']))
         print('       turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).')
         print('       "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;')
         print('       "also in another read" = the strain itself may differ from the reference there, or it is a repeat:')
@@ -410,6 +435,44 @@ for lab, title, fa, ava in SETS:
     print('       %d blocks of >= 5 reads: %s' % (len(blocks), dict(('%s, %s' % k, v) for k, v in kinds.items())))
     print('       reference covered by the blocks: %.2f Mb of %.2f Mb nuclear; half of it lies in blocks spanning >= %d kb' % (sum(spans) / 1e6, NUC / 1e6, n50(spans) // 1000))
     out['blocks'] = dict(n=len(blocks), kinds={'%s, %s' % k: v for k, v in kinds.items()}, span=sum(spans), n50=n50(spans))
+    # what holds the mixed blocks together: reads that still carry a turn or jump, or overlaps the reference does not confirm?
+    def holds(p):
+        a, e = POS[p]; js = [j for j in J0.get(base(p), []) if j['kind'] != 'indel' and j['lo'] >= a + 300 and j['hi'] <= e - 300]
+        return None if not js else 'single' if any(not j['shared'] for j in js) else 'shared'
+    def summ(H):
+        nb_ = ng = nm = 0; seen_ = set()
+        for Cc in nx.weakly_connected_components(H):
+            reads = frozenset(x[:-1] for x in Cc)
+            if len(reads) < 5 or reads in seen_: continue
+            seen_.add(reads); nb_ += 1; ng += len(reads) * 2 == len(Cc)
+            ch = collections.Counter(place[r]['t'] for r in reads if r in place and place[r]['mq'] >= UNIQ)
+            nm += sum(v >= 2 for v in ch.values()) >= 2
+        return '%d blocks of >= 5 reads, %d glued, %d with reads of two or more chromosomes (>= 2 reads each)' % (nb_, ng, nm)
+    inb = set().union(*[b[0] for b in blocks]) if blocks else set()
+    hold = {r: holds(r) for r in inb}; h1 = {r for r, h in hold.items() if h == 'single'}; h2 = {r for r, h in hold.items() if h == 'shared'}
+    nr = [(u, v) for u, v in G.edges() if u[:-1] != v[:-1] and JU.get((frozenset((u[:-1], v[:-1])), u[-1] == v[-1])) != 'right']
+    print('       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):')
+    print('         seen in that read only %d, also seen in other reads %d (of %d reads in blocks)' % (len(h1), len(h2), len(inb)))
+    wh = collections.Counter(); cls = collections.defaultdict(set)
+    for r in h1:
+        a_, e_ = POS[r]
+        for j in J0.get(base(r), []):
+            if j['kind'] != 'indel' and not j['shared'] and j['lo'] >= a_ + 300 and j['hi'] <= e_ - 300:
+                w_ = why_not(base(r), j['lo'], j['hi'])[0]; wh[('%s%s' % (j['kind'], '' if j['uniq'] else ', one side in a repeat of the reference'), w_)] += 1
+                cls['other reads run through the turn or jump' if 'run through' in w_ else 'no other read aligns on one side of it' if 'no other read' in w_ else 'reads on both sides, none through'].add(r)
+    for k_, v_ in sorted(wh.items(), key=lambda kv: -kv[1]): print('           %3d  %-52s in the original reads: %s' % (v_, k_[0], k_[1]))
+    print('         as it is:                                             %s' % summ(G))
+    H = G.subgraph([x for x in G if x[:-1] not in h1]).copy()
+    print('         without the %4d reads with a turn or jump of their own: %s' % (len(h1), summ(H)))
+    for c_ in ('other reads run through the turn or jump', 'no other read aligns on one side of it', 'reads on both sides, none through'):
+        if cls[c_]: print('           without only the %3d where %-42s %s' % (len(cls[c_]), c_ + ':', summ(G.subgraph([x for x in G if x[:-1] not in cls[c_]]))))
+    H = G.subgraph([x for x in G if x[:-1] not in h1 and x[:-1] not in h2]).copy()
+    print('         ... and without the %4d with one that others share:     %s' % (len(h2), summ(H)))
+    H.remove_edges_from([e_ for e_ in nr if H.has_edge(*e_)])
+    print('         ... and without the overlaps the reference does not confirm (%d oriented edges in all): %s' % (len(nr), summ(H)))
+    H = G.copy(); H.remove_edges_from(nr)
+    print('         only the unconfirmed overlaps removed, all reads kept:  %s' % summ(H))
+    out['holds'] = dict(single=len(h1), shared=len(h2), in_blocks=len(inb))
     # what the reads could give at best: stretches of reads that overlap >= 1 kb in the reference
     def best(rs):
         iv = collections.defaultdict(list)
@@ -500,4 +563,44 @@ for lab, title, fa, ava in SETS:
             print('         %3d reads | %s | %s' % (len(rs), ', '.join('%s x%d' % kv for kv in loc.most_common(3)), dict(vd)))
     del ov
     sys.stdout.flush()
+
+# (6) the turns and jumps seen in one read only: which of them does each method cut, and could reads have told?
+if len(HITS) >= 2:
+    labs = [l for l, _, _, _ in SETS if l in HITS]
+    print('\n' + '=' * 110 + '\n(6) turns and jumps seen in one read only: who cuts which, and what the other reads show there')
+    print('    "reads across an end" = other original reads whose reference alignment runs straight on (>= 500 bp both ways) at the')
+    print('    reference position where this read turns or jumps: reads that contradict it.  Mitochondrial ends are not counted (depth ~290).')
+    print('    "shorter side" = bases of the read on the shorter side of the turn or jump.')
+    for kind, where in (('foldback', 'nuclear'), ('join', 'nuclear'), ('join', 'mito|nuclear')):
+        rows = []; wn = collections.Counter(); noisy = []
+        for r, js in J0.items():
+            for j in js:
+                if j['kind'] != kind or j['where'] != where or j['shared']: continue
+                acr = [others_across(t, p, p, r) for t, p in j['ends'] if t not in MITO]
+                if kind == 'foldback': acr = [max(acr)]                                   # one place, seen from both arms
+                a_cat = 'reads across every end' if min(acr) >= 1 else 'reads across one end only' if max(acr) >= 1 else 'no read across any end'
+                sh = min(j['lo'], L0[r] - j['hi']); s_cat = '< 1 kb' if sh < 1000 else '1-3 kb' if sh < 3000 else '>= 3 kb'
+                rows.append((a_cat, s_cat, {l for l in labs if (r, j['lo'], j['hi']) in HITS[l]}))
+                if 'T1k1' in labs and (r, j['lo'], j['hi']) not in HITS['T1k1']:
+                    w_, bare = why_not(r, j['lo'], j['hi']); wn[('shorter side ' + ('< 1 kb' if sh < 1000 else '>= 1 kb'), w_)] += 1
+                    if bare is not None and sh >= 1000 and None not in j['de']: noisy.append((j['de'][bare], j['de'][1 - bare]))
+        if not rows: continue
+        n = len(rows); print('\n    %s, %s: %d' % (kind, where, n))
+        def line(name, sel):
+            xs = [h for a_, s_, h in rows if sel(a_, s_)]
+            if xs: print('      %-46s %4d | cut by %s | by none %d' % (name, len(xs), ', '.join('%s %d (%.0f%%)' % (l, sum(l in h for h in xs), 100.0 * sum(l in h for h in xs) / len(xs)) for l in labs), sum(not h for h in xs)))
+        line('all', lambda a_, s_: True)
+        for c in ('reads across every end', 'reads across one end only', 'no read across any end'): line(c, lambda a_, s_, c=c: a_ == c)
+        for c in ('< 1 kb', '1-3 kb', '>= 3 kb'): line('shorter side ' + c, lambda a_, s_, c=c: s_ == c)
+        line('shorter side >= 1 kb and reads across every end', lambda a_, s_: s_ != '< 1 kb' and a_ == 'reads across every end')
+        line('shorter side >= 1 kb, no read across any end', lambda a_, s_: s_ != '< 1 kb' and a_ == 'no read across any end')
+        if 'P2' in labs:
+            print('      cut by the special cases (P2) or by the rule: %s' % ', '.join('P2 or %s %d (%.0f%%)' % (l, sum(('P2' in h) or (l in h) for _, _, h in rows), 100.0 * sum(('P2' in h) or (l in h) for _, _, h in rows) / n) for l in labs if l != 'P2'))
+        for c in ('shorter side < 1 kb', 'shorter side >= 1 kb'):
+            sub = {k[1]: v for k, v in wn.items() if k[0] == c}
+            if sub: print('      not cut by the plain rule (T1k1), %s: %d - %s' % (c, sum(sub.values()), '; '.join('%s %d' % kv for kv in sorted(sub.items(), key=lambda kv: -kv[1]))))
+        print('        ("nothing runs through and both sides have reads": the cut lies > 1 kb from the place, or the piece was too short to keep)')
+        if noisy: print('        shorter side >= 1 kb, no other read aligns on one side: on that side the read differs from the reference by %.3f (median), on the other side by %.3f; all reads %.3f; that side differs by more than 0.10 in %d of %d' % (
+            np.median([x for x, y in noisy]), np.median([y for x, y in noisy]), med, sum(x > 0.10 for x, y in noisy), len(noisy)))
+        res.setdefault('who_cuts', {})['%s|%s' % (kind, where)] = [(a_, s_, sorted(h)) for a_, s_, h in rows]
 json.dump(res, open('out/s23_reference_check%s.json' % ('_' + '_'.join(sorted(only)) if only else ''), 'w'), indent=1, default=str)

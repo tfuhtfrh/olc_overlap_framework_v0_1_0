@@ -18,10 +18,36 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
        right 15097 (87.13%) | wrong orientation 11 (0.06%) | wrong place 733 (4.23%) | a read in a repeat, cannot be judged 1297 (7.49%) | not placed 189 (1.09%)
    (3) blocks (contained reads recomputed, mitochondrial-like pieces set aside): 1753 reads
        overlaps 2002: right 1938 | wrong orientation 3 | wrong place 31 | a read in a repeat, cannot be judged 24 | not placed 6
-       block  1 GLUED: 848 reads (25 in repeats, 2 not placed) - several chromosomes: XII:0-755 kb (119 reads); XV:11-1083 kb (77 reads); VII:0-1068 kb (65 reads); XIII:63-924 kb (49 reads); X:27-729 kb (49 reads); XI:1-645 kb (47 reads); XVI:204-948 kb (44 reads); VIII:5-562 kb (42 reads)
+       block  1 GLUED: 848 reads (25 in repeats, 2 not placed) - several chromosomes: XII:0-755 kb (119 reads); XV:11-1083 kb (77 reads); VII:0-1068 kb (65 reads); X:27-729 kb (49 reads); XIII:63-924 kb (49 reads); XI:1-645 kb (47 reads); XVI:204-948 kb (44 reads); VIII:5-562 kb (42 reads)
        block  4 clean: 5 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: XIV:200-276 kb (4 reads); XIII:393-408 kb (1 reads)
        4 blocks of >= 5 reads: {'several chromosomes, glued': 1, 'one stretch of the reference, clean': 2, 'one stretch plus single stray reads, clean': 1}
        reference covered by the blocks: 11.68 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 11294 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 292, also seen in other reads 84 (of 873 reads in blocks)
+           160  join                                                 in the original reads: nothing runs through and both sides have reads
+            47  foldback                                             in the original reads: nothing runs through and both sides have reads
+            44  foldback                                             in the original reads: no other read aligns to the read on one side
+            23  join, one side in a repeat of the reference          in the original reads: nothing runs through and both sides have reads
+            16  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+            13  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+            13  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             8  join                                                 in the original reads: no other read aligns to the read on one side
+             5  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             4  join                                                 in the original reads: alignments of 1 other read run through it
+             4  inversion                                            in the original reads: nothing runs through and both sides have reads
+             3  inversion                                            in the original reads: no other read aligns to the read on one side
+             3  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             1  inversion                                            in the original reads: alignments of 2 or more other reads run through it
+             1  foldback, one side in a repeat of the reference      in the original reads: alignments of 2 or more other reads run through it
+         as it is:                                             4 blocks of >= 5 reads, 1 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         without the  292 reads with a turn or jump of their own: 30 blocks of >= 5 reads, 1 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  37 where other reads run through the turn or jump:  7 blocks of >= 5 reads, 2 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  59 where no other read aligns on one side of it:    5 blocks of >= 5 reads, 1 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the 216 where reads on both sides, none through:         32 blocks of >= 5 reads, 3 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   84 with one that others share:     30 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (128 oriented edges in all): 30 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  9 blocks of >= 5 reads, 3 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
        at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 25 stretches of >= 5 reads, 11.80 Mb, half of it in stretches >= 755 kb
        at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 24 stretches of >= 5 reads, 11.86 Mb, half of it in stretches >= 755 kb
        neighbouring blocks along a chromosome: {'a gap that other reads of the set cover': 1, 'overlap >= 1 kb in the reference': 3, 'a gap that no read covers, already in the original reads': 1}
@@ -112,6 +138,8 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
              2 or more across        190 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 29
        ... nuclear, runs straight on with no other read across: 0 cut places on 0 reads, 0 separate places (cut places of one read within 20 kb of each other counted once)
        ... nuclear, runs straight on with one other read across: 1 cut places on 1 reads, 1 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.017 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.028 (median; all reads 0.034)
        cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 51 / 412, foldback mito 1264 / 4, inversion nuclear 13 / 7, inversion mito 25 / 27, join nuclear 2 / 209, join mito 8 / 11, join mito|nuclear 0 / 109
        turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
        "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
@@ -130,13 +158,35 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
        overlaps 1158: right 1126 | wrong orientation 0 | wrong place 9 | a read in a repeat, cannot be judged 5 | not placed 18
        block  1 GLUED: 157 reads (2 in repeats, 0 not placed) - several chromosomes: VII:123-1068 kb (39 reads); XIV:200-784 kb (30 reads); XI:1-645 kb (28 reads); V:0-468 kb (22 reads); VIII:200-556 kb (20 reads); VI:30-270 kb (15 reads); XII:88-92 kb (1 reads)
        block  2 GLUED: 106 reads (4 in repeats, 4 not placed) - several chromosomes: XII:5-755 kb (70 reads); II:514-813 kb (15 reads); VII:0-126 kb (8 reads); I:86-199 kb (4 reads); I:201-229 kb (1 reads)
-       block  4 clean: 38 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-729 kb (36 reads); XII:0-11 kb (1 reads); VI:12-30 kb (1 reads)
+       block  4 clean: 38 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-729 kb (36 reads); VI:12-30 kb (1 reads); XII:0-11 kb (1 reads)
        block  9 clean: 24 reads (0 in repeats, 0 not placed) - several chromosomes: XVI:204-602 kb (18 reads); IV:692-831 kb (5 reads); II:221-226 kb (1 reads)
        block 13 clean: 17 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:98-324 kb (10 reads); IX:325-439 kb (7 reads)
-       block 16 clean: 12 reads (1 in repeats, 0 not placed) - one stretch plus single stray reads: VIII:5-215 kb (10 reads); XI:297-308 kb (1 reads)
+       block 15 clean: 12 reads (1 in repeats, 0 not placed) - one stretch plus single stray reads: VIII:5-215 kb (10 reads); XI:297-308 kb (1 reads)
        block 18 clean: 7 reads (1 in repeats, 1 not placed) - one stretch plus single stray reads: I:31-77 kb (4 reads); VIII:538-562 kb (1 reads)
        19 blocks of >= 5 reads: {'several chromosomes, glued': 2, 'one stretch of the reference, clean': 12, 'one stretch plus single stray reads, clean': 3, 'several chromosomes, clean': 1, 'several stretches of one chromosome, clean': 1}
        reference covered by the blocks: 11.62 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 722 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 43, also seen in other reads 51 (of 630 reads in blocks)
+            12  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             9  join                                                 in the original reads: nothing runs through and both sides have reads
+             7  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             6  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             4  join                                                 in the original reads: no other read aligns to the read on one side
+             3  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             2  join                                                 in the original reads: alignments of 1 other read run through it
+             2  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             1  foldback                                             in the original reads: nothing runs through and both sides have reads
+             1  inversion                                            in the original reads: nothing runs through and both sides have reads
+             1  foldback                                             in the original reads: no other read aligns to the read on one side
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+         as it is:                                             19 blocks of >= 5 reads, 2 glued, 3 with reads of two or more chromosomes (>= 2 reads each)
+         without the   43 reads with a turn or jump of their own: 26 blocks of >= 5 reads, 1 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  23 where other reads run through the turn or jump:  24 blocks of >= 5 reads, 1 glued, 3 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  12 where no other read aligns on one side of it:    20 blocks of >= 5 reads, 2 glued, 3 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  10 where reads on both sides, none through:         21 blocks of >= 5 reads, 2 glued, 3 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   51 with one that others share:     30 blocks of >= 5 reads, 1 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (74 oriented edges in all): 28 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  23 blocks of >= 5 reads, 1 glued, 4 with reads of two or more chromosomes (>= 2 reads each)
        at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 25 stretches of >= 5 reads, 11.81 Mb, half of it in stretches >= 755 kb
        at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 24 stretches of >= 5 reads, 11.86 Mb, half of it in stretches >= 755 kb
        neighbouring blocks along a chromosome: {'a gap that no read covers, already in the original reads': 4, 'overlap >= 1 kb in the reference': 7, 'a gap that other reads of the set cover': 1}
@@ -167,6 +217,9 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
              2 or more across         20 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 3
        ... nuclear, runs straight on with no other read across: 62 cut places on 38 reads, 38 separate places (cut places of one read within 20 kb of each other counted once)
        ... nuclear, runs straight on with one other read across: 18 cut places on 13 reads, 13 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with no other read across: the cut read differs from the reference by 0.029 (median; all reads 0.034)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.040 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.147 (median; all reads 0.034)
        cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 16 / 232, foldback mito 8 / 0, inversion nuclear 2 / 11, join nuclear 60 / 230, join mito 0 / 1, join mito|nuclear 0 / 135
        turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
        "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
@@ -185,11 +238,31 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
        overlaps 1228: right 1202 | wrong orientation 0 | wrong place 9 | a read in a repeat, cannot be judged 13 | not placed 4
        block  1 GLUED: 113 reads (4 in repeats, 0 not placed) - several chromosomes: XIV:200-784 kb (32 reads); XV:179-465 kb (24 reads); XI:327-645 kb (16 reads); VI:30-270 kb (15 reads); V:118-338 kb (11 reads); XVI:209-357 kb (5 reads); VIII:475-556 kb (5 reads); XII:88-92 kb (1 reads)
        block  2 GLUED: 71 reads (12 in repeats, 0 not placed) - one stretch plus single stray reads: XII:421-755 kb (58 reads); VIII:298-300 kb (1 reads)
-       block  3 clean: 38 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-630 kb (36 reads); XII:0-11 kb (1 reads); VI:12-30 kb (1 reads)
+       block  3 clean: 38 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-630 kb (36 reads); VI:12-30 kb (1 reads); XII:0-11 kb (1 reads)
        block 14 clean: 15 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:194-324 kb (8 reads); IX:325-439 kb (7 reads)
        block 17 clean: 13 reads (1 in repeats, 0 not placed) - one stretch plus single stray reads: VIII:5-215 kb (11 reads); XI:297-308 kb (1 reads)
        35 blocks of >= 5 reads: {'several chromosomes, glued': 1, 'one stretch plus single stray reads, glued': 1, 'one stretch plus single stray reads, clean': 2, 'one stretch of the reference, clean': 30, 'several stretches of one chromosome, clean': 1}
        reference covered by the blocks: 10.56 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 342 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 66, also seen in other reads 64 (of 615 reads in blocks)
+            30  foldback                                             in the original reads: no other read aligns to the read on one side
+            14  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             9  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             6  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             3  join                                                 in the original reads: alignments of 1 other read run through it
+             3  join                                                 in the original reads: no other read aligns to the read on one side
+             3  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             2  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             1  foldback, one side in a repeat of the reference      in the original reads: alignments of 2 or more other reads run through it
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+         as it is:                                             35 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         without the   66 reads with a turn or jump of their own: 36 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  26 where other reads run through the turn or jump:  36 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  42 where no other read aligns on one side of it:    34 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   64 with one that others share:     38 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (52 oriented edges in all): 38 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  39 blocks of >= 5 reads, 4 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
        at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 45 stretches of >= 5 reads, 11.46 Mb, half of it in stretches >= 325 kb
        at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 55 stretches of >= 5 reads, 11.79 Mb, half of it in stretches >= 334 kb
        neighbouring blocks along a chromosome: {'a gap that no read covers, made by the cleaning': 7, 'a gap that other reads of the set cover': 11, 'overlap >= 1 kb in the reference': 4, 'a gap that no read covers, already in the original reads': 3, 'touch or overlap < 1 kb': 1}
@@ -221,6 +294,9 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
              2 or more across         41 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 16
        ... nuclear, runs straight on with no other read across: 62 cut places on 38 reads, 38 separate places (cut places of one read within 20 kb of each other counted once)
        ... nuclear, runs straight on with one other read across: 62 cut places on 52 reads, 52 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with no other read across: the cut read differs from the reference by 0.029 (median; all reads 0.034)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.031 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.136 (median; all reads 0.034)
        cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 22 / 235, foldback mito 442 / 1, inversion nuclear 7 / 11, inversion mito 21 / 23, join nuclear 117 / 238, join mito 5 / 11, join mito|nuclear 0 / 145
        turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
        "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
@@ -243,7 +319,309 @@ reference: 17 sequences, nuclear 12071326 bp, mitochondrial 85779 bp
        block 12 clean: 15 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:194-324 kb (8 reads); IX:325-439 kb (7 reads)
        40 blocks of >= 5 reads: {'one stretch plus single stray reads, clean': 1, 'several chromosomes, clean': 2, 'one stretch of the reference, clean': 36, 'several stretches of one chromosome, clean': 1}
        reference covered by the blocks: 9.47 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 275 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 51, also seen in other reads 52 (of 536 reads in blocks)
+            25  foldback                                             in the original reads: no other read aligns to the read on one side
+            13  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             8  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             2  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             2  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             1  join                                                 in the original reads: no other read aligns to the read on one side
+             1  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+         as it is:                                             40 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+         without the   51 reads with a turn or jump of their own: 39 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  18 where other reads run through the turn or jump:  41 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  34 where no other read aligns on one side of it:    38 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   52 with one that others share:     38 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (52 oriented edges in all): 38 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  42 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
        at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 57 stretches of >= 5 reads, 11.02 Mb, half of it in stretches >= 275 kb
        at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 83 stretches of >= 5 reads, 11.77 Mb, half of it in stretches >= 254 kb
        neighbouring blocks along a chromosome: {'a gap that other reads of the set cover': 13, 'a gap that no read covers, made by the cleaning': 8, 'overlap >= 1 kb in the reference': 2, 'touch or overlap < 1 kb': 3, 'a gap that no read covers, already in the original reads': 4}
        ... of those that overlap >= 1 kb in the reference, the best alignment between reads of the two blocks: {'overlap stops > 1 kb before a read end': 2}
+
+==============================================================================================================
+== T2  one rule, cut only where reads on BOTH sides stop and go on
+   (original reads left out completely: median length 1276 bp; 7 of them are fold-back calls of s11, 0 shorter than 1 kb)
+   pieces 14954, 131.49 Mb kept of 131.77 Mb | original reads left out completely: 7 (0.01 Mb) | reads cut or shortened: 586
+   (1) reference positions covered (kept parts placed by the original alignment)
+       nuclear       >=1 reads: 11969272 (99.15%), original 11969591, lost 319 | >=2 reads: 11851377 (98.18%), original 11851995, lost 618 | >=3 reads: 11602485 (96.12%), original 11605362, lost 2877 | >=5 reads: 10021874 (83.02%), original 10036701, lost 14827
+       mitochondrial >=1 reads: 85779 (100.00%), original 85779, lost 0 | >=2 reads: 85779 (100.00%), original 85779, lost 0 | >=3 reads: 85779 (100.00%), original 85779, lost 0 | >=5 reads: 85779 (100.00%), original 85779, lost 0
+       nuclear positions that lose their last read: 319 bp in 1 stretches (sizes: 319)
+       for comparison, pieces aligned afresh: nuclear positions with >= 1 read 11965175 (by projection 11969272, difference -4097 = alignment noise)
+       pieces with an alignment 14371 of 14954; aligned bases 131.9 Mb of 131.5 Mb (100.3%)
+   (2) cut places: 648 on 586 reads.  What the original read does there in the reference:
+       foldback                                     226   {'nuclear': 222, 'mito': 4}
+       join                                         364   {'nuclear': 233, 'mito': 1, 'mito|nuclear': 130}
+       inversion                                     13   {'nuclear': 13}
+       indel                                          6   {'nuclear': 4, 'mito': 2}
+       runs straight on in the reference             33   {'nuclear': 31, 'mito': 2}
+       one side does not align to the reference       6   {'nuclear': 4, 'mito': 2}
+       ... runs straight on, nuclear: 31 cuts; other reads lying across that place in the reference: none 2, one 4, 2-4 3, 5 or more 16
+             no other read across      2 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 0
+             one other read across     4 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 3
+             2 or more across         19 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 5
+       ... runs straight on, mito: 2 cuts; other reads lying across that place in the reference: none 0, one 0, 2-4 0, 5 or more 2
+             2 or more across          2 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 0
+       ... nuclear, runs straight on with no other read across: 2 cut places on 2 reads, 2 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with one other read across: 4 cut places on 3 reads, 3 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with no other read across: the cut read differs from the reference by 0.188 (median; all reads 0.034)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.021 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.139 (median; all reads 0.034)
+       cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 11 / 211, foldback mito 4 / 0, inversion nuclear 2 / 11, join nuclear 11 / 222, join mito 0 / 1, join mito|nuclear 0 / 130
+       turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
+       "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
+       "also in another read" = the strain itself may differ from the reference there, or it is a repeat:
+         foldback   nuclear       in one read only 733, cut 216 (29%) |   of these: reads of the graph, placed uniquely 687, cut 201 (29%) | also in another read 103, cut 11 (11%)
+         foldback   mito          in one read only 5, cut 0 (0%) |   of these: reads of the graph, placed uniquely 3, cut 0 (0%) | also in another read 2109, cut 18 (1%)
+         inversion  nuclear       in one read only 17, cut 10 (59%) |   of these: reads of the graph, placed uniquely 17, cut 10 (59%) | also in another read 38, cut 2 (5%)
+         inversion  mito          in one read only 71, cut 1 (1%) |   of these: reads of the graph, placed uniquely 12, cut 1 (8%) | also in another read 64, cut 0 (0%)
+         join       nuclear       in one read only 427, cut 226 (53%) |   of these: reads of the graph, placed uniquely 235, cut 143 (61%) | also in another read 1103, cut 18 (2%)
+         join       mito          in one read only 27, cut 1 (4%) |   of these: reads of the graph, placed uniquely 4, cut 0 (0%) | also in another read 31, cut 0 (0%)
+         join       mito|nuclear  in one read only 181, cut 137 (76%) |   of these: reads of the graph, placed uniquely 78, cut 50 (64%) | also in another read 0, cut 0 (0%)
+   (4) overlaps of the graph (collaborator read set, mitochondrial-like pieces set aside): 18987
+       right 16327 (85.99%) | wrong orientation 15 (0.08%) | wrong place 845 (4.45%) | a read in a repeat, cannot be judged 1611 (8.48%) | not placed 189 (1.00%)
+       right overlaps of the original graph: 15097; still there 15011 (99.43%), gone 86
+   (3) blocks (contained reads recomputed, mitochondrial-like pieces set aside): 1524 reads
+       overlaps 1298: right 1276 | wrong orientation 0 | wrong place 4 | a read in a repeat, cannot be judged 13 | not placed 5
+       block  1 GLUED: 165 reads (5 in repeats, 0 not placed) - several chromosomes: XV:11-538 kb (33 reads); XI:1-645 kb (33 reads); XIV:200-784 kb (32 reads); VIII:5-556 kb (31 reads); V:118-468 kb (16 reads); VI:30-270 kb (15 reads)
+       block  2 GLUED: 79 reads (13 in repeats, 1 not placed) - one stretch plus single stray reads: XII:305-755 kb (64 reads); VIII:298-300 kb (1 reads)
+       block  4 clean: 41 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-729 kb (39 reads); VI:12-30 kb (1 reads); XII:0-11 kb (1 reads)
+       block 12 clean: 18 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:98-324 kb (11 reads); IX:325-439 kb (7 reads)
+       block 19 clean: 7 reads (1 in repeats, 1 not placed) - one stretch plus single stray reads: I:31-77 kb (4 reads); VIII:538-562 kb (1 reads)
+       block 25 clean: 5 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: IV:692-828 kb (4 reads); II:221-226 kb (1 reads)
+       25 blocks of >= 5 reads: {'several chromosomes, glued': 1, 'one stretch plus single stray reads, glued': 1, 'one stretch of the reference, clean': 19, 'one stretch plus single stray reads, clean': 3, 'several stretches of one chromosome, clean': 1}
+       reference covered by the blocks: 11.62 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 609 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 83, also seen in other reads 72 (of 676 reads in blocks)
+            34  foldback                                             in the original reads: no other read aligns to the read on one side
+            13  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             9  foldback                                             in the original reads: nothing runs through and both sides have reads
+             9  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             6  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             4  join                                                 in the original reads: nothing runs through and both sides have reads
+             4  join                                                 in the original reads: no other read aligns to the read on one side
+             3  join                                                 in the original reads: alignments of 1 other read run through it
+             3  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             3  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+             1  foldback, one side in a repeat of the reference      in the original reads: alignments of 2 or more other reads run through it
+         as it is:                                             25 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         without the   83 reads with a turn or jump of their own: 28 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  26 where other reads run through the turn or jump:  27 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  47 where no other read aligns on one side of it:    25 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  12 where reads on both sides, none through:         25 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   72 with one that others share:     28 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (44 oriented edges in all): 28 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  27 blocks of >= 5 reads, 4 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+       at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 25 stretches of >= 5 reads, 11.81 Mb, half of it in stretches >= 755 kb
+       at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 25 stretches of >= 5 reads, 11.86 Mb, half of it in stretches >= 755 kb
+       neighbouring blocks along a chromosome: {'overlap >= 1 kb in the reference': 8, 'touch or overlap < 1 kb': 1, 'a gap that other reads of the set cover': 1, 'a gap that no read covers, made by the cleaning': 1, 'a gap that no read covers, already in the original reads': 3}
+       ... of those that overlap >= 1 kb in the reference, the best alignment between reads of the two blocks: {'overlap stops > 1 kb before a read end': 5, 'identity < 0.92': 3}
+
+==============================================================================================================
+== T3  one rule, cut only where a read on EITHER side stops and goes on
+   (original reads left out completely: median length 1276 bp; 7 of them are fold-back calls of s11, 0 shorter than 1 kb)
+   pieces 15114, 131.47 Mb kept of 131.77 Mb | original reads left out completely: 7 (0.01 Mb) | reads cut or shortened: 650
+   (1) reference positions covered (kept parts placed by the original alignment)
+       nuclear       >=1 reads: 11967261 (99.14%), original 11969591, lost 2330 | >=2 reads: 11850300 (98.17%), original 11851995, lost 1695 | >=3 reads: 11602239 (96.11%), original 11605362, lost 3123 | >=5 reads: 10021874 (83.02%), original 10036701, lost 14827
+       mitochondrial >=1 reads: 85779 (100.00%), original 85779, lost 0 | >=2 reads: 85779 (100.00%), original 85779, lost 0 | >=3 reads: 85779 (100.00%), original 85779, lost 0 | >=5 reads: 85779 (100.00%), original 85779, lost 0
+       nuclear positions that lose their last read: 2330 bp in 6 stretches (sizes: 693, 440, 393, 392, 319, 93)
+       for comparison, pieces aligned afresh: nuclear positions with >= 1 read 11963163 (by projection 11967261, difference -4098 = alignment noise)
+       pieces with an alignment 14525 of 15114; aligned bases 131.8 Mb of 131.5 Mb (100.2%)
+   (2) cut places: 812 on 650 reads.  What the original read does there in the reference:
+       foldback                                     252   {'nuclear': 245, 'mito': 7}
+       join                                         394   {'nuclear': 259, 'mito': 1, 'mito|nuclear': 134}
+       inversion                                     13   {'nuclear': 13}
+       indel                                          8   {'nuclear': 6, 'mito': 2}
+       runs straight on in the reference            130   {'nuclear': 115, 'mito': 15}
+       one side does not align to the reference      15   {'nuclear': 7, 'mito': 5, 'unplaced': 3}
+       ... runs straight on, nuclear: 115 cuts; other reads lying across that place in the reference: none 10, one 8, 2-4 9, 5 or more 77
+             no other read across     10 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 0
+             one other read across     8 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 3
+             2 or more across         86 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 14
+       ... runs straight on, mito: 15 cuts; other reads lying across that place in the reference: none 0, one 0, 2-4 0, 5 or more 14
+             2 or more across         14 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 2
+       ... nuclear, runs straight on with no other read across: 10 cut places on 9 reads, 9 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with one other read across: 8 cut places on 6 reads, 6 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with no other read across: the cut read differs from the reference by 0.036 (median; all reads 0.034)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.027 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.148 (median; all reads 0.034)
+       cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 14 / 231, foldback mito 7 / 0, inversion nuclear 2 / 11, join nuclear 30 / 229, join mito 0 / 1, join mito|nuclear 0 / 134
+       turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
+       "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
+       "also in another read" = the strain itself may differ from the reference there, or it is a repeat:
+         foldback   nuclear       in one read only 733, cut 236 (32%) |   of these: reads of the graph, placed uniquely 687, cut 218 (32%) | also in another read 103, cut 14 (14%)
+         foldback   mito          in one read only 5, cut 0 (0%) |   of these: reads of the graph, placed uniquely 3, cut 0 (0%) | also in another read 2109, cut 21 (1%)
+         inversion  nuclear       in one read only 17, cut 10 (59%) |   of these: reads of the graph, placed uniquely 17, cut 10 (59%) | also in another read 38, cut 2 (5%)
+         inversion  mito          in one read only 71, cut 1 (1%) |   of these: reads of the graph, placed uniquely 12, cut 1 (8%) | also in another read 64, cut 0 (0%)
+         join       nuclear       in one read only 427, cut 233 (55%) |   of these: reads of the graph, placed uniquely 235, cut 149 (63%) | also in another read 1103, cut 31 (3%)
+         join       mito          in one read only 27, cut 1 (4%) |   of these: reads of the graph, placed uniquely 4, cut 0 (0%) | also in another read 31, cut 0 (0%)
+         join       mito|nuclear  in one read only 181, cut 141 (78%) |   of these: reads of the graph, placed uniquely 78, cut 53 (68%) | also in another read 0, cut 0 (0%)
+   (4) overlaps of the graph (collaborator read set, mitochondrial-like pieces set aside): 19062
+       right 16405 (86.06%) | wrong orientation 16 (0.08%) | wrong place 846 (4.44%) | a read in a repeat, cannot be judged 1606 (8.43%) | not placed 189 (0.99%)
+       right overlaps of the original graph: 15097; still there 15007 (99.40%), gone 90
+   (3) blocks (contained reads recomputed, mitochondrial-like pieces set aside): 1610 reads
+       overlaps 1276: right 1254 | wrong orientation 0 | wrong place 4 | a read in a repeat, cannot be judged 13 | not placed 5
+       block  1 GLUED: 151 reads (4 in repeats, 0 not placed) - several chromosomes: XV:52-538 kb (33 reads); XIV:200-784 kb (32 reads); XI:1-645 kb (32 reads); VIII:200-556 kb (19 reads); V:118-468 kb (16 reads); VI:30-270 kb (15 reads)
+       block  2 GLUED: 72 reads (13 in repeats, 0 not placed) - one stretch plus single stray reads: XII:421-755 kb (58 reads); VIII:298-300 kb (1 reads)
+       block  5 clean: 40 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-729 kb (38 reads); VI:12-30 kb (1 reads); XII:0-11 kb (1 reads)
+       block 12 clean: 18 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:98-324 kb (11 reads); IX:325-439 kb (7 reads)
+       block 14 clean: 13 reads (1 in repeats, 0 not placed) - one stretch plus single stray reads: VIII:5-215 kb (11 reads); XI:297-308 kb (1 reads)
+       block 20 clean: 7 reads (1 in repeats, 1 not placed) - one stretch plus single stray reads: I:31-77 kb (4 reads); VIII:538-562 kb (1 reads)
+       block 27 clean: 5 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: IV:692-828 kb (4 reads); II:221-226 kb (1 reads)
+       27 blocks of >= 5 reads: {'several chromosomes, glued': 1, 'one stretch plus single stray reads, glued': 1, 'one stretch of the reference, clean': 20, 'one stretch plus single stray reads, clean': 4, 'several stretches of one chromosome, clean': 1}
+       reference covered by the blocks: 11.45 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 609 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 71, also seen in other reads 70 (of 662 reads in blocks)
+            34  foldback                                             in the original reads: no other read aligns to the read on one side
+            13  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             9  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             6  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             4  join                                                 in the original reads: no other read aligns to the read on one side
+             3  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             3  join                                                 in the original reads: alignments of 1 other read run through it
+             3  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             1  foldback, one side in a repeat of the reference      in the original reads: alignments of 2 or more other reads run through it
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+         as it is:                                             27 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         without the   71 reads with a turn or jump of their own: 30 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  26 where other reads run through the turn or jump:  29 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  47 where no other read aligns on one side of it:    27 blocks of >= 5 reads, 2 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   70 with one that others share:     30 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (44 oriented edges in all): 30 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  29 blocks of >= 5 reads, 4 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+       at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 29 stretches of >= 5 reads, 11.77 Mb, half of it in stretches >= 584 kb
+       at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 31 stretches of >= 5 reads, 11.87 Mb, half of it in stretches >= 643 kb
+       neighbouring blocks along a chromosome: {'a gap that no read covers, made by the cleaning': 4, 'overlap >= 1 kb in the reference': 6, 'touch or overlap < 1 kb': 1, 'a gap that other reads of the set cover': 2, 'a gap that no read covers, already in the original reads': 3}
+       ... of those that overlap >= 1 kb in the reference, the best alignment between reads of the two blocks: {'overlap stops > 1 kb before a read end': 4, 'identity < 0.92': 2}
+
+==============================================================================================================
+== TD3  one rule, relative to the local depth, cut only where a read on EITHER side stops and goes on
+   (original reads left out completely: median length 1276 bp; 7 of them are fold-back calls of s11, 0 shorter than 1 kb)
+   pieces 15822, 131.21 Mb kept of 131.77 Mb | original reads left out completely: 7 (0.01 Mb) | reads cut or shortened: 1272
+   (1) reference positions covered (kept parts placed by the original alignment)
+       nuclear       >=1 reads: 11967261 (99.14%), original 11969591, lost 2330 | >=2 reads: 11848933 (98.16%), original 11851995, lost 3062 | >=3 reads: 11600949 (96.10%), original 11605362, lost 4413 | >=5 reads: 10019060 (83.00%), original 10036701, lost 17641
+       mitochondrial >=1 reads: 85779 (100.00%), original 85779, lost 0 | >=2 reads: 85779 (100.00%), original 85779, lost 0 | >=3 reads: 85779 (100.00%), original 85779, lost 0 | >=5 reads: 85779 (100.00%), original 85779, lost 0
+       nuclear positions that lose their last read: 2330 bp in 6 stretches (sizes: 693, 440, 393, 392, 319, 93)
+       for comparison, pieces aligned afresh: nuclear positions with >= 1 read 11969193 (by projection 11967261, difference +1932 = alignment noise)
+       pieces with an alignment 15229 of 15822; aligned bases 131.4 Mb of 131.2 Mb (100.1%)
+   (2) cut places: 1520 on 1272 reads.  What the original read does there in the reference:
+       foldback                                     696   {'nuclear': 254, 'mito': 442}
+       join                                         476   {'nuclear': 316, 'mito': 16, 'mito|nuclear': 144}
+       inversion                                     60   {'nuclear': 16, 'mito': 44}
+       indel                                         26   {'nuclear': 9, 'mito': 17}
+       runs straight on in the reference            220   {'nuclear': 185, 'mito': 35}
+       one side does not align to the reference      40   {'nuclear': 9, 'mito': 28, 'unplaced': 3}
+       other                                          2   {'mito': 2}
+       ... runs straight on, nuclear: 185 cuts; other reads lying across that place in the reference: none 10, one 10, 2-4 30, 5 or more 118
+             no other read across     10 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 0
+             one other read across    10 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 3
+             2 or more across        148 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 45
+       ... runs straight on, mito: 35 cuts; other reads lying across that place in the reference: none 0, one 0, 2-4 0, 5 or more 34
+             2 or more across         34 cuts; the read itself is bad there (more inserted/deleted bases than 99% of ordinary windows, i.e. > 25%): 14
+       ... nuclear, runs straight on with no other read across: 10 cut places on 9 reads, 9 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with one other read across: 10 cut places on 8 reads, 8 separate places (cut places of one read within 20 kb of each other counted once)
+       ... nuclear, runs straight on with no other read across: the cut read differs from the reference by 0.036 (median; all reads 0.034)
+       ... nuclear, runs straight on with one other read across: the cut read differs from the reference by 0.025 (median; all reads 0.034)
+       ... nuclear, runs straight on with 2 or more across: the cut read differs from the reference by 0.123 (median; all reads 0.034)
+       cuts at a turn or jump: also seen in another read (the strain itself, or a repeat) / in this read only: foldback nuclear 20 / 234, foldback mito 441 / 1, inversion nuclear 5 / 11, inversion mito 21 / 23, join nuclear 79 / 237, join mito 5 / 11, join mito|nuclear 0 / 144
+       turns and jumps that the reference shows in the original reads, and how many of them are cut (or the read left out).
+       "in one read only" = no other read has the same turn or jump (both ends within ~0.5 kb): the candidates for artefacts;
+       "also in another read" = the strain itself may differ from the reference there, or it is a repeat:
+         foldback   nuclear       in one read only 733, cut 239 (33%) |   of these: reads of the graph, placed uniquely 687, cut 219 (32%) | also in another read 103, cut 19 (18%)
+         foldback   mito          in one read only 5, cut 1 (20%) |   of these: reads of the graph, placed uniquely 3, cut 1 (33%) | also in another read 2109, cut 461 (22%)
+         inversion  nuclear       in one read only 17, cut 10 (59%) |   of these: reads of the graph, placed uniquely 17, cut 10 (59%) | also in another read 38, cut 5 (13%)
+         inversion  mito          in one read only 71, cut 29 (41%) |   of these: reads of the graph, placed uniquely 12, cut 5 (42%) | also in another read 64, cut 21 (33%)
+         join       nuclear       in one read only 427, cut 243 (57%) |   of these: reads of the graph, placed uniquely 235, cut 149 (63%) | also in another read 1103, cut 77 (7%)
+         join       mito          in one read only 27, cut 11 (41%) |   of these: reads of the graph, placed uniquely 4, cut 3 (75%) | also in another read 31, cut 9 (29%)
+         join       mito|nuclear  in one read only 181, cut 147 (81%) |   of these: reads of the graph, placed uniquely 78, cut 54 (69%) | also in another read 0, cut 0 (0%)
+   (4) overlaps of the graph (collaborator read set, mitochondrial-like pieces set aside): 24534
+       right 17162 (69.95%) | wrong orientation 23 (0.09%) | wrong place 917 (3.74%) | a read in a repeat, cannot be judged 6243 (25.45%) | not placed 189 (0.77%)
+       right overlaps of the original graph: 15097; still there 14975 (99.19%), gone 122
+   (3) blocks (contained reads recomputed, mitochondrial-like pieces set aside): 1601 reads
+       overlaps 1168: right 1141 | wrong orientation 0 | wrong place 9 | a read in a repeat, cannot be judged 14 | not placed 4
+       block  1 GLUED: 65 reads (2 in repeats, 0 not placed) - several chromosomes: XIV:200-632 kb (23 reads); XVI:603-948 kb (20 reads); VIII:200-556 kb (19 reads); XII:88-92 kb (1 reads)
+       block  2 clean: 61 reads (12 in repeats, 0 not placed) - one stretch plus single stray reads: XII:421-755 kb (48 reads); VIII:298-300 kb (1 reads)
+       block  3 clean: 53 reads (1 in repeats, 1 not placed) - several chromosomes: II:0-551 kb (26 reads); VI:30-270 kb (14 reads); I:28-77 kb (5 reads); IX:16-97 kb (3 reads); XI:582-645 kb (2 reads); XII:1065-1078 kb (1 reads)
+       block  5 clean: 39 reads (0 in repeats, 0 not placed) - one stretch plus single stray reads: X:27-729 kb (38 reads); VI:12-30 kb (1 reads)
+       block 12 clean: 18 reads (0 in repeats, 0 not placed) - several stretches of one chromosome: IX:98-324 kb (11 reads); IX:325-439 kb (7 reads)
+       30 blocks of >= 5 reads: {'several chromosomes, glued': 1, 'one stretch plus single stray reads, clean': 2, 'several chromosomes, clean': 1, 'one stretch of the reference, clean': 25, 'several stretches of one chromosome, clean': 1}
+       reference covered by the blocks: 11.20 Mb of 12.07 Mb nuclear; half of it lies in blocks spanning >= 580 kb
+       what holds mixed blocks together.  Reads of the blocks that still carry a turn or jump of the reference (>= 300 bp on both sides):
+         seen in that read only 62, also seen in other reads 57 (of 633 reads in blocks)
+            32  foldback                                             in the original reads: no other read aligns to the read on one side
+            14  join, one side in a repeat of the reference          in the original reads: alignments of 2 or more other reads run through it
+             8  join, one side in a repeat of the reference          in the original reads: no other read aligns to the read on one side
+             3  join                                                 in the original reads: no other read aligns to the read on one side
+             3  join                                                 in the original reads: alignments of 2 or more other reads run through it
+             2  foldback                                             in the original reads: alignments of 1 other read run through it
+             2  foldback                                             in the original reads: alignments of 2 or more other reads run through it
+             1  join, one side in a repeat of the reference          in the original reads: alignments of 1 other read run through it
+             1  inversion                                            in the original reads: no other read aligns to the read on one side
+         as it is:                                             30 blocks of >= 5 reads, 1 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+         without the   62 reads with a turn or jump of their own: 31 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  20 where other reads run through the turn or jump:  31 blocks of >= 5 reads, 0 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+           without only the  43 where no other read aligns on one side of it:    30 blocks of >= 5 reads, 1 glued, 2 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the   57 with one that others share:     33 blocks of >= 5 reads, 0 glued, 1 with reads of two or more chromosomes (>= 2 reads each)
+         ... and without the overlaps the reference does not confirm (54 oriented edges in all): 33 blocks of >= 5 reads, 0 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+         only the unconfirmed overlaps removed, all reads kept:  34 blocks of >= 5 reads, 1 glued, 0 with reads of two or more chromosomes (>= 2 reads each)
+       at best, from where the reads lie in the reference (overlap >= 1 kb), the reads of these blocks (contained reads removed): 36 stretches of >= 5 reads, 11.71 Mb, half of it in stretches >= 389 kb
+       at best, from where the reads lie in the reference (overlap >= 1 kb), all pieces of the set, contained ones included: 38 stretches of >= 5 reads, 11.87 Mb, half of it in stretches >= 433 kb
+       neighbouring blocks along a chromosome: {'a gap that no read covers, made by the cleaning': 5, 'overlap >= 1 kb in the reference': 4, 'touch or overlap < 1 kb': 2, 'a gap that other reads of the set cover': 5, 'a gap that no read covers, already in the original reads': 4}
+       ... of those that overlap >= 1 kb in the reference, the best alignment between reads of the two blocks: {'identity < 0.92': 1, 'overlap stops > 1 kb before a read end': 3}
+
+==============================================================================================================
+(6) turns and jumps seen in one read only: who cuts which, and what the other reads show there
+    "reads across an end" = other original reads whose reference alignment runs straight on (>= 500 bp both ways) at the
+    reference position where this read turns or jumps: reads that contradict it.  Mitochondrial ends are not counted (depth ~290).
+    "shorter side" = bases of the read on the shorter side of the turn or jump.
+
+    foldback, nuclear: 733
+      all                                             733 | cut by P2 664 (91%), T1k1 236 (32%), TD 239 (33%), T2 216 (29%), T3 236 (32%), TD3 239 (33%) | by none 51
+      reads across every end                          732 | cut by P2 663 (91%), T1k1 236 (32%), TD 239 (33%), T2 216 (30%), T3 236 (32%), TD3 239 (33%) | by none 51
+      no read across any end                            1 | cut by P2 1 (100%), T1k1 0 (0%), TD 0 (0%), T2 0 (0%), T3 0 (0%), TD3 0 (0%) | by none 0
+      shorter side < 1 kb                             432 | cut by P2 403 (93%), T1k1 81 (19%), TD 81 (19%), T2 80 (19%), T3 81 (19%), TD3 81 (19%) | by none 28
+      shorter side 1-3 kb                             163 | cut by P2 162 (99%), T1k1 91 (56%), TD 92 (56%), T2 87 (53%), T3 91 (56%), TD3 92 (56%) | by none 1
+      shorter side >= 3 kb                            138 | cut by P2 99 (72%), T1k1 64 (46%), TD 66 (48%), T2 49 (36%), T3 64 (46%), TD3 66 (48%) | by none 22
+      shorter side >= 1 kb and reads across every end  301 | cut by P2 261 (87%), T1k1 155 (51%), TD 158 (52%), T2 136 (45%), T3 155 (51%), TD3 158 (52%) | by none 23
+      cut by the special cases (P2) or by the rule: P2 or T1k1 682 (93%), P2 or TD 682 (93%), P2 or T2 674 (92%), P2 or T3 682 (93%), P2 or TD3 682 (93%)
+      not cut by the plain rule (T1k1), shorter side < 1 kb: 351 - no other read aligns to the read on either side 213; no other read aligns to the read on one side 136; alignments of 2 or more other reads run through it 2
+      not cut by the plain rule (T1k1), shorter side >= 1 kb: 146 - no other read aligns to the read on one side 136; alignments of 2 or more other reads run through it 6; alignments of 1 other read run through it 4
+        ("nothing runs through and both sides have reads": the cut lies > 1 kb from the place, or the piece was too short to keep)
+        shorter side >= 1 kb, no other read aligns on one side: on that side the read differs from the reference by 0.156 (median), on the other side by 0.035; all reads 0.034; that side differs by more than 0.10 in 135 of 136
+
+    join, nuclear: 427
+      all                                             427 | cut by P2 222 (52%), T1k1 234 (55%), TD 244 (57%), T2 226 (53%), T3 233 (55%), TD3 243 (57%) | by none 170
+      reads across every end                          377 | cut by P2 199 (53%), T1k1 208 (55%), TD 216 (57%), T2 203 (54%), T3 207 (55%), TD3 215 (57%) | by none 149
+      reads across one end only                        42 | cut by P2 21 (50%), T1k1 25 (60%), TD 27 (64%), T2 22 (52%), T3 25 (60%), TD3 27 (64%) | by none 15
+      no read across any end                            8 | cut by P2 2 (25%), T1k1 1 (12%), TD 1 (12%), T2 1 (12%), T3 1 (12%), TD3 1 (12%) | by none 6
+      shorter side < 1 kb                             153 | cut by P2 46 (30%), T1k1 46 (30%), TD 46 (30%), T2 43 (28%), T3 46 (30%), TD3 46 (30%) | by none 99
+      shorter side 1-3 kb                             106 | cut by P2 77 (73%), T1k1 74 (70%), TD 74 (70%), T2 74 (70%), T3 74 (70%), TD3 74 (70%) | by none 27
+      shorter side >= 3 kb                            168 | cut by P2 99 (59%), T1k1 114 (68%), TD 124 (74%), T2 109 (65%), T3 113 (67%), TD3 123 (73%) | by none 44
+      shorter side >= 1 kb and reads across every end  239 | cut by P2 158 (66%), T1k1 168 (70%), TD 176 (74%), T2 164 (69%), T3 167 (70%), TD3 175 (73%) | by none 58
+      shorter side >= 1 kb, no read across any end      2 | cut by P2 1 (50%), T1k1 1 (50%), TD 1 (50%), T2 1 (50%), T3 1 (50%), TD3 1 (50%) | by none 1
+      cut by the special cases (P2) or by the rule: P2 or T1k1 248 (58%), P2 or TD 257 (60%), P2 or T2 241 (56%), P2 or T3 247 (58%), P2 or TD3 256 (60%)
+      not cut by the plain rule (T1k1), shorter side < 1 kb: 107 - no other read aligns to the read on one side 60; alignments of 2 or more other reads run through it 30; no other read aligns to the read on either side 15; alignments of 1 other read run through it 2
+      not cut by the plain rule (T1k1), shorter side >= 1 kb: 86 - alignments of 2 or more other reads run through it 47; no other read aligns to the read on one side 20; no other read aligns to the read on either side 9; alignments of 1 other read run through it 7; nothing runs through and both sides have reads 3
+        ("nothing runs through and both sides have reads": the cut lies > 1 kb from the place, or the piece was too short to keep)
+        shorter side >= 1 kb, no other read aligns on one side: on that side the read differs from the reference by 0.181 (median), on the other side by 0.149; all reads 0.034; that side differs by more than 0.10 in 20 of 20
+
+    join, mito|nuclear: 181
+      all                                             181 | cut by P2 123 (68%), T1k1 142 (78%), TD 148 (82%), T2 137 (76%), T3 141 (78%), TD3 147 (81%) | by none 30
+      reads across every end                          176 | cut by P2 119 (68%), T1k1 137 (78%), TD 143 (81%), T2 133 (76%), T3 136 (77%), TD3 142 (81%) | by none 30
+      no read across any end                            5 | cut by P2 4 (80%), T1k1 5 (100%), TD 5 (100%), T2 4 (80%), T3 5 (100%), TD3 5 (100%) | by none 0
+      shorter side < 1 kb                              55 | cut by P2 24 (44%), T1k1 27 (49%), TD 27 (49%), T2 25 (45%), T3 27 (49%), TD3 27 (49%) | by none 25
+      shorter side 1-3 kb                              59 | cut by P2 54 (92%), T1k1 57 (97%), TD 58 (98%), T2 56 (95%), T3 57 (97%), TD3 58 (98%) | by none 1
+      shorter side >= 3 kb                             67 | cut by P2 45 (67%), T1k1 58 (87%), TD 63 (94%), T2 56 (84%), T3 57 (85%), TD3 62 (93%) | by none 4
+      shorter side >= 1 kb and reads across every end  121 | cut by P2 95 (79%), T1k1 110 (91%), TD 116 (96%), T2 108 (89%), T3 109 (90%), TD3 115 (95%) | by none 5
+      shorter side >= 1 kb, no read across any end      5 | cut by P2 4 (80%), T1k1 5 (100%), TD 5 (100%), T2 4 (80%), T3 5 (100%), TD3 5 (100%) | by none 0
+      cut by the special cases (P2) or by the rule: P2 or T1k1 148 (82%), P2 or TD 151 (83%), P2 or T2 144 (80%), P2 or T3 147 (81%), P2 or TD3 150 (83%)
+      not cut by the plain rule (T1k1), shorter side < 1 kb: 28 - no other read aligns to the read on one side 28
+      not cut by the plain rule (T1k1), shorter side >= 1 kb: 11 - alignments of 1 other read run through it 4; no other read aligns to the read on one side 3; alignments of 2 or more other reads run through it 2; nothing runs through and both sides have reads 1; no other read aligns to the read on either side 1
+        ("nothing runs through and both sides have reads": the cut lies > 1 kb from the place, or the piece was too short to keep)
+        shorter side >= 1 kb, no other read aligns on one side: on that side the read differs from the reference by 0.164 (median), on the other side by 0.227; all reads 0.034; that side differs by more than 0.10 in 3 of 3

@@ -42,7 +42,9 @@ SETS = [('A0  original reads', None, S + '/work/ava.paf', lambda: len(real)),
         ('T1k1  one rule: cut where no other read runs through', S + '/trim/reads_T1k1.fa', S + '/trim/ava_T1k1.paf', lambda: table_pieces(S + '/trim/pieces_T1k1.tsv')),
         ('T1k2  one rule, at least 2 reads must run through', S + '/trim/reads_T1k2.fa', S + '/trim/ava_T1k2.paf', lambda: table_pieces(S + '/trim/pieces_T1k2.tsv')),
         ('T2  one rule, cut only where reads on both sides stop and go on (a join)', S + '/trim/reads_T2.fa', S + '/trim/ava_T2.paf', lambda: table_pieces(S + '/trim/pieces_T2.tsv')),
-        ('TD  one rule, relative to the local depth (half)', S + '/trim/reads_TD.fa', S + '/trim/ava_TD.paf', lambda: table_pieces(S + '/trim/pieces_TD.tsv'))]
+        ('TD  one rule, relative to the local depth (half)', S + '/trim/reads_TD.fa', S + '/trim/ava_TD.paf', lambda: table_pieces(S + '/trim/pieces_TD.tsv')),
+        ('T3  one rule, cut only where a read on either side stops and goes on', S + '/trim/reads_T3.fa', S + '/trim/ava_T3.paf', lambda: table_pieces(S + '/trim/pieces_T3.tsv')),
+        ('TD3  relative to the local depth, cut only where a read on either side stops and goes on', S + '/trim/reads_TD3.fa', S + '/trim/ava_TD3.paf', lambda: table_pieces(S + '/trim/pieces_TD3.tsv'))]
 def coupled(G):
     n = 0
     for C in nx.strongly_connected_components(G):
@@ -62,7 +64,7 @@ def blocks(G, L):
                 clean_reads=sum(n for n, b in cl), clean_Mb=round(sum(b for n, b in cl) / 1e6, 2), largest_glued=max([n for n, b in gl] or [0]))
 res = []
 for label, fa, paf, intact in SETS:
-    if only and label.split()[0] not in only: continue
+    if label.split()[0] not in (only or {'A0', 'P2', 'P3', 'T1k1', 'T1k2', 'T2', 'TD'}): continue
     if fa is None:
         seqs = {r: s for r, s in load_reads().items() if len(s) >= 500}
         L = {r: len(s) for r, s in seqs.items()}; gc = {r: (s.count('G') + s.count('C')) / len(s) for r, s in seqs.items()}; del seqs

@@ -1,0 +1,16 @@
+
+== T3  one rule, cut only where a read on either side stops and goes on
+   pieces 15114, 131.5 Mb | real structures still in one piece 162 of 162 | reads that still fold back: 2656 (not AT-rich 854)
+   collaborator read set                      reads with overlaps  6192 | adjacent pairs  25959 | dual pairs  2706 | disagreeing pairs  3672 | strand-coupled reads  1100
+     ... mitochondrial-like pieces set aside  reads with overlaps  5040 | adjacent pairs  19021 | dual pairs    41 | disagreeing pairs   289 | strand-coupled reads    27
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read that still folds back': 16, 'a read with a real inverted structure': 25}
+   contained reads recomputed                 glued blocks 2 (321 reads, 11.5 Mb; largest 170 reads) | clean blocks 25 (439 reads, 19.7 Mb) | dual pairs 146 | disagreeing pairs 207
+     ... mitochondrial-like pieces set aside  glued blocks 2 (223 reads, 8.6 Mb; largest 151 reads) | clean blocks 25 (439 reads, 19.7 Mb) | dual pairs 3 | disagreeing pairs 6
+
+== TD3  relative to the local depth, cut only where a read on either side stops and goes on
+   pieces 15822, 131.2 Mb | real structures still in one piece 161 of 162 | reads that still fold back: 2548 (not AT-rich 845)
+   collaborator read set                      reads with overlaps  6433 | adjacent pairs  38248 | dual pairs  1825 | disagreeing pairs  2173 | strand-coupled reads  1252
+     ... mitochondrial-like pieces set aside  reads with overlaps  5144 | adjacent pairs  24498 | dual pairs    36 | disagreeing pairs   108 | strand-coupled reads    25
+     dual pairs among the not AT-rich pieces, by what is in the pair: {'a read with a real inverted structure': 25, 'a read that still folds back': 11}
+   contained reads recomputed                 glued blocks 2 (124 reads, 4.3 Mb; largest 65 reads) | clean blocks 29 (568 reads, 24.1 Mb) | dual pairs 78 | disagreeing pairs 87
+     ... mitochondrial-like pieces set aside  glued blocks 1 (65 reads, 2.9 Mb; largest 65 reads) | clean blocks 29 (568 reads, 24.1 Mb) | dual pairs 0 | disagreeing pairs 4
