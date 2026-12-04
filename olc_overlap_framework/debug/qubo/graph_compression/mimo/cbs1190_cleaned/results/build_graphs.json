@@ -1,0 +1,123 @@
+{
+ "original_reads": 16978,
+ "trimmed_pieces": 14954,
+ "collaborator_graph_reads": 13843,
+ "mito_like_original_reads_in_graph": 3015,
+ "mito_like_pieces": 2637,
+ "pieces_of_graph_reads": 11675,
+ "graphs": [
+  {
+   "graph": "U",
+   "note": "collaborator graph, largest component",
+   "reads_in_graph": 5612,
+   "arcs_in_graph": 57530,
+   "blocks": 1,
+   "glued_blocks": 1,
+   "clean_blocks": 0,
+   "reads_in_blocks": 5612,
+   "vertices_written": 11224,
+   "arcs_written": 57530,
+   "glued_reads": [
+    5612
+   ],
+   "clean_reads": [],
+   "bases_in_blocks": 90722098,
+   "largest_block_reads": 5612
+  },
+  {
+   "graph": "Un",
+   "note": "collaborator graph without mitochondrial-like reads",
+   "reads_in_graph": 10828,
+   "arcs_in_graph": 35594,
+   "blocks": 6,
+   "glued_blocks": 2,
+   "clean_blocks": 4,
+   "reads_in_blocks": 4598,
+   "vertices_written": 9196,
+   "arcs_written": 35228,
+   "glued_reads": [
+    4556,
+    21
+   ],
+   "clean_reads": [
+    6,
+    5,
+    5,
+    5
+   ],
+   "bases_in_blocks": 84616767,
+   "largest_block_reads": 4556
+  },
+  {
+   "graph": "C1",
+   "note": "trimmed pieces of the collaborator read set, mitochondrial-like set aside",
+   "reads_in_graph": 9038,
+   "arcs_in_graph": 39406,
+   "blocks": 10,
+   "glued_blocks": 2,
+   "clean_blocks": 8,
+   "reads_in_blocks": 4812,
+   "vertices_written": 9624,
+   "arcs_written": 39038,
+   "glued_reads": [
+    4193,
+    21
+   ],
+   "clean_reads": [
+    212,
+    210,
+    150,
+    6,
+    5,
+    5,
+    5,
+    5
+   ],
+   "bases_in_blocks": 84235645,
+   "largest_block_reads": 4193
+  },
+  {
+   "graph": "C2",
+   "note": "trimmed pieces, mitochondrial-like set aside, contained pieces recomputed",
+   "reads_in_graph": 1524,
+   "arcs_in_graph": 2596,
+   "blocks": 25,
+   "glued_blocks": 2,
+   "clean_blocks": 23,
+   "reads_in_blocks": 676,
+   "vertices_written": 1352,
+   "arcs_written": 2560,
+   "glued_reads": [
+    165,
+    79
+   ],
+   "clean_reads": [
+    49,
+    41,
+    39,
+    36,
+    30,
+    29,
+    27,
+    21,
+    21,
+    18,
+    18,
+    16,
+    15,
+    11,
+    11,
+    8,
+    7,
+    7,
+    7,
+    6,
+    5,
+    5,
+    5
+   ],
+   "bases_in_blocks": 29192754,
+   "largest_block_reads": 165
+  }
+ ]
+}

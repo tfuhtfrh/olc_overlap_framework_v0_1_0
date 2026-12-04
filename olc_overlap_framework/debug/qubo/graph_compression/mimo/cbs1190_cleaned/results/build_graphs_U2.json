@@ -1,0 +1,32 @@
+{
+ "original_reads": 16978,
+ "trimmed_pieces": 14954,
+ "collaborator_graph_reads": 13843,
+ "mito_like_original_reads_in_graph": 3015,
+ "mito_like_pieces": 2637,
+ "pieces_of_graph_reads": 11675,
+ "graphs": [
+  {
+   "graph": "U2",
+   "note": "original reads, mitochondrial-like set aside, contained reads recomputed (nothing cut)",
+   "reads_in_graph": 1753,
+   "arcs_in_graph": 4006,
+   "blocks": 4,
+   "glued_blocks": 1,
+   "clean_blocks": 3,
+   "reads_in_blocks": 873,
+   "vertices_written": 1746,
+   "arcs_written": 3962,
+   "glued_reads": [
+    848
+   ],
+   "clean_reads": [
+    12,
+    8,
+    5
+   ],
+   "bases_in_blocks": 35585026,
+   "largest_block_reads": 848
+  }
+ ]
+}

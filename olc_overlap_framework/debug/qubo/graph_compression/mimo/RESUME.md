@@ -9,6 +9,7 @@
 | --- | --- |
 | 程序、测试、结果、总说明 | 本目录（仓库分支 `claude/project-thread-eycdvf`），总说明是 `README.md` |
 | CBS1190 上的脚本和记录 | `cbs1190/`、`cbs1190/results/` |
+| 清洗后的 CBS1190 加新目标函数（2026-12-04） | `cbs1190_cleaned/`，说明是那里的 `README.md` |
 | 开发时的临时脚本 | `dev_scratch/`（未整理，见那里的 `README.md`） |
 | complex144 数据 | 本仓库 `test_data/CHM13/CHM13_complex144/` |
 | CBS1190 的数据文件、较大的输出 | 不在仓库里，见下面两节 |
@@ -80,3 +81,13 @@ $R check_walks.py $G --weight zero --lam 1 --compressed out/mainA_greedy_min.com
 - 整个主分量的最优值没有求解器能证明，只做了分块对照和抽样核对。
 - 朝向分配的局部搜索（604 个，贪心是 668 个）只在 `cbs1190/orientation_local_search.py` 里，没有并进 `two_face_reads`，因为对压缩结果几乎没有影响。
 - 没有接进合作者的整套流程，也没有接 QUBO 求解器；压缩图现在只用 MILP 和暴力搜索解。
+
+## 做到哪了（2026-12-04 补）
+
+- 清洗后的 CBS1190 上重跑了两条链压缩，目标函数换成“不必经过每条 read”的那一个：模型小 95.2%，25 块全部解到最优，
+  对照 S288C 参考的段数、错连、覆盖都有记录。脚本、数字、复现办法和局限在 `cbs1190_cleaned/README.md`。
+- 上面“没做的”第一条（那约 600 个 read 是什么序列）由 read 清洗那条工作线回答了：见分支 `claude/project-thread-ktjdd8` 的 `read_cleaning_foldback/`。
+- 这一步另外需要：`pip install mappy`、命令行的 minimap2，以及另外两个分支各检出一份（清洗 `claude/project-thread-ktjdd8`，目标函数 `claude/project-thread-s79cqs`）。
+  清洗后的 read、参考序列、五张图和含 read 名的输出不在仓库里，位置记在共享文件夹的说明里。
+- 仍然没做：QUBO 形式没有跑；压缩后的模型怎么写成 QUBO 没有做；清洗后还剩一个两条链连在一起的块（165 条 read，6 条染色体）；
+  旧目标 A、B 没有在清洗后的图上重跑。

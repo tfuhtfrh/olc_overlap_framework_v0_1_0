@@ -1,0 +1,232 @@
+{
+ "variant": "voted",
+ "beta": 0.04818176432009548,
+ "options": {
+  "tl": "600",
+  "jobs": "1",
+  "min_reads": "5",
+  "direct": "1",
+  "fast_above": "3000",
+  "solve_above": "0",
+  "more": "1",
+  "reuse": "0"
+ },
+ "blocks": 1,
+ "glued_blocks": 1,
+ "reads_in_blocks": 5602,
+ "reads_in_smaller_components": 10,
+ "model_before": 64558,
+ "vertices": 11204,
+ "arcs": 53354,
+ "max_hide": {
+  "nodes": 9172,
+  "edges": 51703,
+  "pairs": 458450,
+  "forbidden": 185174,
+  "hidden": 5832,
+  "model": 519325,
+  "change": 7.0443,
+  "seconds": 92.5
+ },
+ "pays": {
+  "nodes": 9436,
+  "edges": 48900,
+  "pairs": 1054,
+  "forbidden": 148,
+  "hidden": 2228,
+  "model": 59390,
+  "change": -0.0801,
+  "seconds": 45.1
+ },
+ "solve": {
+  "blocks_tried": 1,
+  "compressed_proven": 0,
+  "direct_proven": 0,
+  "both_proven": 0,
+  "both_proven_and_equal": 0,
+  "both_proven_but_different": 0,
+  "restored_value_differs": 0,
+  "no_layout": 0,
+  "seconds_compressed": 603.4,
+  "seconds_direct": 603.0,
+  "value_total": 1919.3107033630145
+ },
+ "against_reference": {
+  "layouts": 1,
+  "reads_used": 2,
+  "reads_without_position": 0,
+  "layout_length": 31852,
+  "joins": {
+   "consistent": 1
+  },
+  "wrong_kinds": {},
+  "across_unplaced": {},
+  "jump_sizes": {},
+  "jumps_by_other_reads": {},
+  "jump_offsets_kb": [],
+  "segments_every_difference": {
+   "segments": 1,
+   "span_largest": 31907,
+   "span_n50": 31907,
+   "spans_100kb_plus": 0
+  },
+  "segments_unshared_only": {
+   "segments": 1,
+   "span_largest": 31907,
+   "span_n50": 31907,
+   "spans_100kb_plus": 0
+  },
+  "reference_covered": 31907,
+  "reference_covered_by_contig": {
+   "NC_001137.3": 31907
+  }
+ },
+ "more_layouts": {
+  "layouts": 0,
+  "solved_both_ways": 0,
+  "both_proven_and_equal": 0,
+  "both_proven_but_different": 0,
+  "value_total": 0
+ },
+ "against_reference_with_more_layouts": {
+  "layouts": 1,
+  "reads_used": 2,
+  "reads_without_position": 0,
+  "layout_length": 31852,
+  "joins": {
+   "consistent": 1
+  },
+  "wrong_kinds": {},
+  "across_unplaced": {},
+  "jump_sizes": {},
+  "jumps_by_other_reads": {},
+  "jump_offsets_kb": [],
+  "segments_every_difference": {
+   "segments": 1,
+   "span_largest": 31907,
+   "span_n50": 31907,
+   "spans_100kb_plus": 0
+  },
+  "segments_unshared_only": {
+   "segments": 1,
+   "span_largest": 31907,
+   "span_n50": 31907,
+   "spans_100kb_plus": 0
+  },
+  "reference_covered": 31907,
+  "reference_covered_by_contig": {
+   "NC_001137.3": 31907
+  }
+ },
+ "blocks_reference_covered": 12006287,
+ "blocks_reference_covered_by_contig": {
+  "NC_001133.9": 163636,
+  "NC_001134.8": 821025,
+  "NC_001135.5": 317231,
+  "NC_001136.10": 1539146,
+  "NC_001137.3": 587098,
+  "NC_001138.5": 248586,
+  "NC_001139.9": 1076405,
+  "NC_001140.6": 564854,
+  "NC_001141.2": 423562,
+  "NC_001142.9": 699387,
+  "NC_001143.9": 678676,
+  "NC_001144.5": 1051336,
+  "NC_001145.3": 919574,
+  "NC_001146.8": 778180,
+  "NC_001147.6": 1088979,
+  "NC_001148.4": 948558,
+  "NC_001224.1": 100054
+ },
+ "blocks_on_more_than_one_contig": 1,
+ "reads_with_reference_position": 4331,
+ "seconds_total": 1345.4,
+ "per_block": [
+  {
+   "block": 0,
+   "reads": 5602,
+   "vertices": 11204,
+   "arcs": 53354,
+   "glued": true,
+   "two_strand": true,
+   "max_hide": {
+    "nodes": 9172,
+    "edges": 51703,
+    "pairs": 458450,
+    "forbidden": 185174,
+    "hidden": 5832,
+    "model": 519325,
+    "seconds": 92.5
+   },
+   "pays": {
+    "nodes": 9436,
+    "edges": 48900,
+    "pairs": 1054,
+    "forbidden": 148,
+    "hidden": 2228,
+    "model": 59390,
+    "seconds": 45.1
+   },
+   "model_before": 64558,
+   "compressed": {
+    "value": 131.41607697830824,
+    "optimal": false,
+    "status": "limit_reached",
+    "bound": 1522760.8862453648,
+    "seconds": 603.4,
+    "reads_used": 2,
+    "check": "ok",
+    "revalued": 131.41607697830824,
+    "consistent": true
+   },
+   "direct": {
+    "value": 1919.3107033630145,
+    "optimal": false,
+    "status": "limit_reached",
+    "bound": 1499576.2546885503,
+    "seconds": 603.0,
+    "reads_used": 2,
+    "check": "ok",
+    "revalued": 1919.3107033630145,
+    "consistent": true
+   },
+   "both_proven": false,
+   "same_value": false,
+   "reference": {
+    "reads_with_position": 4329,
+    "reads_by_contig": {
+     "NC_001136.10": 451,
+     "NC_001144.5": 445,
+     "NC_001139.9": 356,
+     "NC_001147.6": 352,
+     "NC_001146.8": 329,
+     "NC_001224.1": 321,
+     "NC_001145.3": 303,
+     "NC_001143.9": 296,
+     "NC_001148.4": 272,
+     "NC_001134.8": 258,
+     "NC_001142.9": 220,
+     "NC_001140.6": 183,
+     "NC_001137.3": 171,
+     "NC_001135.5": 126,
+     "NC_001141.2": 118,
+     "NC_001138.5": 93,
+     "NC_001133.9": 35
+    },
+    "covered": 12006287,
+    "layout_reads": 2,
+    "layout_length": 31852,
+    "layout_covered": 31907,
+    "layout_joins": {
+     "consistent": 1
+    },
+    "layout_wrong_kinds": {},
+    "layout_jump_sizes": {},
+    "layout_jumps_by_other_reads": {},
+    "layout_reads_without_position": 0,
+    "layout_segments": 1
+   },
+   "more_layouts": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "reads": 4553,
+ "vertices": 9106,
+ "arcs": 33972,
+ "glued": true,
+ "model_before": 43078,
+ "pays": {
+  "nodes": 7370,
+  "edges": 29222,
+  "pairs": 862,
+  "hidden": 2148,
+  "model": 37454,
+  "seconds": 26.3,
+  "change": -0.1306
+ }
+}
