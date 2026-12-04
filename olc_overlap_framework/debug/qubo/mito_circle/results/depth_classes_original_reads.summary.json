@@ -1,0 +1,584 @@
+{
+ "options": {
+  "win": "200",
+  "min_aln": "500",
+  "min_idn": "0.85",
+  "gc": "0.27",
+  "min_len": "1000"
+ },
+ "reads": 14363,
+ "bases": 131774367,
+ "reads_at_least_min_len": 10954,
+ "overlap_rows_used": 2811216,
+ "histogram_log2_depth_bin_0_25_bases": [
+  0,
+  0,
+  0,
+  0,
+  346894,
+  13662,
+  637926,
+  25288,
+  2624661,
+  6311936,
+  10008372,
+  11661182,
+  24609862,
+  17512942,
+  8389558,
+  4130718,
+  2265176,
+  306136,
+  287319,
+  392322,
+  664301,
+  422976,
+  485274,
+  65951,
+  679631,
+  272136,
+  42485,
+  115807,
+  156344,
+  339184,
+  2427891,
+  18730063,
+  1669168,
+  159722,
+  219735,
+  534029,
+  10990058,
+  0
+ ],
+ "level_peaks_depth": [
+  7.7,
+  233.8,
+  468.5
+ ],
+ "cuts_depth": [
+  116.4,
+  393.8
+ ],
+ "ordinary_level_is_peak_number": 0,
+ "levels": [
+  {
+   "level": 0,
+   "reads": 6467,
+   "bases": 93990748,
+   "by_truth": {
+    "nuclear": 6066,
+    "unplaced": 280,
+    "mixed": 78,
+    "mito": 43
+   },
+   "bases_by_truth": {
+    "nuclear": 90398285,
+    "unplaced": 1775243,
+    "mixed": 1702962,
+    "mito": 114258
+   },
+   "depth_quartiles": [
+    5.0,
+    7.0,
+    10.0
+   ],
+   "gc_median": 0.3808,
+   "low_gc_reads": 65,
+   "longest_read": 170681
+  },
+  {
+   "level": 1,
+   "reads": 3680,
+   "bases": 23633035,
+   "by_truth": {
+    "unplaced": 79,
+    "mito": 3399,
+    "mixed": 47,
+    "nuclear": 155
+   },
+   "bases_by_truth": {
+    "unplaced": 196627,
+    "mito": 21359395,
+    "mixed": 649697,
+    "nuclear": 1427316
+   },
+   "depth_quartiles": [
+    216.5,
+    232.0,
+    243.0
+   ],
+   "gc_median": 0.1546,
+   "low_gc_reads": 3488,
+   "longest_read": 107193
+  },
+  {
+   "level": 2,
+   "reads": 807,
+   "bases": 11657386,
+   "by_truth": {
+    "nuclear": 801,
+    "mixed": 6
+   },
+   "bases_by_truth": {
+    "nuclear": 11498351,
+    "mixed": 159035
+   },
+   "depth_quartiles": [
+    545.0,
+    558.5,
+    567.5
+   ],
+   "gc_median": 0.4355,
+   "low_gc_reads": 0,
+   "longest_read": 113654
+  }
+ ],
+ "levels_short_reads": [
+  {
+   "level": 0,
+   "reads": 2846,
+   "bases": 2051027,
+   "by_truth": {
+    "unplaced": 349,
+    "nuclear": 1817,
+    "mito": 680
+   },
+   "bases_by_truth": {
+    "unplaced": 233513,
+    "nuclear": 1313030,
+    "mito": 504484
+   },
+   "depth_quartiles": [
+    0.0,
+    6.0,
+    9.0
+   ],
+   "gc_median": 0.3595,
+   "low_gc_reads": 796,
+   "longest_read": 999
+  },
+  {
+   "level": 1,
+   "reads": 440,
+   "bases": 347108,
+   "by_truth": {
+    "mito": 385,
+    "nuclear": 31,
+    "unplaced": 24
+   },
+   "bases_by_truth": {
+    "mito": 309419,
+    "nuclear": 18988,
+    "unplaced": 18701
+   },
+   "depth_quartiles": [
+    188.0,
+    205.25,
+    219.0
+   ],
+   "gc_median": 0.1608,
+   "low_gc_reads": 394,
+   "longest_read": 999
+  },
+  {
+   "level": 2,
+   "reads": 123,
+   "bases": 95063,
+   "by_truth": {
+    "nuclear": 123
+   },
+   "bases_by_truth": {
+    "nuclear": 95063
+   },
+   "depth_quartiles": [
+    481.0,
+    517.5,
+    535.75
+   ],
+   "gc_median": 0.4365,
+   "low_gc_reads": 0,
+   "longest_read": 999
+  }
+ ],
+ "partly_high_reads": {
+  "reads": 336,
+  "bases": 5768651,
+  "by_truth": {
+   "nuclear": 234,
+   "mixed": 68,
+   "unplaced": 9,
+   "mito": 25
+  },
+  "bases_by_truth": {
+   "nuclear": 4494036,
+   "mixed": 1025691,
+   "unplaced": 112256,
+   "mito": 136668
+  }
+ },
+ "groups": [
+  {
+   "level": 1,
+   "reads": 4118,
+   "bases": 23978452,
+   "by_truth": {
+    "nuclear": 184,
+    "unplaced": 103,
+    "mito": 3784,
+    "mixed": 47
+   },
+   "bases_by_truth": {
+    "nuclear": 1444613,
+    "unplaced": 215328,
+    "mito": 21668814,
+    "mixed": 649697
+   },
+   "depth_quartiles": [
+    212.5,
+    230.0,
+    242.0
+   ],
+   "gc_median": 0.1549,
+   "low_gc_reads": 3882,
+   "longest_read": 107193
+  },
+  {
+   "level": 1,
+   "reads": 1,
+   "bases": 883,
+   "by_truth": {
+    "nuclear": 1
+   },
+   "bases_by_truth": {
+    "nuclear": 883
+   },
+   "depth_quartiles": [
+    151.0,
+    151.0,
+    151.0
+   ],
+   "gc_median": 0.3477,
+   "low_gc_reads": 0,
+   "longest_read": 883
+  },
+  {
+   "level": 1,
+   "reads": 1,
+   "bases": 808,
+   "by_truth": {
+    "nuclear": 1
+   },
+   "bases_by_truth": {
+    "nuclear": 808
+   },
+   "depth_quartiles": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "gc_median": 0.4059,
+   "low_gc_reads": 0,
+   "longest_read": 808
+  },
+  {
+   "level": 2,
+   "reads": 930,
+   "bases": 11752449,
+   "by_truth": {
+    "nuclear": 924,
+    "mixed": 6
+   },
+   "bases_by_truth": {
+    "nuclear": 11593414,
+    "mixed": 159035
+   },
+   "depth_quartiles": [
+    536.0,
+    555.5,
+    566.0
+   ],
+   "gc_median": 0.4355,
+   "low_gc_reads": 0,
+   "longest_read": 113654
+  }
+ ],
+ "groups_total": 4,
+ "groups_by_level": {
+  "1": 3,
+  "2": 1
+ },
+ "low_gc": {
+  "reads": 4743,
+  "bases": 23158115,
+  "by_truth": {
+   "mito": 4446,
+   "unplaced": 242,
+   "mixed": 51,
+   "nuclear": 4
+  },
+  "bases_by_truth": {
+   "mito": 22203684,
+   "unplaced": 331626,
+   "mixed": 619769,
+   "nuclear": 3036
+  }
+ },
+ "low_gc_at_least_min_len": {
+  "reads": 3553,
+  "bases": 22260875,
+  "by_truth": {
+   "unplaced": 89,
+   "mito": 3413,
+   "mixed": 51
+  },
+  "bases_by_truth": {
+   "unplaced": 227154,
+   "mito": 21413952,
+   "mixed": 619769
+  }
+ },
+ "truth": {
+  "mito": {
+   "reads": 4507,
+   "bases": 22287556
+  },
+  "nuclear": {
+   "reads": 8993,
+   "bases": 104751033
+  },
+  "mixed": {
+   "reads": 131,
+   "bases": 2511694
+  },
+  "unplaced": {
+   "reads": 732,
+   "bases": 2224084
+  }
+ },
+ "rules_against_truth": [
+  {
+   "rule": "GC < 0.27",
+   "selected": 4743,
+   "true_mito_found": 4446,
+   "true_mito_missed": 61,
+   "nuclear_taken": 4,
+   "mixed_taken": 51,
+   "unplaced_taken": 242,
+   "share_of_true_mito_found": 0.9865,
+   "share_of_true_mito_bases_found": 0.9962,
+   "nuclear_bases_taken": 3036,
+   "mito_bases_missed": 83872,
+   "among": "all reads"
+  },
+  {
+   "rule": "depth level 1",
+   "selected": 4120,
+   "true_mito_found": 3784,
+   "true_mito_missed": 723,
+   "nuclear_taken": 186,
+   "mixed_taken": 47,
+   "unplaced_taken": 103,
+   "share_of_true_mito_found": 0.8396,
+   "share_of_true_mito_bases_found": 0.9722,
+   "nuclear_bases_taken": 1446304,
+   "mito_bases_missed": 618742,
+   "among": "all reads"
+  },
+  {
+   "rule": "depth level 2",
+   "selected": 930,
+   "true_mito_found": 0,
+   "true_mito_missed": 4507,
+   "nuclear_taken": 924,
+   "mixed_taken": 6,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 11593414,
+   "mito_bases_missed": 22287556,
+   "among": "all reads"
+  },
+  {
+   "rule": "any high depth level",
+   "selected": 5050,
+   "true_mito_found": 3784,
+   "true_mito_missed": 723,
+   "nuclear_taken": 1110,
+   "mixed_taken": 53,
+   "unplaced_taken": 103,
+   "share_of_true_mito_found": 0.8396,
+   "share_of_true_mito_bases_found": 0.9722,
+   "nuclear_bases_taken": 13039718,
+   "mito_bases_missed": 618742,
+   "among": "all reads"
+  },
+  {
+   "rule": "group 0 (level 1)",
+   "selected": 4118,
+   "true_mito_found": 3784,
+   "true_mito_missed": 723,
+   "nuclear_taken": 184,
+   "mixed_taken": 47,
+   "unplaced_taken": 103,
+   "share_of_true_mito_found": 0.8396,
+   "share_of_true_mito_bases_found": 0.9722,
+   "nuclear_bases_taken": 1444613,
+   "mito_bases_missed": 618742,
+   "among": "all reads"
+  },
+  {
+   "rule": "group 1 (level 1)",
+   "selected": 1,
+   "true_mito_found": 0,
+   "true_mito_missed": 4507,
+   "nuclear_taken": 1,
+   "mixed_taken": 0,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 883,
+   "mito_bases_missed": 22287556,
+   "among": "all reads"
+  },
+  {
+   "rule": "group 2 (level 1)",
+   "selected": 1,
+   "true_mito_found": 0,
+   "true_mito_missed": 4507,
+   "nuclear_taken": 1,
+   "mixed_taken": 0,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 808,
+   "mito_bases_missed": 22287556,
+   "among": "all reads"
+  },
+  {
+   "rule": "group 3 (level 2)",
+   "selected": 930,
+   "true_mito_found": 0,
+   "true_mito_missed": 4507,
+   "nuclear_taken": 924,
+   "mixed_taken": 6,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 11593414,
+   "mito_bases_missed": 22287556,
+   "among": "all reads"
+  },
+  {
+   "rule": "GC < 0.27",
+   "selected": 3553,
+   "true_mito_found": 3413,
+   "true_mito_missed": 29,
+   "nuclear_taken": 0,
+   "mixed_taken": 51,
+   "unplaced_taken": 89,
+   "share_of_true_mito_found": 0.9916,
+   "share_of_true_mito_bases_found": 0.9972,
+   "nuclear_bases_taken": 0,
+   "mito_bases_missed": 59701,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "depth level 1",
+   "selected": 3680,
+   "true_mito_found": 3399,
+   "true_mito_missed": 43,
+   "nuclear_taken": 155,
+   "mixed_taken": 47,
+   "unplaced_taken": 79,
+   "share_of_true_mito_found": 0.9875,
+   "share_of_true_mito_bases_found": 0.9947,
+   "nuclear_bases_taken": 1427316,
+   "mito_bases_missed": 114258,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "depth level 2",
+   "selected": 807,
+   "true_mito_found": 0,
+   "true_mito_missed": 3442,
+   "nuclear_taken": 801,
+   "mixed_taken": 6,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 11498351,
+   "mito_bases_missed": 21473653,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "any high depth level",
+   "selected": 4487,
+   "true_mito_found": 3399,
+   "true_mito_missed": 43,
+   "nuclear_taken": 956,
+   "mixed_taken": 53,
+   "unplaced_taken": 79,
+   "share_of_true_mito_found": 0.9875,
+   "share_of_true_mito_bases_found": 0.9947,
+   "nuclear_bases_taken": 12925667,
+   "mito_bases_missed": 114258,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "group 0 (level 1)",
+   "selected": 3680,
+   "true_mito_found": 3399,
+   "true_mito_missed": 43,
+   "nuclear_taken": 155,
+   "mixed_taken": 47,
+   "unplaced_taken": 79,
+   "share_of_true_mito_found": 0.9875,
+   "share_of_true_mito_bases_found": 0.9947,
+   "nuclear_bases_taken": 1427316,
+   "mito_bases_missed": 114258,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "group 1 (level 1)",
+   "selected": 0,
+   "true_mito_found": 0,
+   "true_mito_missed": 3442,
+   "nuclear_taken": 0,
+   "mixed_taken": 0,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 0,
+   "mito_bases_missed": 21473653,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "group 2 (level 1)",
+   "selected": 0,
+   "true_mito_found": 0,
+   "true_mito_missed": 3442,
+   "nuclear_taken": 0,
+   "mixed_taken": 0,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 0,
+   "mito_bases_missed": 21473653,
+   "among": "reads >= 1000 bp"
+  },
+  {
+   "rule": "group 3 (level 2)",
+   "selected": 807,
+   "true_mito_found": 0,
+   "true_mito_missed": 3442,
+   "nuclear_taken": 801,
+   "mixed_taken": 6,
+   "unplaced_taken": 0,
+   "share_of_true_mito_found": 0.0,
+   "share_of_true_mito_bases_found": 0.0,
+   "nuclear_bases_taken": 11498351,
+   "mito_bases_missed": 21473653,
+   "among": "reads >= 1000 bp"
+  }
+ ]
+}

@@ -1,0 +1,952 @@
+{
+ "variant": "voted",
+ "beta": 0.040440086305440985,
+ "options": {
+  "tl": "120",
+  "min_reads": "5",
+  "anchors": "all",
+  "margin": "300",
+  "direct": "1"
+ },
+ "graph_reads": 12,
+ "graph_arcs": 72,
+ "blocks": 1,
+ "reads_in_blocks": 11,
+ "seconds_total": 1.2,
+ "per_block": [
+  {
+   "block": 0,
+   "reads": 11,
+   "vertices": 22,
+   "arcs": 72,
+   "both_strands_inside": true,
+   "strongly_connected_parts": [
+    10,
+    10,
+    1,
+    1
+   ],
+   "reads_on_mito_contig": 11,
+   "reads_placed": 8,
+   "linear": {
+    "max_hide": {
+     "nodes": 26,
+     "edges": 80,
+     "pairs": 2,
+     "model": 108,
+     "seconds": 0.91
+    },
+    "pays": {
+     "nodes": 22,
+     "edges": 72,
+     "pairs": 0,
+     "model": 94,
+     "seconds": 0.06
+    },
+    "model_before": 94,
+    "compressed": {
+     "value": 14367.879677796174,
+     "optimal": true,
+     "status": "optimal",
+     "seconds": 0.01,
+     "reads_used": 11,
+     "check": "ok",
+     "revalued": 14367.879677796174,
+     "consistent": true
+    },
+    "direct": {
+     "value": 14367.879677796174,
+     "optimal": true,
+     "status": "optimal",
+     "seconds": 0.01,
+     "reads_used": 11,
+     "check": "ok",
+     "revalued": 14367.879677796174,
+     "consistent": true
+    },
+    "both_proven": true,
+    "same_value": true,
+    "value": 14367.879677796174,
+    "reads_in_path": 11,
+    "source": "compressed",
+    "against_reference": {
+     "reads": 11,
+     "reads_placed": 8,
+     "reads_on_the_contig_in_pieces": 3,
+     "reads_not_on_the_contig": 0,
+     "joins": {
+      "offset": 3,
+      "consistent": 4
+     },
+     "layout_length": 217060,
+     "reference_steps_sum": 185791,
+     "turns_by_reference": 2.166,
+     "turns_by_length": 2.53,
+     "step_differences_layout_minus_reference": [
+      2781,
+      -635,
+      205,
+      213,
+      -8574,
+      89,
+      -8499
+     ],
+     "contig_covered": 84800,
+     "contig_length": 85779
+    }
+   },
+   "anchors_tried": 11,
+   "anchors_with_a_tour": 10,
+   "circle": {
+    "anchor_length": 49054,
+    "cut_point": 26500,
+    "cut_points_tried": 1,
+    "reads_across_cut_point": 1,
+    "reads_left": 10,
+    "max_hide": {
+     "nodes": 2,
+     "edges": 1,
+     "pairs": 0,
+     "model": 3,
+     "seconds": 0.0
+    },
+    "pays": {
+     "nodes": 2,
+     "edges": 1,
+     "pairs": 0,
+     "model": 3,
+     "seconds": 0.0
+    },
+    "model_before": 35,
+    "compressed": {
+     "value": 11332.722993431391,
+     "optimal": true,
+     "status": "optimal",
+     "seconds": 0.01,
+     "reads_used": 9,
+     "check": "ok",
+     "revalued": 11332.722993431393,
+     "consistent": true
+    },
+    "direct": {
+     "value": 11332.722993431393,
+     "optimal": true,
+     "status": "optimal",
+     "seconds": 0.01,
+     "reads_used": 9,
+     "check": "ok",
+     "revalued": 11332.722993431393,
+     "consistent": true
+    },
+    "both_proven": true,
+    "same_value": true,
+    "feasible": true,
+    "value": 11332.722993431393,
+    "reads_in_tour": 8,
+    "source": "compressed",
+    "length": 76921,
+    "anchor": 0,
+    "against_reference": {
+     "reads": 8,
+     "reads_placed": 7,
+     "reads_on_the_contig_in_pieces": 1,
+     "reads_not_on_the_contig": 0,
+     "joins": {
+      "consistent": 6,
+      "offset": 1
+     },
+     "layout_length": 76921,
+     "reference_steps_sum": 85779,
+     "turns_by_reference": 1.0,
+     "turns_by_length": 0.897,
+     "step_differences_layout_minus_reference": [
+      -337,
+      150,
+      -74,
+      -121,
+      -1303,
+      16,
+      -7189
+     ],
+     "contig_covered": 84800,
+     "contig_length": 85779
+    },
+    "distinct_tours": 9,
+    "anchors_giving_the_best_tour": 1,
+    "lengths_over_anchors": [
+     76921,
+     77076,
+     77088,
+     77095,
+     77212,
+     77343,
+     77364,
+     77543,
+     79467,
+     79467
+    ],
+    "values_over_anchors": [
+     6553.6,
+     7012.0,
+     7940.6,
+     8010.6,
+     9808.0,
+     10320.6,
+     10579.3,
+     10579.3,
+     11270.4,
+     11332.7
+    ],
+    "all_proven_and_equal": true,
+    "model_before_total": 253,
+    "model_pays_total": 30,
+    "model_max_hide_total": 30
+   },
+   "per_anchor": [
+    {
+     "anchor_length": 49054,
+     "cut_point": 26500,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 1,
+     "reads_left": 10,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 35,
+     "compressed": {
+      "value": 11332.722993431391,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 11332.722993431393,
+      "consistent": true
+     },
+     "direct": {
+      "value": 11332.722993431393,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 11332.722993431393,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 11332.722993431393,
+     "reads_in_tour": 8,
+     "source": "compressed",
+     "length": 76921,
+     "anchor": 0,
+     "against_reference": {
+      "reads": 8,
+      "reads_placed": 7,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 6,
+       "offset": 1
+      },
+      "layout_length": 76921,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.897,
+      "step_differences_layout_minus_reference": [
+       -337,
+       150,
+       -74,
+       -121,
+       -1303,
+       16,
+       -7189
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 43487,
+     "cut_point": 17500,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 1,
+     "reads_left": 10,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 36,
+     "compressed": {
+      "value": 11270.445526954203,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 11270.445526954203,
+      "consistent": true
+     },
+     "direct": {
+      "value": 11270.445526954203,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 11270.445526954203,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 11270.445526954203,
+     "reads_in_tour": 8,
+     "source": "compressed",
+     "length": 77076,
+     "anchor": 1,
+     "against_reference": {
+      "reads": 8,
+      "reads_placed": 7,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 6,
+       "offset": 1
+      },
+      "layout_length": 77076,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.899,
+      "step_differences_layout_minus_reference": [
+       -337,
+       150,
+       -74,
+       -121,
+       -1303,
+       16,
+       -7034
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 36793,
+     "cut_point": 18750,
+     "cut_points_tried": 3,
+     "reads_across_cut_point": 4,
+     "reads_left": 7,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 21,
+     "compressed": {
+      "value": 7940.628893492222,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 7940.628893492221,
+      "consistent": true
+     },
+     "direct": {
+      "value": 7940.628893492221,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 7940.628893492221,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 7940.628893492221,
+     "reads_in_tour": 6,
+     "source": "compressed",
+     "length": 77343,
+     "anchor": 2,
+     "against_reference": {
+      "reads": 6,
+      "reads_placed": 5,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "offset": 1,
+       "consistent": 4
+      },
+      "layout_length": 77343,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.902,
+      "step_differences_layout_minus_reference": [
+       -8729,
+       505,
+       -422,
+       -245,
+       455
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 35988,
+     "cut_point": 14500,
+     "cut_points_tried": 2,
+     "reads_across_cut_point": 4,
+     "reads_left": 7,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 21,
+     "compressed": {
+      "value": 8010.6362528432865,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 8010.636252843286,
+      "consistent": true
+     },
+     "direct": {
+      "value": 8010.636252843286,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 8010.636252843286,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 8010.636252843286,
+     "reads_in_tour": 6,
+     "source": "compressed",
+     "length": 77364,
+     "anchor": 3,
+     "against_reference": {
+      "reads": 6,
+      "reads_placed": 5,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 4,
+       "offset": 1
+      },
+      "layout_length": 77364,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.902,
+      "step_differences_layout_minus_reference": [
+       461,
+       -121,
+       -1303,
+       16,
+       -7468
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 32078,
+     "cut_point": 20000,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 4,
+     "reads_left": 7,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 18,
+     "compressed": {
+      "value": 6553.59580476625,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 6,
+      "check": "ok",
+      "revalued": 6553.59580476625,
+      "consistent": true
+     },
+     "direct": {
+      "value": 6553.59580476625,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 6,
+      "check": "ok",
+      "revalued": 6553.59580476625,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 6553.59580476625,
+     "reads_in_tour": 5,
+     "source": "compressed",
+     "length": 77088,
+     "anchor": 4,
+     "against_reference": {
+      "reads": 5,
+      "reads_placed": 3,
+      "reads_on_the_contig_in_pieces": 2,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 2,
+       "offset": 1
+      },
+      "layout_length": 77088,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.899,
+      "step_differences_layout_minus_reference": [
+       -1455,
+       16,
+       -7252
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 29440,
+     "cut_point": 25500,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 3,
+     "reads_left": 8,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 22,
+     "compressed": {
+      "value": 9807.969406659951,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 9807.969406659955,
+      "consistent": true
+     },
+     "direct": {
+      "value": 9807.969406659955,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 7,
+      "check": "ok",
+      "revalued": 9807.969406659955,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 9807.969406659955,
+     "reads_in_tour": 6,
+     "source": "compressed",
+     "length": 77095,
+     "anchor": 5,
+     "against_reference": {
+      "reads": 6,
+      "reads_placed": 4,
+      "reads_on_the_contig_in_pieces": 2,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "offset": 1,
+       "consistent": 3
+      },
+      "layout_length": 77095,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.899,
+      "step_differences_layout_minus_reference": [
+       -8423,
+       -337,
+       150,
+       -74
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 27754,
+     "cut_point": 14000,
+     "cut_points_tried": 2,
+     "reads_across_cut_point": 4,
+     "reads_left": 7,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 14,
+     "compressed": {
+      "value": 7012.007299388731,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 6,
+      "check": "ok",
+      "revalued": 7012.007299388732,
+      "consistent": true
+     },
+     "direct": {
+      "value": 7012.007299388732,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 6,
+      "check": "ok",
+      "revalued": 7012.007299388732,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 7012.007299388732,
+     "reads_in_tour": 5,
+     "source": "compressed",
+     "length": 77543,
+     "anchor": 6,
+     "against_reference": {
+      "reads": 5,
+      "reads_placed": 3,
+      "reads_on_the_contig_in_pieces": 2,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 2,
+       "offset": 1
+      },
+      "layout_length": 77543,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.904,
+      "step_differences_layout_minus_reference": [
+       -1151,
+       -7159,
+       74
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 24664,
+     "cut_point": 5750,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 2,
+     "reads_left": 9,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 30,
+     "compressed": {
+      "value": 10579.344876547146,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 10579.344876547144,
+      "consistent": true
+     },
+     "direct": {
+      "value": 10579.344876547144,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 10579.344876547144,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 10579.344876547144,
+     "reads_in_tour": 8,
+     "source": "compressed",
+     "length": 79467,
+     "anchor": 7,
+     "against_reference": {
+      "reads": 8,
+      "reads_placed": 7,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 5,
+       "offset": 2
+      },
+      "layout_length": 79467,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.926,
+      "step_differences_layout_minus_reference": [
+       -422,
+       -245,
+       106,
+       -286,
+       213,
+       -8459,
+       2781
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 24313,
+     "cut_point": 10500,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 3,
+     "reads_left": 8,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 26,
+     "compressed": {
+      "value": 10320.626724168584,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 8,
+      "check": "ok",
+      "revalued": 10320.626724168582,
+      "consistent": true
+     },
+     "direct": {
+      "value": 10320.626724168582,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 8,
+      "check": "ok",
+      "revalued": 10320.626724168582,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 10320.626724168582,
+     "reads_in_tour": 7,
+     "source": "compressed",
+     "length": 77212,
+     "anchor": 8,
+     "against_reference": {
+      "reads": 7,
+      "reads_placed": 6,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "consistent": 5,
+       "offset": 1
+      },
+      "layout_length": 77212,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.9,
+      "step_differences_layout_minus_reference": [
+       219,
+       -245,
+       106,
+       -286,
+       213,
+       -8574
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    },
+    {
+     "anchor_length": 23466,
+     "cut_point": 17750,
+     "cut_points_tried": 10,
+     "reads_across_cut_point": 7,
+     "reads_left": 4,
+     "feasible": false,
+     "anchor": 9
+    },
+    {
+     "anchor_length": 12650,
+     "cut_point": 8250,
+     "cut_points_tried": 1,
+     "reads_across_cut_point": 3,
+     "reads_left": 8,
+     "max_hide": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "pays": {
+      "nodes": 2,
+      "edges": 1,
+      "pairs": 0,
+      "model": 3,
+      "seconds": 0.0
+     },
+     "model_before": 30,
+     "compressed": {
+      "value": 10579.344876547144,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 10579.344876547144,
+      "consistent": true
+     },
+     "direct": {
+      "value": 10579.344876547144,
+      "optimal": true,
+      "status": "optimal",
+      "seconds": 0.01,
+      "reads_used": 9,
+      "check": "ok",
+      "revalued": 10579.344876547144,
+      "consistent": true
+     },
+     "both_proven": true,
+     "same_value": true,
+     "feasible": true,
+     "value": 10579.344876547144,
+     "reads_in_tour": 8,
+     "source": "compressed",
+     "length": 79467,
+     "anchor": 10,
+     "against_reference": {
+      "reads": 8,
+      "reads_placed": 7,
+      "reads_on_the_contig_in_pieces": 1,
+      "reads_not_on_the_contig": 0,
+      "joins": {
+       "offset": 2,
+       "consistent": 5
+      },
+      "layout_length": 79467,
+      "reference_steps_sum": 85779,
+      "turns_by_reference": 1.0,
+      "turns_by_length": 0.926,
+      "step_differences_layout_minus_reference": [
+       2781,
+       -422,
+       -245,
+       106,
+       -286,
+       213,
+       -8459
+      ],
+      "contig_covered": 84800,
+      "contig_length": 85779
+     }
+    }
+   ]
+  }
+ ]
+}

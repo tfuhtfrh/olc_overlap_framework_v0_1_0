@@ -1,0 +1,173 @@
+{
+ "circle_length": 77899,
+ "reference_length": 85779,
+ "blocks": [
+  {
+   "circle_from": 0,
+   "circle_to": 12483,
+   "reference_from": 39308,
+   "reference_to": 51714,
+   "strand": "+",
+   "matches": 11982,
+   "mismatches": 121
+  },
+  {
+   "circle_from": 13276,
+   "circle_to": 55288,
+   "reference_from": 52198,
+   "reference_to": 9861,
+   "strand": "+",
+   "matches": 39673,
+   "mismatches": 436
+  },
+  {
+   "circle_from": 55888,
+   "circle_to": 62405,
+   "reference_from": 9863,
+   "reference_to": 16470,
+   "strand": "+",
+   "matches": 6350,
+   "mismatches": 44
+  },
+  {
+   "circle_from": 62405,
+   "circle_to": 64423,
+   "reference_from": 18953,
+   "reference_to": 20973,
+   "strand": "+",
+   "matches": 2012,
+   "mismatches": 6
+  },
+  {
+   "circle_from": 66789,
+   "circle_to": 68382,
+   "reference_from": 26228,
+   "reference_to": 27815,
+   "strand": "+",
+   "matches": 1551,
+   "mismatches": 19
+  },
+  {
+   "circle_from": 68810,
+   "circle_to": 69926,
+   "reference_from": 28189,
+   "reference_to": 29403,
+   "strand": "+",
+   "matches": 1073,
+   "mismatches": 35
+  },
+  {
+   "circle_from": 72014,
+   "circle_to": 76288,
+   "reference_from": 33249,
+   "reference_to": 37759,
+   "strand": "+",
+   "matches": 4139,
+   "mismatches": 60
+  },
+  {
+   "circle_from": 76509,
+   "circle_to": 77899,
+   "reference_from": 38076,
+   "reference_to": 39308,
+   "strand": "+",
+   "matches": 1096,
+   "mismatches": 133
+  }
+ ],
+ "circle_bases_in_blocks": 71403,
+ "share_of_circle_in_blocks": 0.9166,
+ "identity_in_blocks": 0.9242,
+ "matches": 67876,
+ "mismatches": 854,
+ "short_insertion_bases": 1896,
+ "short_deletion_bases": 2817,
+ "strands": {
+  "+": 8,
+  "-": 0
+ },
+ "differences_100bp_or_more": [
+  {
+   "kind": "reference has extra",
+   "size": 223,
+   "reference_at": 8647,
+   "where": "inside a block"
+  },
+  {
+   "kind": "circle has extra",
+   "size": 167,
+   "reference_at": 9129,
+   "where": "inside a block"
+  },
+  {
+   "kind": "between blocks",
+   "circle_bases": 600,
+   "reference_bases": 2,
+   "circle_minus_reference": 598,
+   "reference_at": 9861,
+   "where": "between blocks"
+  },
+  {
+   "kind": "between blocks",
+   "circle_bases": 0,
+   "reference_bases": 2483,
+   "circle_minus_reference": -2483,
+   "reference_at": 16470,
+   "where": "between blocks"
+  },
+  {
+   "kind": "between blocks",
+   "circle_bases": 2366,
+   "reference_bases": 5255,
+   "circle_minus_reference": -2889,
+   "reference_at": 20973,
+   "where": "between blocks"
+  },
+  {
+   "kind": "between blocks",
+   "circle_bases": 2088,
+   "reference_bases": 3846,
+   "circle_minus_reference": -1758,
+   "reference_at": 29403,
+   "where": "between blocks"
+  },
+  {
+   "kind": "between blocks",
+   "circle_bases": 793,
+   "reference_bases": 484,
+   "circle_minus_reference": 309,
+   "reference_at": 51714,
+   "where": "between blocks"
+  },
+  {
+   "kind": "reference has extra",
+   "size": 105,
+   "reference_at": 55431,
+   "where": "inside a block"
+  },
+  {
+   "kind": "circle has extra",
+   "size": 123,
+   "reference_at": 55938,
+   "where": "inside a block"
+  },
+  {
+   "kind": "reference has extra",
+   "size": 1143,
+   "reference_at": 60723,
+   "where": "inside a block"
+  },
+  {
+   "kind": "circle has extra",
+   "size": 202,
+   "reference_at": 73501,
+   "where": "inside a block"
+  },
+  {
+   "kind": "circle has extra",
+   "size": 285,
+   "reference_at": 77216,
+   "where": "inside a block"
+  }
+ ]
+}

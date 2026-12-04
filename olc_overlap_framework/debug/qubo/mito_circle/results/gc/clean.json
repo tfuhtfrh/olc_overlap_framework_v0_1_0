@@ -1,0 +1,39 @@
+{
+ "options": {
+  "select": "gc",
+  "level": "1",
+  "group": "0",
+  "ratio": "0.5",
+  "floor": "0.1",
+  "min_piece": "1000",
+  "min_idn": "0.92"
+ },
+ "selected_reads": 3687,
+ "typical_support": 175.0,
+ "floor": 17.5,
+ "reads": 3687,
+ "bases_in": 16588191,
+ "left_ends_trimmed": 2897,
+ "bases_trimmed_at_ends": 359760,
+ "right_ends_trimmed": 2886,
+ "interior_cuts": 63,
+ "reads_cut_inside": 57,
+ "pieces": 2556,
+ "bases_out": 15095892,
+ "reads_without_support": 547,
+ "bases_without_support": 615306,
+ "pieces_dropped_short": 647,
+ "bases_dropped_short": 477397,
+ "bases_dropped_inside": 39836,
+ "interior_cut_kinds": {
+  "nobody runs through": 43,
+  "fewer than half of the neighbourhood": 20
+ },
+ "piece_length_quantiles": [
+  1000,
+  1840,
+  3655,
+  7807,
+  49054
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "options": {
+  "min_span": "1000",
+  "min_share": "0.9"
+ },
+ "reads_in_reference_file": 2556,
+ "reads_placed": 2173,
+ "overlaps_at_least_min_span": 655751,
+ "overlaps_between_placed_reads": 470034,
+ "by_identity": [
+  {
+   "identity": "< 0.86",
+   "overlaps": 180092,
+   "true": 162,
+   "nearby_1_to_10_kb": 5448,
+   "another_place": 67281,
+   "wrong_strand": 107201,
+   "share_not_true": 0.9991
+  },
+  {
+   "identity": "0.86 - 0.88",
+   "overlaps": 513,
+   "true": 375,
+   "nearby_1_to_10_kb": 111,
+   "another_place": 13,
+   "wrong_strand": 14,
+   "share_not_true": 0.269
+  },
+  {
+   "identity": "0.88 - 0.90",
+   "overlaps": 1986,
+   "true": 1632,
+   "nearby_1_to_10_kb": 312,
+   "another_place": 0,
+   "wrong_strand": 42,
+   "share_not_true": 0.1782
+  },
+  {
+   "identity": "0.90 - 0.92",
+   "overlaps": 8901,
+   "true": 7383,
+   "nearby_1_to_10_kb": 1469,
+   "another_place": 0,
+   "wrong_strand": 49,
+   "share_not_true": 0.1705
+  },
+  {
+   "identity": "0.92 - 0.94",
+   "overlaps": 32814,
+   "true": 27392,
+   "nearby_1_to_10_kb": 5340,
+   "another_place": 0,
+   "wrong_strand": 82,
+   "share_not_true": 0.1652
+  },
+  {
+   "identity": "0.94 - 0.96",
+   "overlaps": 67488,
+   "true": 56655,
+   "nearby_1_to_10_kb": 10741,
+   "another_place": 0,
+   "wrong_strand": 92,
+   "share_not_true": 0.1605
+  },
+  {
+   "identity": ">= 0.96",
+   "overlaps": 178240,
+   "true": 151177,
+   "nearby_1_to_10_kb": 26990,
+   "another_place": 0,
+   "wrong_strand": 73,
+   "share_not_true": 0.1518
+  }
+ ]
+}
