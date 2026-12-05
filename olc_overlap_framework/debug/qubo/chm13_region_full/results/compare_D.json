@@ -1,0 +1,120 @@
+{
+ "draft_length": 2620755,
+ "reference_length": 2700001,
+ "blocks": 4,
+ "draft_bases_in_blocks": 2603014,
+ "share_of_draft_in_blocks": 0.9932,
+ "reference_covered": 2685003,
+ "share_of_reference_covered": 0.9944,
+ "joins": {
+  "continues": 1,
+  "reversal": 2,
+  "jump": 0
+ },
+ "totals": {
+  "match": 2601778,
+  "mismatch": 279,
+  "indel1": 1966,
+  "indel_longer_events": 99,
+  "indel_longer_bases": 81937
+ },
+ "identity_plain": 0.96866,
+ "identity_without_one_base_indels": 0.96937,
+ "block_list": [
+  {
+   "draft_from": 14095,
+   "draft_to": 1360062,
+   "reference_from": 0,
+   "reference_to": 1346269,
+   "strand": "+",
+   "mapq": 60,
+   "matches": 1345363,
+   "mismatches": 136,
+   "one_base_indels": 1034,
+   "longer_indels": 48,
+   "identity": 0.99898
+  },
+  {
+   "draft_from": 1363670,
+   "draft_to": 1368686,
+   "reference_from": 1346518,
+   "reference_to": 1351535,
+   "strand": "-",
+   "mapq": 0,
+   "matches": 5016,
+   "mismatches": 0,
+   "one_base_indels": 1,
+   "longer_indels": 0,
+   "identity": 0.9998
+  },
+  {
+   "draft_from": 1368682,
+   "draft_to": 1896439,
+   "reference_from": 1351535,
+   "reference_to": 1933094,
+   "strand": "+",
+   "mapq": 60,
+   "matches": 527379,
+   "mismatches": 124,
+   "one_base_indels": 421,
+   "longer_indels": 32,
+   "identity": 0.90644
+  },
+  {
+   "draft_from": 1896481,
+   "draft_to": 2620755,
+   "reference_from": 1933132,
+   "reference_to": 2685290,
+   "strand": "+",
+   "mapq": 60,
+   "matches": 724020,
+   "mismatches": 19,
+   "one_base_indels": 510,
+   "longer_indels": 19,
+   "identity": 0.96229
+  }
+ ],
+ "between_blocks": [
+  {
+   "kind": "reversal",
+   "draft_at": 1360062,
+   "draft_gap": 3608,
+   "reference_gap": null,
+   "reference_leaves_at": 1346269,
+   "reference_enters_at": 1351535
+  },
+  {
+   "kind": "reversal",
+   "draft_at": 1368686,
+   "draft_gap": -4,
+   "reference_gap": null,
+   "reference_leaves_at": 1346518,
+   "reference_enters_at": 1351535
+  },
+  {
+   "kind": "continues",
+   "draft_at": 1896439,
+   "draft_gap": 42,
+   "reference_gap": 38,
+   "reference_leaves_at": 1933094,
+   "reference_enters_at": 1933132
+  }
+ ],
+ "differences_100bp_or_more_inside_blocks": [
+  {
+   "kind": "reference has extra",
+   "size": 3358,
+   "reference_at": 1351721
+  },
+  {
+   "kind": "reference has extra",
+   "size": 50400,
+   "reference_at": 1457607
+  },
+  {
+   "kind": "reference has extra",
+   "size": 27763,
+   "reference_at": 2353594
+  }
+ ]
+}

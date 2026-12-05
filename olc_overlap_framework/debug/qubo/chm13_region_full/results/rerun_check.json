@@ -1,0 +1,48 @@
+{
+ "what": "run_selected.sh run from scratch in a new directory (all-vs-all overlaps reused), compared with the run the notes report",
+ "kept_reads_file_same": true,
+ "quality_filter_numbers_same": true,
+ "selected_overlaps_file_same": true,
+ "identity_threshold": 0.995,
+ "graph_file_same": true,
+ "base_level_alignments_same_content": true,
+ "score_parameters_largest_relative_difference": 2.901784606566816e-16,
+ "beta_voted": [
+  0.00033938965855568985,
+  0.00033938965855568985
+ ],
+ "model_before": [
+  5990,
+  5990
+ ],
+ "model_after_pays": [
+  3620,
+  3620
+ ],
+ "model_after_max_hide": [
+  7426,
+  7426
+ ],
+ "both_proven_and_equal": [
+  1,
+  1
+ ],
+ "optimum": [
+  3493.4922141246007,
+  3493.4922141246007
+ ],
+ "same_path": true,
+ "reads_in_path": [
+  513,
+  513
+ ],
+ "draft_sha256": [
+  "8e2f5a00900206c2f239c71b6cb0f7079b3b04fcfbabc1a0b852f41f13058cdd",
+  "8e2f5a00900206c2f239c71b6cb0f7079b3b04fcfbabc1a0b852f41f13058cdd"
+ ],
+ "comparison_with_reference_same": true,
+ "seconds_compression": [
+  255.3,
+  254.0
+ ]
+}

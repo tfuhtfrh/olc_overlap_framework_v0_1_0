@@ -1,0 +1,264 @@
+{
+ "variant": "voted",
+ "beta": 0.003254452136287969,
+ "options": {
+  "tl": "300",
+  "jobs": "1",
+  "min_reads": "5",
+  "direct": "1",
+  "fast_above": "3000",
+  "solve_above": "0",
+  "more": "1",
+  "reuse": "0"
+ },
+ "blocks": 1,
+ "glued_blocks": 1,
+ "reads_in_blocks": 348,
+ "reads_in_smaller_components": 0,
+ "model_before": 4044,
+ "vertices": 696,
+ "arcs": 3348,
+ "max_hide": {
+  "nodes": 564,
+  "edges": 2746,
+  "pairs": 62,
+  "forbidden": 52,
+  "hidden": 160,
+  "model": 3372,
+  "change": -0.1662,
+  "seconds": 245.5
+ },
+ "pays": {
+  "nodes": 554,
+  "edges": 2736,
+  "pairs": 12,
+  "forbidden": 2,
+  "hidden": 150,
+  "model": 3302,
+  "change": -0.1835,
+  "seconds": 248.3
+ },
+ "solve": {
+  "blocks_tried": 1,
+  "compressed_proven": 1,
+  "direct_proven": 1,
+  "both_proven": 1,
+  "both_proven_and_equal": 1,
+  "both_proven_but_different": 0,
+  "restored_value_differs": 0,
+  "no_layout": 0,
+  "seconds_compressed": 0.3,
+  "seconds_direct": 0.3,
+  "value_total": 26498.51498968562
+ },
+ "against_reference": {
+  "layouts": 1,
+  "reads_used": 330,
+  "reads_without_position": 4,
+  "layout_length": 2442692,
+  "joins": {
+   "consistent": 296,
+   "wrong": 29
+  },
+  "wrong_kinds": {
+   "jump on the same chromosome": 5,
+   "direction flips": 24
+  },
+  "across_unplaced": {},
+  "jump_sizes": {
+   "5 to 20 kb": 2,
+   "20 to 100 kb": 1,
+   "over 100 kb": 2
+  },
+  "jumps_by_other_reads": {
+   "not shown by other reads": 4,
+   "same offset shown by >= 2 other reads": 1
+  },
+  "jump_offsets_kb": [
+   -1091,
+   9,
+   13,
+   27,
+   1119
+  ],
+  "segments_every_difference": {
+   "segments": 30,
+   "span_largest": 557777,
+   "span_n50": 138640,
+   "spans_100kb_plus": 8
+  },
+  "segments_unshared_only": {
+   "segments": 29,
+   "span_largest": 1171635,
+   "span_n50": 281656,
+   "spans_100kb_plus": 9
+  },
+  "reference_covered": 2366571,
+  "reference_covered_by_contig": {
+   "region": 2366571
+  }
+ },
+ "more_layouts": {
+  "layouts": 2,
+  "solved_both_ways": 2,
+  "both_proven_and_equal": 2,
+  "both_proven_but_different": 0,
+  "value_total": 470.1735663525058
+ },
+ "against_reference_with_more_layouts": {
+  "layouts": 3,
+  "reads_used": 336,
+  "reads_without_position": 4,
+  "layout_length": 2526410,
+  "joins": {
+   "consistent": 300,
+   "wrong": 29
+  },
+  "wrong_kinds": {
+   "jump on the same chromosome": 5,
+   "direction flips": 24
+  },
+  "across_unplaced": {},
+  "jump_sizes": {
+   "5 to 20 kb": 2,
+   "20 to 100 kb": 1,
+   "over 100 kb": 2
+  },
+  "jumps_by_other_reads": {
+   "not shown by other reads": 4,
+   "same offset shown by >= 2 other reads": 1
+  },
+  "jump_offsets_kb": [
+   -1091,
+   9,
+   13,
+   27,
+   1119
+  ],
+  "segments_every_difference": {
+   "segments": 32,
+   "span_largest": 557777,
+   "span_n50": 138640,
+   "spans_100kb_plus": 8
+  },
+  "segments_unshared_only": {
+   "segments": 31,
+   "span_largest": 1171635,
+   "span_n50": 281656,
+   "spans_100kb_plus": 9
+  },
+  "reference_covered": 2397786,
+  "reference_covered_by_contig": {
+   "region": 2397786
+  }
+ },
+ "blocks_reference_covered": 2487696,
+ "blocks_reference_covered_by_contig": {
+  "region": 2487696
+ },
+ "blocks_on_more_than_one_contig": 0,
+ "reads_with_reference_position": 340,
+ "seconds_total": 494.5,
+ "per_block": [
+  {
+   "block": 0,
+   "reads": 348,
+   "vertices": 696,
+   "arcs": 3348,
+   "glued": true,
+   "two_strand": true,
+   "max_hide": {
+    "nodes": 564,
+    "edges": 2746,
+    "pairs": 62,
+    "forbidden": 52,
+    "hidden": 160,
+    "model": 3372,
+    "seconds": 245.5
+   },
+   "pays": {
+    "nodes": 554,
+    "edges": 2736,
+    "pairs": 12,
+    "forbidden": 2,
+    "hidden": 150,
+    "model": 3302,
+    "seconds": 248.3
+   },
+   "model_before": 4044,
+   "compressed": {
+    "value": 26498.514989685624,
+    "optimal": true,
+    "status": "optimal",
+    "bound": 26498.51498968562,
+    "seconds": 0.3,
+    "reads_used": 330,
+    "check": "ok",
+    "revalued": 26498.51498968562,
+    "consistent": true
+   },
+   "direct": {
+    "value": 26498.51498968562,
+    "optimal": true,
+    "status": "optimal",
+    "bound": 26498.51498968562,
+    "seconds": 0.3,
+    "reads_used": 330,
+    "check": "ok",
+    "revalued": 26498.51498968562,
+    "consistent": true
+   },
+   "both_proven": true,
+   "same_value": true,
+   "reference": {
+    "reads_with_position": 340,
+    "reads_by_contig": {
+     "region": 340
+    },
+    "covered": 2487696,
+    "layout_reads": 330,
+    "layout_length": 2442692,
+    "layout_covered": 2366571,
+    "layout_joins": {
+     "consistent": 296,
+     "wrong": 29
+    },
+    "layout_wrong_kinds": {
+     "jump on the same chromosome": 5,
+     "direction flips": 24
+    },
+    "layout_jump_sizes": {
+     "5 to 20 kb": 2,
+     "20 to 100 kb": 1,
+     "over 100 kb": 2
+    },
+    "layout_jumps_by_other_reads": {
+     "not shown by other reads": 4,
+     "same offset shown by >= 2 other reads": 1
+    },
+    "layout_reads_without_position": 4,
+    "layout_segments": 29
+   },
+   "more_layouts": [
+    {
+     "reads": 9,
+     "vertices": 9,
+     "model_before": 41,
+     "model": 6,
+     "value": 253.79855762302216,
+     "both_proven": true,
+     "same_value": true
+    },
+    {
+     "reads": 6,
+     "vertices": 6,
+     "model_before": 19,
+     "model": 6,
+     "value": 216.37500872948365,
+     "both_proven": true,
+     "same_value": true
+    }
+   ]
+  }
+ ]
+}

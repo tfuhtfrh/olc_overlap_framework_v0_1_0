@@ -1,0 +1,89 @@
+{
+ "draft_length": 2719916,
+ "reference_length": 2700001,
+ "blocks": 3,
+ "draft_bases_in_blocks": 2710310,
+ "share_of_draft_in_blocks": 0.9965,
+ "reference_covered": 2700001,
+ "share_of_reference_covered": 1.0,
+ "joins": {
+  "continues": 0,
+  "reversal": 0,
+  "jump": 2
+ },
+ "totals": {
+  "match": 2708755,
+  "mismatch": 601,
+  "indel1": 1922,
+  "indel_longer_events": 112,
+  "indel_longer_bases": 14467
+ },
+ "identity_plain": 0.99377,
+ "identity_without_one_base_indels": 0.99447,
+ "block_list": [
+  {
+   "draft_from": 0,
+   "draft_to": 11685,
+   "reference_from": 2663801,
+   "reference_to": 2675501,
+   "strand": "-",
+   "mapq": 1,
+   "matches": 11492,
+   "mismatches": 143,
+   "one_base_indels": 5,
+   "longer_indels": 5,
+   "identity": 0.97804
+  },
+  {
+   "draft_from": 10300,
+   "draft_to": 23309,
+   "reference_from": 2539752,
+   "reference_to": 2552842,
+   "strand": "-",
+   "mapq": 1,
+   "matches": 12814,
+   "mismatches": 187,
+   "one_base_indels": 12,
+   "longer_indels": 6,
+   "identity": 0.97832
+  },
+  {
+   "draft_from": 20206,
+   "draft_to": 2705822,
+   "reference_from": 0,
+   "reference_to": 2700001,
+   "strand": "-",
+   "mapq": 60,
+   "matches": 2684449,
+   "mismatches": 271,
+   "one_base_indels": 1905,
+   "longer_indels": 101,
+   "identity": 0.99391
+  }
+ ],
+ "between_blocks": [
+  {
+   "kind": "jump",
+   "draft_at": 11685,
+   "draft_gap": -1385,
+   "reference_gap": 110959,
+   "reference_leaves_at": 2663801,
+   "reference_enters_at": 2552842
+  },
+  {
+   "kind": "jump",
+   "draft_at": 23309,
+   "draft_gap": -3103,
+   "reference_gap": -160249,
+   "reference_leaves_at": 2539752,
+   "reference_enters_at": 2700001
+  }
+ ],
+ "differences_100bp_or_more_inside_blocks": [
+  {
+   "kind": "reference has extra",
+   "size": 13791,
+   "reference_at": 2364175
+  }
+ ]
+}

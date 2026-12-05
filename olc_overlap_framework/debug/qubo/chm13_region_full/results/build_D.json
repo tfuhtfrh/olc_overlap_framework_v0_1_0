@@ -1,0 +1,34 @@
+{
+ "options": {
+  "gc_min": "0.27",
+  "contained": "1",
+  "min_len": "1000",
+  "ctol": "1000",
+  "imin": "0.995",
+  "smin": "1000",
+  "slop": "1000",
+  "contained_paf": ""
+ },
+ "reads": 3117,
+ "bases": 54549037,
+ "low_gc_set_aside": 0,
+ "shorter_than_min_len": 0,
+ "contained": 2571,
+ "bases_contained": 43246418,
+ "kept": 546,
+ "bases_kept": 11302619,
+ "kept_without_any_arc": 1,
+ "arcs": 4906,
+ "blocks": 1,
+ "blocks_with_both_strands": 1,
+ "reads_per_block": [
+  545
+ ],
+ "both_strands_per_block": [
+  true
+ ],
+ "reads_in_blocks": 545,
+ "bases_in_blocks": 11286284,
+ "vertices_written": 1090,
+ "arcs_written": 4906
+}

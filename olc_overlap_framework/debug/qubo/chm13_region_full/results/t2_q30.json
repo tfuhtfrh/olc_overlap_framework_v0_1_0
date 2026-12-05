@@ -1,0 +1,10 @@
+{
+ "T2": {
+  "reads": 3117,
+  "bases_in": 54549037,
+  "cuts": 0,
+  "reads_cut": 0,
+  "written": 3117,
+  "bases_out": 54549037
+ }
+}
