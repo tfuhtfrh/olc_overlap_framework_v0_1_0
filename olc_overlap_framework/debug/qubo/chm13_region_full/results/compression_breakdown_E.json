@@ -1,0 +1,173 @@
+{
+ "reads": 545,
+ "terms_before": 5990,
+ "vertices_before": 1090,
+ "arcs_before": 4900,
+ "terms_after": 3620,
+ "vertices_after": 604,
+ "virtual_start": 4,
+ "virtual_end": 4,
+ "arcs_after": 2952,
+ "arcs_between_visible_vertices": 2924,
+ "arcs_through_hidden_blocks": 28,
+ "pair_corrections": 56,
+ "pair_corrections_between_a_block_and_its_mirror": 48,
+ "pairs_forbidden": 0,
+ "hidden_vertices": 486,
+ "hidden_reads": 243,
+ "hidden_reads_with_both_orientations_hidden": 243,
+ "arcs_touching_hidden_vertices": 1976,
+ "terms_removed": 2462,
+ "terms_added": 92,
+ "check": 3620,
+ "reads_kept_in_both_orientations_by_the_orientation_step": 4,
+ "hidden_blocks": [
+  {
+   "vertices": 182,
+   "entries": 7,
+   "exits": 0,
+   "arcs_inside": 718,
+   "arcs_to_outside": 18,
+   "reference_from_kb": -1,
+   "reference_to_kb": 774
+  },
+  {
+   "vertices": 182,
+   "entries": 0,
+   "exits": 7,
+   "arcs_inside": 718,
+   "arcs_to_outside": 18,
+   "reference_from_kb": -1,
+   "reference_to_kb": 774
+  },
+  {
+   "vertices": 61,
+   "entries": 2,
+   "exits": 1,
+   "arcs_inside": 242,
+   "arcs_to_outside": 10,
+   "reference_from_kb": 2023,
+   "reference_to_kb": 2298
+  },
+  {
+   "vertices": 61,
+   "entries": 1,
+   "exits": 2,
+   "arcs_inside": 242,
+   "arcs_to_outside": 10,
+   "reference_from_kb": 2023,
+   "reference_to_kb": 2298
+  }
+ ],
+ "reads_per_100kb_of_reference_hidden_visible": {
+  "0": [
+   19,
+   0
+  ],
+  "100": [
+   22,
+   0
+  ],
+  "200": [
+   25,
+   0
+  ],
+  "300": [
+   26,
+   0
+  ],
+  "400": [
+   26,
+   0
+  ],
+  "500": [
+   28,
+   0
+  ],
+  "600": [
+   19,
+   0
+  ],
+  "700": [
+   13,
+   7
+  ],
+  "800": [
+   0,
+   21
+  ],
+  "900": [
+   0,
+   10
+  ],
+  "1000": [
+   0,
+   8
+  ],
+  "1100": [
+   0,
+   16
+  ],
+  "1200": [
+   0,
+   18
+  ],
+  "1300": [
+   0,
+   16
+  ],
+  "1400": [
+   0,
+   16
+  ],
+  "1500": [
+   0,
+   21
+  ],
+  "1600": [
+   0,
+   15
+  ],
+  "1700": [
+   0,
+   20
+  ],
+  "1800": [
+   0,
+   17
+  ],
+  "1900": [
+   0,
+   17
+  ],
+  "2000": [
+   17,
+   4
+  ],
+  "2100": [
+   21,
+   0
+  ],
+  "2200": [
+   23,
+   1
+  ],
+  "2300": [
+   0,
+   19
+  ],
+  "2400": [
+   0,
+   24
+  ],
+  "2500": [
+   0,
+   24
+  ],
+  "2600": [
+   0,
+   25
+  ]
+ },
+ "seconds": 248.6
+}

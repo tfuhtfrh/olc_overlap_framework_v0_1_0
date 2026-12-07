@@ -1,0 +1,40 @@
+[
+ {
+  "draft_from": 20206,
+  "draft_to": 2705822,
+  "strand": "-",
+  "reference_from": 0,
+  "reference_to": 2700001,
+  "mapq": 60,
+  "reference_positions": 2700001,
+  "identical": 2684449,
+  "share_identical": 0.99424,
+  "substituted": 271,
+  "reference_bases_absent_from_draft": 15281,
+  "absent_events_by_size": {
+   "1": 1239,
+   "2-9": 48,
+   "10-99": 4,
+   "100+": [
+    13791
+   ]
+  },
+  "draft_bases_absent_from_reference": 896,
+  "extra_events_by_size": {
+   "1": 666,
+   "2-9": 44,
+   "10-99": 4,
+   "100+": []
+  },
+  "one_base_insertions_and_deletions": 1905,
+  "events_2_to_99": 100,
+  "bases_in_events_2_to_99": 481,
+  "identity_all_columns": 0.99391,
+  "largest_missing_piece": 13791,
+  "identity_without_largest_missing_piece": 0.99901,
+  "per_10kb": {
+   "substitutions": 1.01,
+   "one_base": 7.1
+  }
+ }
+]
