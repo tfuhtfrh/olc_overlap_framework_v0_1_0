@@ -13,6 +13,7 @@ Experiments (each writes OUT_DIR/<name>.json):
                state that contains a 97-edge cycle); Tabu 100 ms and SQA with product / slack / mixed / cut_edge
   tabu_budget, tabu_a_scan, tabu_forced_long_cycle : the Tabu parts again with a budget in restarts
                (10 / 30 / 100 per read) instead of a wall-clock limit, each with warm and with random starts
+  tabu_policy : registration policies short12 / incumbent with random starts, where Tabu does meet long cycles
   sampler_scan : mixed with a longer SQA (4800 sweeps) and a hand-tuned long SA; linear_replace with Tabu 20 ms
                (mixed with Tabu 20 ms is in policy)
 Trials are independent processes (one core each); Tabu's time limit is wall-clock, so do not
@@ -147,10 +148,15 @@ def main():
         "tabu_a_scan": [("tabu_r30", "mixed", a, "lowest", st) for a in (0.05, 0.1, 1.0) for st in ("warm", "random")],
         "tabu_forced_long_cycle": [("tabu_r30", d, 0.3, "lowest", st) for d in ("product", "slack", "mixed", "cut_edge")
                                    for st in ("warm", "random")],
+        # registration policies where long cycles do turn up with Tabu: random starts (the "lowest" cells repeat tabu_budget)
+        "tabu_policy": [(s, d, 0.3, src, "random") for s in ("tabu_r10", "tabu_r30") for d in ("mixed", "product")
+                        for src in ("short12", "incumbent")] + [("tabu_r10", "product", 0.3, "lowest", "random")],
     }
+    # clean timing on an otherwise idle machine, run with --jobs 1 and with --jobs 4 (only on request: --only timing)
+    experiments["timing"] = [("tabu_r30", "mixed", 0.3, "lowest"), ("sqa_b5", "mixed", 0.3, "lowest")]
     experiments = {k: [c if len(c) == 5 else (*c, "warm") for c in v] for k, v in experiments.items()}
     for name, cells in experiments.items():
-        if args.only and name not in args.only.split(","):
+        if (args.only and name not in args.only.split(",")) or (name == "timing" and not args.only):
             continue
         tasks = [(s, d, a, seed, rounds, reads, src, st) for s, d, a, src, st in cells for seed in seeds]
         t0 = time.time()
@@ -164,14 +170,15 @@ def main():
             key = f"{s} | {d} | A={a} | cuts from {src} | {st} start"
             table[key] = summarize(rs)
             print(name, key, json.dumps(table[key]), flush=True)
-        print(name, "wall seconds", round(time.time() - t0, 1), flush=True)
+        wall = round(time.time() - t0, 1)
+        print(name, "wall seconds", wall, "jobs", args.jobs, flush=True)
         if not args.smoke:
             (out / f"{name}.json").write_text(json.dumps(
                 {"dataset": "CHM13_complex144", "optimum": OPTIMUM, "seeds": seeds, "rounds": rounds,
                  "reads_per_round": reads, "samplers": ALL_SAMPLERS, "M_ratio": multiround.M_RATIO,
                  "forced_initial_cycle": [list(c) for c in forced] if forced else None,
                  "max_new_cycles_per_round": multiround.MAX_NEW_PER_ROUND,
-                 "summary": table, "trials": results}, indent=1) + "\n")
+                 "jobs": args.jobs, "wall_seconds": wall, "summary": table, "trials": results}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

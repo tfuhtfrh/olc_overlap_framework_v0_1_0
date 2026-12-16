@@ -80,7 +80,7 @@ def table(title, rows):
 def main():
     summary = {}
     for name in ("main", "a_scan", "all_reads", "policy", "forced_long_cycle", "sampler_scan",
-                 "tabu_budget", "tabu_a_scan", "tabu_forced_long_cycle"):
+                 "tabu_budget", "tabu_a_scan", "tabu_forced_long_cycle", "tabu_policy"):
         data = load(name)
         if data is None:
             continue
