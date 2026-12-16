@@ -39,9 +39,8 @@
 （スラック型、断边选择型、积的二次化三种设计都满足），惩罚逐轮累积，且惩罚系数 $A$ 大于一个可计算的阈值，
 那么 (i) 任何一轮的基态只要不含环，就是最优 Hamilton 路径；(ii) 迭代在有限轮内必然到达这样的一轮；
 (iii) 把图中全部有向环都加入后得到的静态哈密顿量，其基态恰好是全体最优 Hamilton 路径。
-同时给出三处不能放宽的地方：对环上每条边加线性惩罚时结论 (i) 不成立；每轮替换惩罚时迭代可以永不终止；
-阈值 $A>\Delta_0$ 不能再降低。
-第 2 版增加了四部分：(iv) 轮数的上界（由代价不高于最优路径的带环状态个数、以及圈数 $\mu=|E|-N+1$ 给出）和稀疏图上轮数为 $2^k+1$ 的一族例子；
+线性惩罚、每轮替换、以及 $A$ 低于阈值时结论不成立的例子放在附录。
+第 2 版增加了三部分：(iv) 轮数的上界（由代价不高于最优路径的带环状态个数、以及圈数 $\mu=|E|-N+1$ 给出）和稀疏图上轮数为 $2^k+1$ 的一族例子；
 (v) 不同的环可以用不同的设计、积的中间变量可以在环之间共用，而按边共用断边选择变量则不精确；
 (vi) 求解器不精确时，在「以不小于 $p$ 的概率返回基态」或「能量单调」这两种对求解器的假设之下，首次读到最优路径的期望轮数的上界。
 最后列出本证明没有回答的问题。
@@ -445,12 +444,15 @@ Hamilton 路径存在，例如 $q_1\to\dots\to q_m\to u_{0,0}\to u_{1,0}\to\dots
 取 $m=\lceil 2k(1-\varepsilon)/\varepsilon\rceil$ 时 $k\ge\varepsilon (N-1)/2$。
 (iii) 这族图上轮数为 $2^{(\mu-1)/2}+1$，而命题 \ref{prop:rounds} 给出任何图上轮数不超过 $2^{\mu}$。
 所以用 $\mu$ 表达的上界中，指数至多可以改进一个常数因子；仅凭 $|E|=O(N)$ 得不到多项式轮数，$\mu=O(\log N)$ 则可以。
+(iv) $G(k,m)$ 没有方向相反的一对边，所以限制双向边的数量（即使限制为 $0$）也得不到多项式轮数。
+去掉第 $k-1$ 层到第 $0$ 层的 $4$ 条边后 $G(k,m)$ 就没有有向环，所以限制「去掉多少条边能使图无环」也不行。
 \end{corollary}
 
 \begin{proof}
 (i) 直接代入。(ii) $|E|\le(1+\varepsilon)N$ 即 $4k+m\le(1+\varepsilon)(2k+m)$，等价于 $m\ge 2k(1-\varepsilon)/\varepsilon$。
 取 $m=\lceil 2k(1-\varepsilon)/\varepsilon\rceil$ 时 $m<2k(1-\varepsilon)/\varepsilon+1$，于是 $N=2k+m<2k/\varepsilon+1$，即 $k>\varepsilon(N-1)/2$。
-(iii) $\mu=2k+1$。
+(iii) $\mu=2k+1$。(iv) 定义 \ref{def:family} 中已说明 $k\ge3$ 时没有方向相反的一对边；
+去掉那 $4$ 条边后每条层间边都使层号严格增加，不可能回到出发的层。
 \end{proof}
 
 \begin{remark}
@@ -665,63 +667,6 @@ $\mathcal{B}_t=\emptyset$ 时每次读出满足 $x_{t,r}\in\Pset^\ast$ 的条件
 (5) 第 3 步允许加入任意检测到的有向环，这不会破坏任何结论（定理 \ref{thm:main}(a) 对任意 $\C$ 成立），但会增加变量数，从而可能影响 $p$。
 \end{remark}
 
-\section{不能放宽的三处}
-
-\begin{example}[四个顶点的例子]\label{ex:four}
-取 $V=\{1,2,3,4\}$ 和五条边
-\[
-a:1\to 3\ (c=2),\quad b:4\to 2\ (c=0),\quad g:4\to 1\ (c=3),\quad d:3\to 1\ (c=1),\quad e:2\to 4\ (c=3).
-\]
-$b$ 与 $g$ 同起点，$g$ 与 $d$ 同终点，所以三条边的可行选法恰好是不同时含 $\{b,g\}$、也不同时含 $\{g,d\}$ 的那些，共五个：
-\begin{center}
-\begin{tabular}{llll}
-\toprule
-状态 & 选中的边 & 代价 & 所含有向环 \\
-\midrule
-$x^{(1)}$ & $a,b,d$ & $3$ & $\{a,d\}$（$1\to3\to1$）\\
-$x^{(2)}$ & $b,d,e$ & $4$ & $\{b,e\}$（$4\to2\to4$）\\
-$x^{(3)}$ & $a,b,e$ & $5$ & $\{b,e\}$ \\
-$x^{(4)}$ & $a,d,e$ & $6$ & $\{a,d\}$ \\
-$x^{(5)}$ & $a,g,e$ & $8$ & 无（Hamilton 路径 $2\to4\to1\to3$）\\
-\bottomrule
-\end{tabular}
-\end{center}
-所以 $\F=\{x^{(1)},\dots,x^{(5)}\}$，$\Pset=\{x^{(5)}\}$，$E^\ast=8$，$m_{N-1}=3$，$\Delta_0=5$。
-取 $\Acnt,\Adeg>8$，假设 \ref{as:coef} 成立。
-\end{example}
-
-\begin{proposition}[每轮替换惩罚时可以永不终止]\label{prop:replace}
-在例 \ref{ex:four} 中，把累积迭代的第 3 步改为「$\C_{t+1}=Z_t$」（只保留最新一轮检测到的环）。
-则对任何 $A>0$，无论平局时怎样选取，迭代永远得不到 Hamilton 路径。
-\end{proposition}
-
-\begin{proof}
-第 $0$ 轮的基态是 $x^{(1)}$，检测到环 $\{a,d\}$。只惩罚 $\{a,d\}$ 时五个状态的能量为
-$3+A,\ 4,\ 5,\ 6+A,\ 8$，基态是 $x^{(1)}$（$A<1$）或 $x^{(2)}$（$A>1$），$A=1$ 时二者平局。
-只惩罚 $\{b,e\}$ 时能量为 $3,\ 4+A,\ 5+A,\ 6,\ 8$，基态是 $x^{(1)}$。
-所以迭代中出现的基态只能是 $x^{(1)}$ 或 $x^{(2)}$，被惩罚的环集合只能是 $\{\{a,d\}\}$ 或 $\{\{b,e\}\}$，$x^{(5)}$ 永不出现。
-\end{proof}
-
-\begin{proposition}[阈值 $A>\Delta_0$ 不能降低]\label{prop:tight}
-在例 \ref{ex:four} 中，累积迭代输出 Hamilton 路径当且仅当 $A>5=\Delta_0$（$A=5$ 时出现平局）。
-\end{proposition}
-
-\begin{proof}
-第 $0$ 轮基态为 $x^{(1)}$，$\C_1=\{\{a,d\}\}$，能量为 $3+A,4,5,6+A,8$。
-若 $A<1$，基态仍是 $x^{(1)}$，它的环已在 $\C_1$ 中，没有新环可加，此后每轮都相同。
-若 $A>1$，基态是 $x^{(2)}$，$\C_2=\{\{a,d\},\{b,e\}\}$，能量为 $3+A,\ 4+A,\ 5+A,\ 6+A,\ 8$：
-$A<5$ 时基态是 $x^{(1)}$，同样没有新环可加；$A>5$ 时基态是 $x^{(5)}$，迭代终止于最优 Hamilton 路径。
-$A=1$ 与 $A=5$ 时出现平局，结果取决于平局的选取。
-\end{proof}
-
-\begin{remark}[线性惩罚不满足定理 \ref{thm:main}(a)]\label{rem:linear}
-若把环惩罚改为对环上每条边加线性项，即 $A\sum_{C\in\C}\sum_{e\in C}x_e$，则 Hamilton 路径 $x$ 的能量变为
-$c(x)+A\sum_{C\in\C}|C\cap S(x)|$。只要某条 Hamilton 路径与某个被惩罚的环有公共边，它的能量就被抬高，
-于是「最优 Hamilton 路径的能量恒为 $E^\ast$」不再成立，定理 \ref{thm:main} 的下界和最优性判据都失去依据，
-无环的基态也不必是最优路径。在例 \ref{ex:four} 中，唯一的 Hamilton 路径 $x^{(5)}$ 含有边 $a\in\{a,d\}$ 和 $e\in\{b,e\}$。
-实际数据上的表现见第 \ref{sec:c144} 节。
-\end{remark}
-
 \section{本证明没有回答的问题}\label{sec:limits}
 
 \begin{enumerate}
@@ -796,6 +741,67 @@ $A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停�
 \item \texttt{run\_shared\_aux\_check.py}：注 \ref{rem:shared-break} 的例子的穷举，以及 complex144 上各设计的辅助变量数；
 \item \texttt{results/}：以上脚本写出的结果文件。
 \end{itemize}
+
+\appendix
+\section{三个条件不能去掉的例子}\label{sec:examples}
+
+本附录用小例子说明：惩罚需要累积、阈值 $A>\Delta_0$ 不能降低、线性惩罚不具备定理 \ref{thm:main}(a) 的性质。
+
+\begin{example}[四个顶点的例子]\label{ex:four}
+取 $V=\{1,2,3,4\}$ 和五条边
+\[
+a:1\to 3\ (c=2),\quad b:4\to 2\ (c=0),\quad g:4\to 1\ (c=3),\quad d:3\to 1\ (c=1),\quad e:2\to 4\ (c=3).
+\]
+$b$ 与 $g$ 同起点，$g$ 与 $d$ 同终点，所以三条边的可行选法恰好是不同时含 $\{b,g\}$、也不同时含 $\{g,d\}$ 的那些，共五个：
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+状态 & 选中的边 & 代价 & 所含有向环 \\
+\midrule
+$x^{(1)}$ & $a,b,d$ & $3$ & $\{a,d\}$（$1\to3\to1$）\\
+$x^{(2)}$ & $b,d,e$ & $4$ & $\{b,e\}$（$4\to2\to4$）\\
+$x^{(3)}$ & $a,b,e$ & $5$ & $\{b,e\}$ \\
+$x^{(4)}$ & $a,d,e$ & $6$ & $\{a,d\}$ \\
+$x^{(5)}$ & $a,g,e$ & $8$ & 无（Hamilton 路径 $2\to4\to1\to3$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+所以 $\F=\{x^{(1)},\dots,x^{(5)}\}$，$\Pset=\{x^{(5)}\}$，$E^\ast=8$，$m_{N-1}=3$，$\Delta_0=5$。
+取 $\Acnt,\Adeg>8$，假设 \ref{as:coef} 成立。
+\end{example}
+
+\begin{proposition}[每轮替换惩罚时可以永不终止]\label{prop:replace}
+在例 \ref{ex:four} 中，把累积迭代的第 3 步改为「$\C_{t+1}=Z_t$」（只保留最新一轮检测到的环）。
+则对任何 $A>0$，无论平局时怎样选取，迭代永远得不到 Hamilton 路径。
+\end{proposition}
+
+\begin{proof}
+第 $0$ 轮的基态是 $x^{(1)}$，检测到环 $\{a,d\}$。只惩罚 $\{a,d\}$ 时五个状态的能量为
+$3+A,\ 4,\ 5,\ 6+A,\ 8$，基态是 $x^{(1)}$（$A<1$）或 $x^{(2)}$（$A>1$），$A=1$ 时二者平局。
+只惩罚 $\{b,e\}$ 时能量为 $3,\ 4+A,\ 5+A,\ 6,\ 8$，基态是 $x^{(1)}$。
+所以迭代中出现的基态只能是 $x^{(1)}$ 或 $x^{(2)}$，被惩罚的环集合只能是 $\{\{a,d\}\}$ 或 $\{\{b,e\}\}$，$x^{(5)}$ 永不出现。
+\end{proof}
+
+\begin{proposition}[阈值 $A>\Delta_0$ 不能降低]\label{prop:tight}
+在例 \ref{ex:four} 中，累积迭代输出 Hamilton 路径当且仅当 $A>5=\Delta_0$（$A=5$ 时出现平局）。
+\end{proposition}
+
+\begin{proof}
+第 $0$ 轮基态为 $x^{(1)}$，$\C_1=\{\{a,d\}\}$，能量为 $3+A,4,5,6+A,8$。
+若 $A<1$，基态仍是 $x^{(1)}$，它的环已在 $\C_1$ 中，没有新环可加，此后每轮都相同。
+若 $A>1$，基态是 $x^{(2)}$，$\C_2=\{\{a,d\},\{b,e\}\}$，能量为 $3+A,\ 4+A,\ 5+A,\ 6+A,\ 8$：
+$A<5$ 时基态是 $x^{(1)}$，同样没有新环可加；$A>5$ 时基态是 $x^{(5)}$，迭代终止于最优 Hamilton 路径。
+$A=1$ 与 $A=5$ 时出现平局，结果取决于平局的选取。
+\end{proof}
+
+\begin{remark}[线性惩罚不满足定理 \ref{thm:main}(a)]\label{rem:linear}
+若把环惩罚改为对环上每条边加线性项，即 $A\sum_{C\in\C}\sum_{e\in C}x_e$，则 Hamilton 路径 $x$ 的能量变为
+$c(x)+A\sum_{C\in\C}|C\cap S(x)|$。只要某条 Hamilton 路径与某个被惩罚的环有公共边，它的能量就被抬高，
+于是「最优 Hamilton 路径的能量恒为 $E^\ast$」不再成立，定理 \ref{thm:main} 的下界和最优性判据都失去依据，
+无环的基态也不必是最优路径。在例 \ref{ex:four} 中，唯一的 Hamilton 路径 $x^{(5)}$ 含有边 $a\in\{a,d\}$ 和 $e\in\{b,e\}$。
+实际数据上的表现见第 \ref{sec:c144} 节。
+\end{remark}
+
 
 \begin{thebibliography}{9}
 \bibitem{DFJ} G. Dantzig, R. Fulkerson, S. Johnson. Solution of a large-scale traveling-salesman problem.
