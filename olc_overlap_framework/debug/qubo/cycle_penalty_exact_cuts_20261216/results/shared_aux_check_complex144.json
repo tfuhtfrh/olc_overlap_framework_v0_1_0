@@ -1,0 +1,151 @@
+{
+ "n_feasible_states": 3456,
+ "n_hamilton_paths": 192,
+ "optimal_path_energy": 63.309213269013156,
+ "n_cycles_in_feasible_states": 186,
+ "cycle_length_histogram": [
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   9,
+   1
+  ],
+  [
+   11,
+   2
+  ],
+  [
+   94,
+   2
+  ],
+  [
+   95,
+   7
+  ],
+  [
+   96,
+   8
+  ],
+  [
+   97,
+   11
+  ],
+  [
+   98,
+   19
+  ],
+  [
+   99,
+   18
+  ],
+  [
+   100,
+   23
+  ],
+  [
+   101,
+   28
+  ],
+  [
+   102,
+   24
+  ],
+  [
+   103,
+   24
+  ],
+  [
+   104,
+   12
+  ]
+ ],
+ "aux_one_set_per_cycle": {
+  "3-edge cycle only": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1,
+   "best_design_per_cycle": 1
+  },
+  "3-edge and 2-edge cycle": {
+   "slack": 3,
+   "cut_edge": 5,
+   "product": 1,
+   "best_design_per_cycle": 1
+  },
+  "cycle lengths 2,2,3,11,97": {
+   "slack": 15,
+   "cut_edge": 115,
+   "product": 105,
+   "best_design_per_cycle": 12
+  },
+  "10 cycles of length <= 11": {
+   "slack": 22,
+   "cut_edge": 48,
+   "product": 28,
+   "best_design_per_cycle": 15
+  },
+  "all cycles": {
+   "slack": 1254,
+   "cut_edge": 17676,
+   "product": 17304,
+   "best_design_per_cycle": 1247
+  }
+ },
+ "shared_variants_all_cycles": {
+  "cut_edge_one_variable_per_edge": 147,
+  "product_shared_prefixes_frequency_order": 1136
+ },
+ "shared_cut_edge_min_penalty_over_A_on_optimal_path": {
+  "10 short cycles, coupling per cycle": 1.0,
+  "10 short cycles, coupling once per edge": 1.0,
+  "all cycles, coupling per cycle": 27.0,
+  "all cycles, coupling once per edge": 6.0
+ },
+ "hamilton_paths_with_zero_shared_penalty": {
+  "10 short cycles": 64,
+  "all cycles": 0,
+  "of": 192
+ },
+ "smallest_breaking_subset_of_short_cycles_on_optimal_path": [
+  {
+   "cycle_edges": [
+    77,
+    142
+   ],
+   "unselected_on_optimal_path": [
+    77
+   ]
+  },
+  {
+   "cycle_edges": [
+    145,
+    243
+   ],
+   "unselected_on_optimal_path": [
+    145
+   ]
+  },
+  {
+   "cycle_edges": [
+    77,
+    145,
+    241
+   ],
+   "unselected_on_optimal_path": [
+    77,
+    145,
+    241
+   ]
+  }
+ ],
+ "toy_example_min_penalty_over_A": {
+  "C1,C2": 0,
+  "C1,C2,C3": 1
+ }
+}
