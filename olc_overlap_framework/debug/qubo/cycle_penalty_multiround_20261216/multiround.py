@@ -130,11 +130,21 @@ def build(problem, design, a, cuts, linear_cycles):
 
 
 # ---------------------------------------------------------------- one trial
-def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=8, cut_source="lowest"):
+SHORT_LIMIT = 12       # registration policy "short12": cycles longer than this are never registered
+
+
+def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=8, cut_source="lowest",
+              initial_cuts=None):
     """design: slack | product | cut_edge | mixed | linear_replace | linear_accumulate.
 
-    cut_source: "lowest" registers the cycles of the lowest read only (as in the report);
-                "all" registers the cycles of every read that satisfies the constraints.
+    cut_source is the registration policy for the exact designs:
+      "lowest"    : the cycles of the lowest read only (as in the report);
+      "all"       : the cycles of every read that satisfies the constraints;
+      "short12"   : the cycles of the lowest read that have at most SHORT_LIMIT edges;
+      "incumbent" : once some read has been a Hamilton path, only the cycles of feasible reads whose
+                    energy is below the best path found so far (a cycle state above a known path
+                    cannot be what keeps the ground state from being a path); before that, as "lowest".
+    initial_cuts: cycles registered before round 1 (used to force a long cycle into the Hamiltonian).
     """
     nodes, edges, reward, cost, norm, ref = problem
     m, n = len(edges), len(nodes)
@@ -148,7 +158,9 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
 
     rng = random.Random(seed)
     edge_bits = [rng.randrange(2) for _ in range(m)]  # random start, no path given
-    cuts, known = [], set()          # exact designs: accumulated cycles
+    cuts = [tuple(c) for c in (initial_cuts or [])]   # exact designs: accumulated cycles
+    known = {frozenset(c) for c in cuts}
+    incumbent = None                 # lowest energy of a Hamilton path read so far
     linear_cycles = []               # linear designs: currently penalised cycles (with repetition)
     best, first_legal_any, first_opt_any = None, None, None
     stop_round, stop_weight = None, None   # first round whose lowest read is a Hamilton path
@@ -178,7 +190,9 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
             n_legal += weight is not None
             n_opt += weight == optimum
             if feasible:
-                feasible_bits.append(bits)
+                feasible_bits.append((eff, bits))
+            if weight is not None and (incumbent is None or eff < incumbent):
+                incumbent = eff
             if weight is not None and (best is None or weight > best):
                 best = weight
             scored.append((eff, bits, weight, feasible))
@@ -193,10 +207,21 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
         if low_weight is not None and stop_round is None:
             stop_round, stop_weight = it, low_weight
         if exact:
-            found = list(cycles)
-            if cut_source == "all":
-                for bits in feasible_bits:
+            if cut_source == "lowest" or (cut_source == "incumbent" and incumbent is None):
+                found = list(cycles)
+            elif cut_source == "all":
+                found = list(cycles)
+                for _, bits in feasible_bits:
                     found += harness.current_cycles(bits, nodes, edges)
+            elif cut_source == "short12":
+                found = [c for c in cycles if len(c) <= SHORT_LIMIT]
+            elif cut_source == "incumbent":
+                found = []
+                for e, bits in feasible_bits:
+                    if e < incumbent - 1e-9:
+                        found += harness.current_cycles(bits, nodes, edges)
+            else:
+                raise ValueError(cut_source)
             new, seen = [], set()
             for c in sorted(found, key=len):
                 key = frozenset(c)
@@ -226,6 +251,7 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
     return {
         "sampler": kind, "params": params, "design": design, "A": a, "seed": seed, "rounds": rounds,
         "reads": reads, "cut_source": cut_source,
+        "initial_cut_lengths": [len(c) for c in (initial_cuts or [])],
         "best_weight": best, "optimum_reached": best == optimum,
         "first_round_any_read_is_path": first_legal_any, "first_round_any_read_is_optimum": first_opt_any,
         "first_round_lowest_is_path": stop_round, "weight_at_that_round": stop_weight,

@@ -10,6 +10,10 @@ complex144. The optimum and the number of rounds an exact solver needs are compu
 
 --explore prints, for a range of generator seeds, the exact number of rounds and the threshold
 Delta0 = E* - (ground energy of H0); the INSTANCES list below was picked from that table.
+On these graphs Delta0 is 0.5 to 3.7 (complex144: 0.0144), so A = 0.3 is below the threshold and
+the iteration cannot work; each instance uses A = max(0.3, 1.25 * Delta0). This takes Delta0 from
+the certified optimum; without it one would use (energy of any known path) - (ground energy of H0),
+the second term being a min-cost matching.
 """
 from __future__ import annotations
 
@@ -33,8 +37,8 @@ import exact_cuts  # noqa: E402  (same folder as harness)
 from run_multiround import SAMPLERS  # noqa: E402
 
 P_EXTRA, W_LO, W_HI = 0.5, 600, 1000
-A = 0.3
-INSTANCES = []  # (n, generator seed); filled in after --explore, see notes.md
+A_MIN, A_FACTOR = 0.3, 1.25  # per instance A = max(A_MIN, A_FACTOR * Delta0), Delta0 from the certified optimum
+INSTANCES = [(30, 2), (40, 38), (40, 10)]  # picked from --explore: an exact solver with hard cuts needs 3, 8, 23 rounds
 DESIGNS = ("mixed", "slack", "product", "linear_replace")
 
 
@@ -71,9 +75,10 @@ def certify(n, seed):
     assert len(ref) == n and int(sum(reward[edges[i]] for i in sel)) == res["weight"]
     _, e0 = exact_cuts.solve(nodes, edges, cost, "exact", math.inf, [])
     # soft cuts with the A used by the samplers: how many rounds an exact solver needs
-    soft = exact_cuts.iterate(draft, "exact", A, "accumulate", max_rounds=400)
+    a = max(A_MIN, math.ceil(100 * A_FACTOR * (energy - e0)) / 100)
+    soft = exact_cuts.iterate(draft, "exact", a, "accumulate", max_rounds=400)
     info = {"n": n, "generator_seed": seed, "edges": len(edges), "optimum": res["weight"],
-            "optimal_path_energy": energy, "delta0": energy - e0,
+            "optimal_path_energy": energy, "delta0": energy - e0, "A": a,
             "exact_rounds_hard_cuts": res["rounds"],
             "exact_cut_lengths": sorted(len(c) for c in res["penalised_cycles"]),
             "exact_rounds_soft_A": soft["rounds"], "exact_status_soft_A": soft["status"],
@@ -93,7 +98,7 @@ def _one(task):
     inst, sampler, design, seed, rounds, reads = task
     problem, info = _PROBLEMS[inst]
     kind, params = SAMPLERS[sampler]
-    r = multiround.run_trial(problem, info["optimum"], kind, params, design, A, seed, rounds, reads)
+    r = multiround.run_trial(problem, info["optimum"], kind, params, design, info["A"], seed, rounds, reads)
     r["sampler_name"], r["instance"] = sampler, list(inst)
     return r
 
@@ -146,7 +151,8 @@ def main():
     print("wall seconds", round(time.time() - t0, 1), flush=True)
     if not args.smoke:
         (out / "random_graphs.json").write_text(json.dumps(
-            {"generator": {"p_extra": P_EXTRA, "w_lo": W_LO, "w_hi": W_HI}, "A": A, "seeds": seeds,
+            {"generator": {"p_extra": P_EXTRA, "w_lo": W_LO, "w_hi": W_HI}, "A_min": A_MIN, "A_factor": A_FACTOR,
+             "seeds": seeds,
              "rounds": rounds, "reads_per_round": reads, "samplers": SAMPLERS,
              "instances": [_PROBLEMS[i][1] for i in instances], "summary": table, "trials": results},
             indent=1) + "\n")
