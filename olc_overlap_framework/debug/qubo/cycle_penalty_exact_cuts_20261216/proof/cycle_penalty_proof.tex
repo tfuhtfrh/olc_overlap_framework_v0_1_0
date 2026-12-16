@@ -28,7 +28,7 @@
 
 \title{按需添加精确环惩罚的边变量 QUBO：\\基态为最优 Hamilton 路径的证明}
 \author{}
-\date{2026 年 12 月 16 日（第 2 版）}
+\date{2026 年 12 月 16 日（第 3 版）}
 
 \begin{document}
 \maketitle
@@ -40,9 +40,9 @@
 那么 (i) 任何一轮的基态只要不含环，就是最优 Hamilton 路径；(ii) 迭代在有限轮内必然到达这样的一轮；
 (iii) 把图中全部有向环都加入后得到的静态哈密顿量，其基态恰好是全体最优 Hamilton 路径。
 线性惩罚、每轮替换、以及 $A$ 低于阈值时结论不成立的例子放在附录。
-第 2 版增加了三部分：(iv) 轮数的上界（由代价不高于最优路径的带环状态个数、以及圈数 $\mu=|E|-N+1$ 给出）和稀疏图上轮数为 $2^k+1$ 的一族例子；
+第 2 版起增加了三部分：(iv) 轮数的上界（由代价不高于最优路径的带环状态个数、以及圈数 $\mu=|E|-N+1$ 给出）和稀疏图上轮数为 $2^k+1$ 的一族例子；
 (v) 不同的环可以用不同的设计、积的中间变量可以在环之间共用，而按边共用断边选择变量则不精确；
-(vi) 求解器不精确时，在「以不小于 $p$ 的概率返回基态」或「能量单调」这两种对求解器的假设之下，首次读到最优路径的期望轮数的上界。
+(vi) 求解器不精确时，在「每次读出以不小于 $p$ 的概率返回基态」这一条对求解器的假设之下，首次读到最优路径的期望轮数的上界；「能量单调」的求解器满足这条假设。
 最后列出本证明没有回答的问题。
 \end{abstract}
 
@@ -537,8 +537,8 @@ $C_1$ 中未被选中的边只有 $3\to1$，$C_2$ 中只有 $6\to4$，所以 $b_
 
 \section{求解器不精确时：首次读到最优路径的期望轮数}\label{sec:solver}
 
-前面各节假定每轮得到全局最小点。本节把求解器看作随机的，在对它的两种假设之下给出期望轮数的上界。
-这两种假设是对求解器的\emph{假设}，本文不证明任何具体求解器满足它们。
+前面各节假定每轮得到全局最小点。本节把求解器看作随机的，在对它的一条假设之下给出期望轮数的上界，并给出这条假设的一个充分条件。
+这是对求解器的\emph{假设}，本文不证明任何具体求解器以多大的 $p$ 满足它。
 
 \begin{definition}[采样版累积迭代]\label{def:sampled}
 固定每轮的读出次数 $R\ge 1$。令 $\C_1=\emptyset$。对 $t=1,2,\dots$：
@@ -586,16 +586,7 @@ $H_{\C}(x,y)<E^\ast$ 时 (a) 不可能，且 $c(x)<E^\ast$。最后一句来自�
 存在 $p\in(0,1]$，使得对所有 $t$、$r$ 和所有历史，$\pi_{t,r}(\mathcal{G}_t)\ge p$。
 \end{assumption}
 
-\begin{assumption}[(C) 能量单调]\label{as:C}
-对所有 $t$、$r$ 和所有历史：
-(C1) 若 $H_t(s)<H_t(s')$，则 $\pi_{t,r}(s)\ge\pi_{t,r}(s')$；
-(C2) 存在与 $t$、$r$、历史无关的 $p^\ast\in(0,1]$ 和某个 $s^\ast_t\in\mathcal{O}_t$，使 $\pi_{t,r}(s^\ast_t)\ge p^\ast$。
-\end{assumption}
-
-(C1) 说的是能量较低的状态被返回的概率不小于能量较高的状态；对能量相同的状态不作要求。
-(C2) 中的 $p^\ast$ 是求解器返回某一个指定的最优状态的概率的下界。
-
-\begin{theorem}[假设 (A) 下的期望轮数]\label{thm:A}
+\begin{theorem}[期望轮数]\label{thm:A}
 设假设 \ref{as:graph}、\ref{as:coef}、\ref{as:A} 成立，$A>\Delta_0$。令 $D=\min\{|\mathcal{L}|,|\Z_{\mathcal{L}}|,2^{\mu}-1\}$，$\varrho=1-(1-p)^R$。则
 \[
 \mathbb{E}[\tau]\le\frac{D+1}{\varrho}=\frac{D+1}{1-(1-p)^R}\le\frac{D+1}{p},\qquad
@@ -618,23 +609,32 @@ $H_{\C}(x,y)<E^\ast$ 时 (a) 不可能，且 $c(x)<E^\ast$。最后一句来自�
 $\mathbb{E}[T_{D+1}]\le(D+1)/\varrho$。同样的比较给出：前 $T$ 轮中好轮的个数随机地不小于 $\mathrm{Bin}(T,\varrho)$，而 $\tau>T$ 蕴含前 $T$ 轮中好轮不超过 $D$ 个。
 \end{proof}
 
-\begin{theorem}[假设 (C) 下的期望轮数]\label{thm:C}
-设假设 \ref{as:graph}、\ref{as:coef}、\ref{as:C} 成立，$A>\Delta_0$。令 $D^{<}=\min\{|\mathcal{L}^{<}|,|\Z_{\mathcal{L}^{<}}|,2^{\mu}-1\}\le D$。
+\begin{corollary}[能量单调：假设 (A) 的一个充分条件]\label{thm:C}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，$A>\Delta_0$。设对所有 $t$、$r$ 和所有历史，求解器满足
+\begin{itemize}
+\item[(C1)] 若 $H_t(s)<H_t(s')$，则 $\pi_{t,r}(s)\ge\pi_{t,r}(s')$，即能量较低的状态被返回的概率不小于能量较高的状态（对能量相同的状态不作要求）；
+\item[(C2)] 存在与 $t$、$r$、历史无关的 $p^\ast\in(0,1]$ 和某个 $s^\ast_t\in\mathcal{O}_t$，使 $\pi_{t,r}(s^\ast_t)\ge p^\ast$，
+即以不小于 $p^\ast$ 的概率返回某一个指定的最优状态。
+\end{itemize}
+则
 \begin{enumerate}
-\item[(a)] 只要 $\mathcal{B}_t\ne\emptyset$（即最优路径还不是 $H_t$ 的基态），每次读出都满足
+\item[(a)] 假设 \ref{as:A} 成立，其中 $p=p^\ast$。于是定理 \ref{thm:A} 的全部结论对 $p=p^\ast$ 成立。
+\item[(b)] 只要 $\mathcal{B}_t\ne\emptyset$（即最优路径还不是 $H_t$ 的基态），每次读出都满足
 $\pi_{t,r}(\mathcal{B}_t)\ge|\mathcal{B}_t|\,\pi_{t,r}(s^\ast_t)\ge p^\ast$；
 而属于 $\mathcal{B}_t$ 的读出 $(x,y)$ 满足 $x\in\mathcal{L}^{<}$，它所含的环都尚未登记。
 也就是说：读到「能给出新环的状态」的概率不小于读到指定最优状态的概率。
-\item[(b)] $\displaystyle\mathbb{E}[\tau]\le\frac{D^{<}+1}{1-(1-p^\ast)^R}\le\frac{D^{<}+1}{p^\ast}$，且
-$\Pr(\tau>T)\le\Pr\bigl(\mathrm{Bin}(T,1-(1-p^\ast)^R)\le D^{<}\bigr)$。
+\item[(c)] 定理 \ref{thm:A} 的两个不等式中，$D$ 可以换成 $D^{<}=\min\{|\mathcal{L}^{<}|,|\Z_{\mathcal{L}^{<}}|,2^{\mu}-1\}\le D$。
 \end{enumerate}
-\end{theorem}
+\end{corollary}
 
 \begin{proof}
-(a) 对 $b\in\mathcal{B}_t$ 有 $H_t(b)<E^\ast=H_t(s^\ast_t)$，由 (C1)，$\pi_{t,r}(b)\ge\pi_{t,r}(s^\ast_t)\ge p^\ast$，对 $b$ 求和。后半句是引理 \ref{lem:below}。
+(a) 由定理 \ref{thm:main}(a)，$\min H_t\le E^\ast=H_t(s^\ast_t)$。若 $\min H_t<E^\ast$，任取 $g\in\mathcal{G}_t$，则 $H_t(g)<H_t(s^\ast_t)$，
+由 (C1)，$\pi_{t,r}(\mathcal{G}_t)\ge\pi_{t,r}(g)\ge\pi_{t,r}(s^\ast_t)\ge p^\ast$。若 $\min H_t=E^\ast$，则 $s^\ast_t\in\mathcal{G}_t$，同样有 $\pi_{t,r}(\mathcal{G}_t)\ge p^\ast$。
 
-(b) 称第 $t$ 轮为好轮，如果某次读出属于 $\mathcal{B}_t$，或者某次读出满足 $x_{t,r}\in\Pset^\ast$。
-$\mathcal{B}_t\ne\emptyset$ 时由 (a)，每次读出落入 $\mathcal{B}_t$ 的条件概率不小于 $p^\ast$；
+(b) 对 $b\in\mathcal{B}_t$ 有 $H_t(b)<E^\ast=H_t(s^\ast_t)$，由 (C1)，$\pi_{t,r}(b)\ge\pi_{t,r}(s^\ast_t)\ge p^\ast$，对 $b$ 求和。后半句是引理 \ref{lem:below}。
+
+(c) 称第 $t$ 轮为好轮，如果某次读出属于 $\mathcal{B}_t$，或者某次读出满足 $x_{t,r}\in\Pset^\ast$。
+$\mathcal{B}_t\ne\emptyset$ 时由 (b)，每次读出落入 $\mathcal{B}_t$ 的条件概率不小于 $p^\ast$；
 $\mathcal{B}_t=\emptyset$ 时每次读出满足 $x_{t,r}\in\Pset^\ast$ 的条件概率不小于 $\pi_{t,r}(s^\ast_t)\ge p^\ast$。
 所以好轮的条件概率不小于 $1-(1-p^\ast)^R$。
 在好轮中，若没有读出属于 $\Pset^\ast$，则某次读出属于 $\mathcal{B}_t$，于是 $\hat s_t$ 的能量小于 $E^\ast$，$\hat s_t\in\mathcal{B}_t$，
@@ -659,12 +659,14 @@ $\mathcal{B}_t=\emptyset$ 时每次读出满足 $x_{t,r}\in\Pset^\ast$ 的条件
 
 \begin{remark}[这些结论说了什么，没说什么]\label{rem:solver}
 (1) 精确求解器是 $p=1$ 的情形，此时定理 \ref{thm:A} 给出 $\tau\le D+1$，与命题 \ref{prop:rounds} 一致。
-(2) 两个定理把轮数分成两个因子：$D$ 或 $D^{<}$ 只由实例决定（有多少带环状态不比最优路径贵），$p$ 或 $p^\ast$ 只由求解器决定。
+(2) 定理 \ref{thm:A} 把轮数分成两个因子：$D$ 只由实例决定（有多少带环状态不比最优路径贵），$p$ 只由求解器决定。
 环惩罚的设计只影响前者；$p$ 可以随变量数指数地小，本文对它的大小不作任何断言。
-(3) 假设 (C) 不要求求解器以多大概率返回基态，只要求它返回最优状态的概率有下界 $p^\ast$、并且不偏向能量更高的状态。
-任何只依赖能量且随能量不增的输出分布都满足 (C1)。本文不断言 SQA 的输出满足 (C1) 或 (A)。
+(3) 推论 \ref{thm:C} 的条件不直接要求求解器以多大概率返回基态，只要求它返回最优状态的概率有下界 $p^\ast$、并且不偏向能量更高的状态。
+任何只依赖能量且随能量不增的输出分布都满足 (C1)。本文不断言 SQA 的输出满足 (C1)。
 (4) 采样版算法不知道 $\tau$ 是否已经到达：没有精确求解就没有最优性的证书。
 (5) 第 3 步允许加入任意检测到的有向环，这不会破坏任何结论（定理 \ref{thm:main}(a) 对任意 $\C$ 成立），但会增加变量数，从而可能影响 $p$。
+(6) 假设 \ref{as:A} 在「$p>0$」的意义上很弱：例如每次读出都从均匀随机的初态出发、并返回该次读出中访问过的能量最低的状态的求解器，
+以不小于 $2^{-n}$ 的概率恰好从基态出发，所以 $p\ge 2^{-n_{\max}}$。难的是 $p$ 的大小，它只能对具体求解器和具体实例去测量。
 \end{remark}
 
 \section{本证明没有回答的问题}\label{sec:limits}
@@ -676,7 +678,7 @@ $\mu=O(\log N)$ 时有多项式上界，一般情形由 $|\mathcal{L}|$ 控制�
 顺序变量型 QUBO 用多项式个辅助变量给出静态保证，这一点本方法在最坏情况下做不到；
 「同等的保证」是对迭代终止时的哈密顿量（或 $\C=\Z(G)$）而言的。
 \item \textbf{求解器。}定理 \ref{thm:main}(b) 和定理 \ref{thm:term} 假定每轮得到的是\emph{全局最小点}。
-第 \ref{sec:solver} 节把结论推广到不精确的求解器，但假设 \ref{as:A}、\ref{as:C} 是对求解器的假设：
+第 \ref{sec:solver} 节把结论推广到不精确的求解器，但假设 \ref{as:A}（以及推论 \ref{thm:C} 的条件）是对求解器的假设：
 本文没有证明 SQA、SA、Tabu 或任何具体求解器满足它们，也没有给出 $p$、$p^\ast$ 的大小。
 不作任何假设时仍然成立的只有定理 \ref{thm:main}(a)：无论环取自什么样本，加入后最优 Hamilton 路径的能量不变，$\min H_{\C}\le E^\ast$；
 样本中任何落在 $\F$ 内且无环的状态都是合法的 Hamilton 路径，其代价是 $E^\ast$ 的上界。
@@ -728,7 +730,13 @@ $\Adeg=288>63.31$；$j=1$ 时 $32+62.17=94.17>63.31$；$j=-1,-2$ 时 $m=+\infty$
 再把这个 2 边环也作为硬约束加入后，能量不超过第 2 名路径的状态只剩最优路径和第 2 名路径。
 三种设计此时的总变量数分别为 $264$（スラック）、$266$（断边选择）、$262$（积）。
 \item $|\mathcal{L}|=1$，所以命题 \ref{prop:rounds} 给出不终止的轮数至多为 $1$，与实际的 $2$ 轮终止一致；
-定理 \ref{thm:A}、\ref{thm:C} 中 $D=D^{<}=1$，期望轮数的上界是 $2/(1-(1-p)^R)$，这个实例上的困难全部在求解器的 $p$ 上。
+定理 \ref{thm:A} 中 $D=D^{<}=1$，期望轮数的上界是 $2/(1-(1-p)^R)$，这个实例上的困难全部在求解器的 $p$ 上。
+\item $p$ 的实测（\texttt{run\_ground\_state\_rate.py}，每格 $60$ 次相互独立的读出，样本很小，只能看量级）。
+单次读出恰为基态的次数：第 1 轮的 $H_0$、随机初态，SQA、SA、Tabu 都是 $0/60$；
+第 2 轮（$H_0$ 加一个精确环惩罚，基态是最优路径）、随机初态，三者都是 $0/60$；第 2 轮、从第 1 轮的基态出发，SQA $1/60$，SA 与 Tabu 为 $0/60$。
+Tabu 在第 2 轮的 $60$ 次读出全部停在能量高 $0.0149$ 的那个含 2 边环的状态上，
+即能量较高的状态被返回的概率远大于基态，所以推论 \ref{thm:C} 的条件 (C1) 对它不成立。
+设置：SQA 为 $\beta=5$、$\Gamma=1$、$8$ 个 Trotter 片、$1200$ sweeps；SA 为 OpenJij 默认温度表、$1200$ sweeps；Tabu 每次读出 $100$ ms。
 \item 线性惩罚在同样的精确求解下：$A=0.1$ 或 $0.3$ 且每轮替换时，在两个带环状态之间循环；
 $A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停在第 3 名路径（权重 1,336,620）。
 \end{itemize}
@@ -737,7 +745,8 @@ $A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停�
 \item \texttt{run\_exact.py}：本节的表和上面后两条；
 \item \texttt{run\_proof\_checks.py}：$m_k$ 与 (K2) 的核对，以及例 \ref{ex:four} 的穷举；
 \item \texttt{run\_round\_bounds.py}：图族 $G(k,m)$ 上的轮数（$k=3,\dots,7$，都恰为 $2^k+1$）、本节的 $|\F|$ 与 $|\mathcal{L}|$、
-以及例 \ref{ex:four} 上两种求解器假设的模拟（平均轮数都在定理 \ref{thm:A}、\ref{thm:C} 的上界之内）；
+以及例 \ref{ex:four} 上两种求解器（基态概率为 $p$ 的、能量单调的）的模拟，平均轮数都在定理 \ref{thm:A} 的上界之内；
+\item \texttt{run\_ground\_state\_rate.py}：上面 $p$ 的实测；
 \item \texttt{run\_shared\_aux\_check.py}：注 \ref{rem:shared-break} 的例子的穷举，以及 complex144 上各设计的辅助变量数；
 \item \texttt{results/}：以上脚本写出的结果文件。
 \end{itemize}

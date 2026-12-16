@@ -31,7 +31,7 @@
 
 ## 完整的证明（独立文档）
 
-`proof/cycle_penalty_proof.tex` 和编译好的 `proof/cycle_penalty_proof.pdf`（第 2 版 16 页，中文；`xelatex` 编译两遍，需要 ctex 和 fandol 字体）。
+`proof/cycle_penalty_proof.tex` 和编译好的 `proof/cycle_penalty_proof.pdf`（第 3 版 16 页，中文；`xelatex` 编译两遍，需要 ctex 和 fandol 字体）。
 它把上面的路线写成带完整证明的引理和定理，穷举改成了对任意环长成立的代数证明。和上面的路线相比多出来的内容：
 
 - 约束系数的充分条件。(K1) min{A_count, A_degree} > U，或 (K2) A_degree > U 且对每个 j ≠ 0 有 A_count·j² + m_{N−1−j} > U。
@@ -55,6 +55,23 @@
 
 配套的数值核对 `run_round_bounds.py`（约 5 秒，`results/round_bounds.json`）：G(k,m) 在 k = 3 到 7 上都恰为 2^k + 1 轮；
 complex144 的 |F|、|L|；4 顶点例子上两种求解器假设的模拟，平均轮数都在上界之内。
+
+第 3 版（2026-12-16）：求解器部分改成只以假设 (A) 为主定理（定理 5），能量单调改为推出 (A) 的充分条件（推论 3）。
+
+单次读出拿到基态的比例 `run_ground_state_rate.py`（约 1.5 分钟，`results/ground_state_rate_complex144.json`），每格 60 次独立读出：
+
+| 哈密顿量 | 初态 | SQA β=5 | SA 默认 | Tabu 100 ms |
+|---|---|---|---|---|
+| 第 1 轮 H0（基态是含 3 边环的状态） | 随机 | 0/60 | 0/60 | 0/60 |
+| 第 2 轮 H0 + 1 个精确环惩罚（基态是最优路径） | 随机 | 0/60 | 0/60 | 0/60 |
+| 第 2 轮 | 第 1 轮的基态 | 1/60 | 0/60 | 0/60 |
+
+- 0/60 只说明比例大约在 5% 以下，不说明是 0。
+- Tabu 在第 1 轮有 3 次读到最优路径（它比 H0 的基态高 0.0144），其余大多停在含 2 边环的状态；
+  第 2 轮 60 次全部停在这个含 2 边环的状态（比基态高 0.0149）。所以 Tabu 不满足能量单调。
+  这个状态的 2 边环会在下一轮被登记，登记后它不再是陷阱。这是定理 5 没有覆盖的一种机制：环惩罚同时在消除困住求解器的带环局部极小。
+- SA 的 60 次读出里只有 8 到 9 次满足边数和度约束，能量中位数比基态高约 130。
+- SQA 的读出大多满足约束，但能量中位数比基态高约 4。
 
 配套的数值核对 `run_proof_checks.py`（约 1 秒）：
 
@@ -149,6 +166,7 @@ python run_samplers.py   # 约 5 分钟；--smoke 只跑 1 个种子且不写文
 python run_proof_checks.py  # 约 1 秒，写 results/ 下两个 json
 python run_shared_aux_check.py  # 约 10 秒，写 results/shared_aux_check_complex144.json
 python run_round_bounds.py  # 约 5 秒，写 results/round_bounds.json
+python run_ground_state_rate.py  # 约 1.5 分钟，写 results/ground_state_rate_complex144.json
 ```
 
 ## 未做
