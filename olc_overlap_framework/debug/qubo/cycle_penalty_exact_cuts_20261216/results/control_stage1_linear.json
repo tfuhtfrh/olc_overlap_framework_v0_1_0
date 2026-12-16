@@ -1,0 +1,6628 @@
+{
+ "design": "linear",
+ "A": 0.3,
+ "seeds": [
+  2026121601,
+  2026121602,
+  2026121603,
+  2026121604,
+  2026121605,
+  2026121606,
+  2026121607,
+  2026121608,
+  2026121609,
+  2026121610,
+  2026121611,
+  2026121612
+ ],
+ "results": {
+  "sqa_b5": [
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121601,
+    "best_weight": 1303351,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.224022692999995,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.1016616042707,
+      "lowest_valid_score": 1296205,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 64.6947769636954,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 92.86066940587625,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 64.69086415323909,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 93.6241021972819,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 66.49401465055416,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 96.17532606739587,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 92.57218152554924,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 92.68026323601953,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 108
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 94.29243642369693,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 98
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 92.67386695228561,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 114
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 97.29926746447563,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 99
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121602,
+    "best_weight": 1338209,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 7.626343448,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.8590911796091,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 99
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 93.70771842014983,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 93.00960633648538,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 66.76336132433426,
+      "lowest_valid_score": 1295169,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 64.75856113384725,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 115
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 98.38720743218073,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.679828479384014,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 65.20963611441766,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 93.7739503303892,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.78572449496278,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 92.70008337773834,
+      "lowest_valid_score": 1338209,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.716455243717064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121603,
+    "best_weight": 1319215,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.912476368,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 65.75832291096594,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 14
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 67.0601334047351,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 95.57083556624275,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 103
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 94.86471919456562,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 91.63555476103647,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 95.4050384131624,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 64.68500982660589,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 67.6007742241236,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 91.86778035821771,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 66.32410219741723,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 64.29623012309457,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 95.1305520812839,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121604,
+    "best_weight": 1343093,
+    "optimum": true,
+    "first_optimum_round": 2,
+    "max_variables": 261,
+    "seconds": 5.145916285999988,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.97701149410204,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 102
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 92.40921326865646,
+      "lowest_valid_score": 1343093,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 66.05830504425103,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 97.07305699450808,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 115
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 97.14836519521668,
+      "lowest_valid_score": 1298779,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.28973855026015,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 98
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 94.32429277547271,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 96.4912810431706,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 94.11447799378766,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.99471740796071,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.99094753128156,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 95.03934846009724,
+      "lowest_valid_score": 1309005,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121605,
+    "best_weight": 1319932,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 7.097233858999971,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.34161157754352,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 65.27992972419452,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 92.01639568786413,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 65.98449169185005,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 103
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 93.22790780741343,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.18487880403336,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 91.96392710341752,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 115
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 97.20503841321624,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 65.36918587322907,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 104
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 93.92401881940532,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 66.45067595725777,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 109
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 93.7908641531103,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121606,
+    "best_weight": 1307230,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.107758980999961,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.32797331897382,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 68.99060806362831,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 92.82336966188632,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 99
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 93.86212256537874,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 96.41731284584057,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.87617771416444,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 110
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 96.07059138793193,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 95.55423143308872,
+      "lowest_valid_score": 1290285,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 65.05562503713554,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 67.84505985332726,
+      "lowest_valid_score": 1307230,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 65.07736287288026,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 111
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 96.20434756660688,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121607,
+    "best_weight": 1327035,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.975407933000042,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.57882198785592,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 65.88517658260207,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 64.32024894273854,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 94.91227443243588,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 66.3858972066555,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 94.09398487262479,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 99
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 91.58715383218077,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 93.84044428519337,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 93.13555476120382,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 95.4511166692464,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 91.89700434727274,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.979828479383286,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121608,
+    "best_weight": 1322872,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 7.672986230000049,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.68858316936894,
+      "lowest_valid_score": 1319932,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 64.68036448084422,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 93.28409266840754,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 67.51348936911381,
+      "lowest_valid_score": 1322872,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 64.39860639618928,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 64.6572747304308,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 68.16679768904942,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 93.57895301015378,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 67.61228038814079,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 93.15348698684284,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 66.25042582309834,
+      "lowest_valid_score": 1308819,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 64.68858316936894,
+      "lowest_valid_score": 1319932,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121609,
+    "best_weight": 1326265,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.714871469999991,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.395866833338,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 104
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 94.36704782291963,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 110
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 95.28794592295526,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 96.71759275760633,
+      "lowest_valid_score": 1321124,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 64.39771306040711,
+      "lowest_valid_score": 1324816,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.24429754023004,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 64.39860639618928,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 67.33247573082554,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 65.29027455176765,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 93.41141683008027,
+      "lowest_valid_score": 1326265,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 64.73128461662782,
+      "lowest_valid_score": 1319215,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.968554582730576,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 108
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121610,
+    "best_weight": 1308041,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.258778593000045,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.29700434747065,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 64.39086415325073,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 94.75900780143456,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 103
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 93.89676016890735,
+      "lowest_valid_score": 1308041,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 64.6947769636954,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 92.7152700847364,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 92.88564707256774,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 93.22245250408741,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 93.1730391277797,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 66.63134417234869,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 101
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 93.89062593008566,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 65.94836519547789,
+      "lowest_valid_score": 1298779,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121611,
+    "best_weight": 1309630,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.452949224000008,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.29480078600318,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 65.18801143457495,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 66.25042582309834,
+      "lowest_valid_score": 1308819,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 64.31153594172793,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 103
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 93.20966589206546,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 92.21231016589081,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 64.5061401939929,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 92.20242391721513,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 64.30625334991419,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 93.85562503697474,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 67.64530403173194,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.900857602191536,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 5.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121612,
+    "best_weight": 1305787,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.891206156999999,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 65.32457864322532,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 67.05965100339381,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 68.01538919650193,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 65.68050145891539,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 92.11527008479607,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 93.34299922529681,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 97.70513370224944,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 67.07911381085069,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 68.08028110278792,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 91.90625334975994,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 94.19013161787188,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 66.34734679276517,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   }
+  ],
+  "sqa_b20": [
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121601,
+    "best_weight": 1272255,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.648153862000015,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 67.6417723780487,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 16
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 102.3263474479736,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 70.95586325998192,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 67.99078673080294,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 97.59608123370526,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 68.4595140253532,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 16
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 100.73860401383536,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 101
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 124.8383002795963,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 101.4055327257247,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 70.22802096345913,
+      "lowest_valid_score": 1272255,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 65.32457864322532,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 99.85348698695634,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 6
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121602,
+    "best_weight": 1241363,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.823196961999997,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 69.70049431233019,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 123.64754332620578,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 67.34061699705126,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 97.65738788600538,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 97.47860758726347,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 66.4164909771498,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 105
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 97.07406944175273,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 127.67102614459691,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 14
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 67.83055208138285,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 95.45704246280184,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 96.21257221127598,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 68.87774998491113,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121603,
+    "best_weight": 1288696,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.249082756000007,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.87612411395821,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 69.06347448021006,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 94.74886546323978,
+      "lowest_valid_score": 1288696,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 66.01935560703896,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 65.57909594413832,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 99
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 127.33368471154427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 67.14073610854939,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 70.22805074135067,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 109
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 97.7808945264278,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 97.01120838491443,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 97.3318384848335,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 16
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 101.33283306519479,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 99
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121604,
+    "best_weight": 1263158,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.597419546000026,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 67.30331725323231,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 112
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 97.29171579962713,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 69.24266571363842,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 129.18590911773754,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 66.87338455112149,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 91.98500982623773,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 70.62713358333167,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 111
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 97.76979929676781,
+      "lowest_valid_score": 1263158,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 64.78363408957011,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 97.02652015943386,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 66.43827050183427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 66.3211005895082,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121605,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 4.863931814000011,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.5925198021996,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 70.02251205988978,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 68.44614972300405,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 14
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 66.51260198898308,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 69.01381692550603,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 94.75648263905896,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 93.41228038798727,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 94.4946816743959,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 68.32465606558435,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 102
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.6400333507936,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 16
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 70.97236614843314,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 128.83727592117975,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 101
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121606,
+    "best_weight": 1262029,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.06965050499997,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 98.36007384889672,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 98.57021023158632,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 68.12677029338556,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 65.3451432312977,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 65.98157346194603,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 97.1237150850684,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 69.4702757428513,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 98.35600023804363,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 103
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 94.85111666924786,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 124.81337025733956,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 68.71803942566657,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 103
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 95.39670061317156,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 110
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121607,
+    "best_weight": 1276684,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.106417875999966,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 97.41379310332741,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 124.1713953900271,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 97.79049490790021,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 67.8642487046036,
+      "lowest_valid_score": 1276684,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 65.2749687331343,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 95.14611994496045,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 110
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 126.29145971004436,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 66.67508188897955,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 98.83558453916339,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 65.36626764329594,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 99.09219224545268,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 69.67392650806323,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121608,
+    "best_weight": 1294137,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.1134496589999685,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 67.31415639312945,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 99
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 94.21062473916936,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 125.44406527270075,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 101
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 124.50973735894877,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 100.51587755326545,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.06247394429192,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 111
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 97.99025072913537,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 105
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 124.93962241648296,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 66.52482282160236,
+      "lowest_valid_score": 1294137,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 100.01244714414679,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 127.22724673902303,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 68.96988863067236,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121609,
+    "best_weight": 1318343,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.890150320999965,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 67.0061342385361,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 96.27309272777347,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 96.87713656109554,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 98.6061580608075,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 70.11727115706526,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 93.56204514269302,
+      "lowest_valid_score": 1293512,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 68.46679768907961,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 94.47524268932284,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 98
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 124.21010660423781,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 67.46561253039908,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 92.08321719939704,
+      "lowest_valid_score": 1318343,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 99.1797987016198,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121610,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 6.313706713999977,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.10207849428116,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 105
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 95.92864034265767,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 101
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 126.1632362569253,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 68.92380441892783,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 69.78604014043776,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 7
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 98.2704722766739,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 96.7291346552629,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 97.72961705666785,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 102
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 96.94645345672143,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 104
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.60126258078708,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 97.4956583883195,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 4,
+      "cycle_edges": 115
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 98.90928473552958,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 106
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121611,
+    "best_weight": 1326008,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.573873163999963,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 64.32672264895518,
+      "lowest_valid_score": 1326008,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 65.084092668636,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 71.94670359114207,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 70.17255672664214,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 101
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 97.35525579131172,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 68.74715025902515,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 96.93392293456054,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 96.83443511356745,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 68.35791197658,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 16
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 71.34567923269606,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 66.0705913880156,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 95.90882615641021,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     }
+    ]
+   },
+   {
+    "sampler": "sqa",
+    "params": {
+     "sweeps": 1200,
+     "beta": 20.0,
+     "gamma": 1.0,
+     "trotter": 8
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121612,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 5.443784771000026,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 65.06247394429192,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 111
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 96.64819843937221,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 108
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 127.38923828209408,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 102.1097611814439,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 4,
+      "cycle_edges": 111
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 127.38760049986922,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 67.98000714650334,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 72.15943660288212,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 110
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 99.11733666808323,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 65.3047465902946,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 97.04226669034506,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 16
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 68.31639568795435,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 65.18297302113388,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   }
+  ],
+  "sa_default": [
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121601,
+    "best_weight": 1241363,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.2862383179999597,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 99.99809421696409,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 98.5226013936408,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 127.39307962566818,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 101
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 95.3602108267969,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 102
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 127.49014948436343,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 66.81906973962032,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 113
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 98.68674885336259,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 69.96781609187929,
+      "lowest_valid_score": 1241363,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 66.9951759869382,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 101
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.58242510829041,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 111
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 98.26090762878266,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 68.726704782237,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 114
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121602,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.285597580000001,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 98.88958370550426,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 71.96738729064418,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 71.16933476249505,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 15
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 70.49434816254507,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 68.39834435105695,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 15
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 99.83834792441303,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 68.02054672127815,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 67.70057173466012,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 105
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 93.50325174170575,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 98.01952831829294,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 104
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 97.11963551874942,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 109
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 93.70077422399481,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 97
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121603,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.1355992250000213,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 68.41962956331736,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 67.76733369044086,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 95.98031683601403,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 105
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 126.5318384847269,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 68.91397772597156,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 105
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 129.2432493594897,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 99.12251801532511,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 65.89633136795601,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 70.14011077346913,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.61010064865877,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 100.36371270310337,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 97.56649395497152,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121604,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.168212781999955,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 68.4031326304048,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 69.96204514310011,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 70.13316657721589,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 93.51199452045694,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 68.00966589224663,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 100
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 126.06677386666706,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 125.82226192578491,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 102
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 98.81949258489294,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 105
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 96.34253469076612,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 100.35576797091744,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 102
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 127.98333035516953,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 68.0933416709122,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121605,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.062192907999986,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 69.52974807916871,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 103
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 126.9553451249958,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 66.36966231890983,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 108
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 125.62573997927757,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 69.63478053705876,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 100.78678458688228,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 4,
+      "cycle_edges": 109
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 128.3534929421221,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 96
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 94.77477815461316,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 70.23600142927535,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 98.53313679920575,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 101.66911440626973,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 99.30808766595874,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121606,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.3564496999999847,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 68.14662616864007,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 96.62218450320506,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 98.72764576216105,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 100.73056994817489,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 66.376409981498,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 100.37944732267897,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 94.8870347207976,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 127.71403132584965,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 70.95496992421795,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 96.7298135900437,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 105
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 99.2591090462065,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 105
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 96.57190161362087,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121607,
+    "best_weight": 1272255,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.143258187000015,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 67.85313560821305,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 99
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 125.1215353459229,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 71.08171043993025,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 64.98564707265723,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 95.17583824645953,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 68.03316657715914,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 100
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 125.55866833382606,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 14
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 69.05659579522035,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 103
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 97.52802096330197,
+      "lowest_valid_score": 1272255,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 64.79560478822532,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 71.25021737818497,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 100.3177178249698,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121608,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.1705437389999815,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 100.1919480672168,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 96
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 126.39595021101377,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 72.42270859373275,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 128.19515811983183,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 69.16176523119248,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 4,
+      "cycle_edges": 110
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 128.2766601150779,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 13
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 70.78818414612942,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 5
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 68.44205824535675,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 70.43441724714103,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 95.5950509197246,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 113
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 97.95823953271974,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 11
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 100.4953725209416,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121609,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 2.823879646000023,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 99.55809659927945,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 99
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 93.26626764292996,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 115
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 99.56751831292968,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 99
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 94.84451194066969,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 103
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 128.7058483708024,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 113
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 96.2407361084206,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 70.77106783376985,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 6
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 99.14606634492702,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 95.34089095302079,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 65.00103031372782,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 102
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 126.51239354384597,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 67.06392710369619,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 115
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121610,
+    "best_weight": 1279615,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 2.696963896999989,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 69.15210529438446,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 68.26648799941722,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 69.04856172948712,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 14
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 70.17437913144022,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 114
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 98.20720624121714,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 68.71843844903742,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 101.3207908998429,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 15
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 99.94000357315963,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 68.44434518480739,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 110
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 94.97117503397749,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 98
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 95.27113334486603,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 97.95935918035866,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121611,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 2.9009791889999974,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 69.46167589767174,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 66.91096420695794,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 70.0031921861555,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 114
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 98.05342147545161,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 114
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 98.96642248801618,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 98.6674587575435,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 99
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 96.27664820395694,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 99
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 97.50029182269463,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 96.96100887367174,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 98.74136739907408,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 70.05534512531995,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 109
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 127.36432612680255,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 102
+     }
+    ]
+   },
+   {
+    "sampler": "sa",
+    "params": {
+     "sweeps": 1200
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121612,
+    "best_weight": null,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 3.309995425000011,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 66.60073849081346,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 97
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 126.59048895196793,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 4
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 68.04418438431094,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 13
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 100.89163242209361,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 2,
+      "cycle_edges": 109
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 127.41526412917665,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 65.74623310093921,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 3,
+      "cycle_edges": 101
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 126.18760049987941,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 101.45073551280257,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 3,
+      "cycle_edges": 109
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 130.37403966380953,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 142,
+      "cycles_found": 1,
+      "cycle_edges": 99
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 95.76347448002525,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 104
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 94.68338991088967,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 11
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 69.61906973958321,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 2,
+      "cycle_edges": 105
+     }
+    ]
+   }
+  ],
+  "tabu_100ms": [
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121601,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.880774150000036,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121602,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.862025392999954,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.679828479384014,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121603,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.894990076999989,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121604,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.85705059999998,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121605,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.88981306300002,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121606,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.867406348000031,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.92410219744852,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121607,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.863285807000011,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.679828479384014,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121608,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.870051021999984,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.92410219744852,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121609,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.866465532999996,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.92410219744852,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121610,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.849307252000017,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.679828479384014,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.92410219744852,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121611,
+    "best_weight": 1343093,
+    "optimum": true,
+    "first_optimum_round": 12,
+    "max_variables": 261,
+    "seconds": 9.916997829000024,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.92410219744852,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.60921326887183,
+      "lowest_valid_score": 1343093,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     }
+    ]
+   },
+   {
+    "sampler": "tabu",
+    "params": {
+     "timeout_ms": 100
+    },
+    "design": "linear",
+    "A": 0.3,
+    "seed": 2026121612,
+    "best_weight": 1336620,
+    "optimum": false,
+    "first_optimum_round": null,
+    "max_variables": 261,
+    "seconds": 9.88627872799998,
+    "rounds": [
+     {
+      "round": 1,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 2,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 3,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 4,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 5,
+      "variables": 261,
+      "min_energy": 63.62410219746016,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 6,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 7,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 8,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 9,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     },
+     {
+      "round": 10,
+      "variables": 261,
+      "min_energy": 63.69471740797235,
+      "lowest_valid_score": 1336620,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 0,
+      "cycle_edges": 0
+     },
+     {
+      "round": 11,
+      "variables": 261,
+      "min_energy": 63.3241021974427,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 2
+     },
+     {
+      "round": 12,
+      "variables": 261,
+      "min_energy": 63.59480078602064,
+      "lowest_valid_score": null,
+      "degree_conflicts": 0,
+      "selected": 143,
+      "cycles_found": 1,
+      "cycle_edges": 3
+     }
+    ]
+   }
+  ]
+ }
+}

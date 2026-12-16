@@ -1,0 +1,29 @@
+{
+ "slack A=1": {
+  "variables": 263,
+  "couplings": 33937,
+  "max_abs_coupling": 352.0,
+  "energy_optimal_path": 63.309213268854364,
+  "tabu_min_energy": 63.3241021974427,
+  "reads_at_min": 12,
+  "best_state_weight": null
+ },
+ "cut_edge A=0.3": {
+  "variables": 264,
+  "couplings": 33936,
+  "max_abs_coupling": 352.0,
+  "energy_optimal_path": 63.30921326890093,
+  "tabu_min_energy": 63.32410219748927,
+  "reads_at_min": 16,
+  "best_state_weight": null
+ },
+ "product A=0.3": {
+  "variables": 262,
+  "couplings": 33933,
+  "max_abs_coupling": 352.0,
+  "energy_optimal_path": 63.309213268854364,
+  "tabu_min_energy": 63.3241021974427,
+  "reads_at_min": 16,
+  "best_state_weight": null
+ }
+}

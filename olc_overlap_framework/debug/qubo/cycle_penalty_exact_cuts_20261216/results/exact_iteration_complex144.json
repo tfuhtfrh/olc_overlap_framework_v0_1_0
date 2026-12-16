@@ -1,0 +1,481 @@
+{
+ "norm": 16791,
+ "optimal_path_energy": 63.30921326901316,
+ "h0_ground_energy": 63.29480078613543,
+ "linear A=0.1 replace": {
+  "status": "loop",
+  "rounds": 4,
+  "loop_back_to_round": 2,
+  "weight": null,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.42410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 3,
+    "penalised_cycles": 1,
+    "energy": 63.39480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 4,
+    "penalised_cycles": 1,
+    "energy": 63.42410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "linear A=0.1 accumulate": {
+  "status": "hamilton_path",
+  "rounds": 3,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.42410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 3,
+    "penalised_cycles": 2,
+    "energy": 63.60921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 3,
+   "cut_edge": 5,
+   "product": 1
+  }
+ },
+ "linear A=0.3 replace": {
+  "status": "loop",
+  "rounds": 4,
+  "loop_back_to_round": 2,
+  "weight": null,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.62410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 3,
+    "penalised_cycles": 1,
+    "energy": 63.59480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 4,
+    "penalised_cycles": 1,
+    "energy": 63.62410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "linear A=0.3 accumulate": {
+  "status": "hamilton_path",
+  "rounds": 5,
+  "weight": 1338209,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.62410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 3,
+    "penalised_cycles": 2,
+    "energy": 63.97982847954261,
+    "selected_weight": 1336870,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 4,
+    "penalised_cycles": 3,
+    "energy": 64.22410219760586,
+    "selected_weight": 1342843,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     2
+    ]
+   },
+   {
+    "round": 5,
+    "penalised_cycles": 4,
+    "energy": 64.50008337800011,
+    "selected_weight": 1338209,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 5,
+   "cut_edge": 9,
+   "product": 1
+  }
+ },
+ "linear A=1.0 replace": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1336620,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.69471740813531,
+    "selected_weight": 1336620,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "linear A=1.0 accumulate": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1336620,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.69471740813531,
+    "selected_weight": 1336620,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=0.3 replace": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=0.3 accumulate": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=1.0 replace": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=1.0 accumulate": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=inf replace": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "exact A=inf accumulate": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ },
+ "vertex A=inf accumulate": {
+  "status": "hamilton_path",
+  "rounds": 2,
+  "weight": 1343093,
+  "log": [
+   {
+    "round": 1,
+    "penalised_cycles": 0,
+    "energy": 63.29480078613543,
+    "selected_weight": 1343335,
+    "cycles_in_ground_state": 1,
+    "cycle_lengths": [
+     3
+    ]
+   },
+   {
+    "round": 2,
+    "penalised_cycles": 1,
+    "energy": 63.30921326901316,
+    "selected_weight": 1343093,
+    "cycles_in_ground_state": 0,
+    "cycle_lengths": []
+   }
+  ],
+  "aux": {
+   "slack": 2,
+   "cut_edge": 3,
+   "product": 1
+  }
+ }
+}
