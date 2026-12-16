@@ -129,12 +129,42 @@ def build(problem, design, a, cuts, linear_cycles):
     return bqm, meta
 
 
+# ---------------------------------------------------------------- cycle detection
+def find_cycles(bits, nodes, edges):
+    """Directed cycles of the selected edges, each rotated so that its smallest edge index comes first.
+
+    harness.current_cycles starts a cycle wherever networkx happens to, which depends on Python's
+    per-process string hashing; the rotation fixes the order of the gadget variables, so that a run
+    is reproducible from its seed.
+    """
+    out = []
+    for c in harness.current_cycles(bits, nodes, edges):
+        k = c.index(min(c))
+        out.append(c[k:] + c[:k])
+    return sorted(out, key=lambda c: (len(c), c))
+
+
+# ---------------------------------------------------------------- sampling
+def sample(kind, params, bqm, initial, seed, reads):
+    """harness.sample, plus a Tabu whose budget is a number of restarts instead of a wall-clock limit.
+
+    With params {"num_restarts": R} every read does R tabu restarts and stops; the wall-clock limit is
+    set far above what that takes, so the result does not depend on how busy the machine is.
+    """
+    if kind == "tabu" and "num_restarts" in params:
+        from dwave.samplers import TabuSampler
+        resp = TabuSampler().sample(bqm, initial_states=initial, initial_states_generator="tile", num_reads=reads,
+                                    seed=seed, timeout=60000, num_restarts=params["num_restarts"])
+        return [dict(s) for s in resp.samples()]
+    return harness.sample(kind, params, bqm, initial, seed, reads)
+
+
 # ---------------------------------------------------------------- one trial
 SHORT_LIMIT = 12       # registration policy "short12": cycles longer than this are never registered
 
 
 def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=8, cut_source="lowest",
-              initial_cuts=None):
+              initial_cuts=None, start="warm"):
     """design: slack | product | cut_edge | mixed | linear_replace | linear_accumulate.
 
     cut_source is the registration policy for the exact designs:
@@ -145,6 +175,8 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
                     energy is below the best path found so far (a cycle state above a known path
                     cannot be what keeps the ground state from being a path); before that, as "lowest".
     initial_cuts: cycles registered before round 1 (used to force a long cycle into the Hamiltonian).
+    start: "warm" starts every round after the first from the previous round's lowest read (as in the report);
+           "random" starts every round from fresh random bits.
     """
     nodes, edges, reward, cost, norm, ref = problem
     m, n = len(edges), len(nodes)
@@ -164,13 +196,16 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
     linear_cycles = []               # linear designs: currently penalised cycles (with repetition)
     best, first_legal_any, first_opt_any = None, None, None
     stop_round, stop_weight = None, None   # first round whose lowest read is a Hamilton path
-    log, start = [], time.perf_counter()
+    log, t0 = [], time.perf_counter()
     for it in range(1, rounds + 1):
         bqm, meta = build(problem, design, a, cuts, linear_cycles)
-        initial = {i: edge_bits[i] for i in range(m)}
-        for cid, cyc, gadget in meta:
-            initial.update(aux_values(cid, cyc, gadget, edge_bits))
-        samples = harness.sample(kind, params, bqm, initial, seed + 1000 * it, reads)
+        if start == "random" and it > 1:
+            initial = {v: rng.randrange(2) for v in bqm.variables}
+        else:
+            initial = {i: edge_bits[i] for i in range(m)}
+            for cid, cyc, gadget in meta:
+                initial.update(aux_values(cid, cyc, gadget, edge_bits))
+        samples = sample(kind, params, bqm, initial, seed + 1000 * it, reads)
 
         scored, n_feasible, n_legal, n_opt, n_aux_not_min = [], 0, 0, 0, 0
         feasible_bits = []
@@ -202,7 +237,7 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
             first_opt_any = it
 
         eff, edge_bits, low_weight, low_feasible = min(scored, key=lambda t: t[0])
-        cycles = harness.current_cycles(edge_bits, nodes, edges)
+        cycles = find_cycles(edge_bits, nodes, edges)
         registered_in_low = sum(frozenset(c) in known for c in cycles)
         if low_weight is not None and stop_round is None:
             stop_round, stop_weight = it, low_weight
@@ -212,14 +247,14 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
             elif cut_source == "all":
                 found = list(cycles)
                 for _, bits in feasible_bits:
-                    found += harness.current_cycles(bits, nodes, edges)
+                    found += find_cycles(bits, nodes, edges)
             elif cut_source == "short12":
                 found = [c for c in cycles if len(c) <= SHORT_LIMIT]
             elif cut_source == "incumbent":
                 found = []
                 for e, bits in feasible_bits:
                     if e < incumbent - 1e-9:
-                        found += harness.current_cycles(bits, nodes, edges)
+                        found += find_cycles(bits, nodes, edges)
             else:
                 raise ValueError(cut_source)
             new, seen = [], set()
@@ -250,7 +285,7 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
         })
     return {
         "sampler": kind, "params": params, "design": design, "A": a, "seed": seed, "rounds": rounds,
-        "reads": reads, "cut_source": cut_source,
+        "reads": reads, "cut_source": cut_source, "start": start,
         "initial_cut_lengths": [len(c) for c in (initial_cuts or [])],
         "best_weight": best, "optimum_reached": best == optimum,
         "first_round_any_read_is_path": first_legal_any, "first_round_any_read_is_optimum": first_opt_any,
@@ -259,5 +294,5 @@ def run_trial(problem, optimum, kind, params, design, a, seed, rounds=12, reads=
         "final_cycle_lengths": sorted(len(c) for c in cuts) if exact else None,
         "final_cycles_edge_indices": [list(c) for c in cuts] if exact else None,
         "max_variables": max(r["variables"] for r in log),
-        "seconds": time.perf_counter() - start, "log": log,
+        "seconds": time.perf_counter() - t0, "log": log,
     }

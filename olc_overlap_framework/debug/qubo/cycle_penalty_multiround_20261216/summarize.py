@@ -79,13 +79,15 @@ def table(title, rows):
 
 def main():
     summary = {}
-    for name in ("main", "a_scan", "all_reads", "policy", "forced_long_cycle", "sampler_scan"):
+    for name in ("main", "a_scan", "all_reads", "policy", "forced_long_cycle", "sampler_scan",
+                 "tabu_budget", "tabu_a_scan", "tabu_forced_long_cycle"):
         data = load(name)
         if data is None:
             continue
         groups = {}
         for r in data["trials"]:
-            groups.setdefault((r["sampler_name"], r["design"], r["A"], r["cut_source"]), []).append(r)
+            src = r["cut_source"] + ("" if r.get("start", "warm") == "warm" else "，每轮随机初态")
+            groups.setdefault((r["sampler_name"], r["design"], r["A"], src), []).append(r)
         rows = [(k, cell(v, data["optimum"])) for k, v in groups.items()]
         table(f"complex144: {name}", rows)
         summary[name] = {" | ".join(map(str, k)): c for k, c in rows}
@@ -100,10 +102,11 @@ def main():
                   f'{i["exact_rounds_soft_A"]} ({i["exact_status_soft_A"]}) |')
         groups = {}
         for r in data["trials"]:
-            groups.setdefault((tuple(r["instance"]), r["sampler_name"], r["design"]), []).append(r)
+            groups.setdefault((tuple(r["instance"]), r["sampler_name"], r["design"], r.get("start", "warm")), []).append(r)
         summary["random_graphs"] = {}
         for inst in info:
-            rows = [((k[1], k[2], info[inst]["A"], "lowest"), cell(v, info[inst]["optimum"]))
+            rows = [((k[1], k[2], info[inst]["A"], "lowest" + ("" if k[3] == "warm" else "，每轮随机初态")),
+                     cell(v, info[inst]["optimum"]))
                     for k, v in groups.items() if k[0] == inst]
             table(f"random graph n={inst[0]} seed={inst[1]}", rows)
             summary["random_graphs"][f"n={inst[0]} seed={inst[1]}"] = {" | ".join(map(str, k)): c for k, c in rows}

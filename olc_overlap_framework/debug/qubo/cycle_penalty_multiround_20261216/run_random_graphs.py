@@ -34,7 +34,10 @@ sys.path.insert(0, str(HERE))
 import multiround  # noqa: E402
 from multiround import harness  # noqa: E402
 import exact_cuts  # noqa: E402  (same folder as harness)
-from run_multiround import SAMPLERS  # noqa: E402
+from run_multiround import ALL_SAMPLERS  # noqa: E402
+
+# (sampler, start of rounds 2..); Tabu uses the restart budget so that machine load does not matter
+SAMPLER_CELLS = [("sqa_b5", "warm"), ("sa_default", "warm"), ("tabu_r30", "warm"), ("tabu_r30", "random")]
 
 P_EXTRA, W_LO, W_HI = 0.5, 600, 1000
 A_MIN, A_FACTOR = 0.3, 1.25  # per instance A = max(A_MIN, A_FACTOR * Delta0), Delta0 from the certified optimum
@@ -95,10 +98,11 @@ def _init(instances):
 
 
 def _one(task):
-    inst, sampler, design, seed, rounds, reads = task
+    inst, sampler, start, design, seed, rounds, reads = task
     problem, info = _PROBLEMS[inst]
-    kind, params = SAMPLERS[sampler]
-    r = multiround.run_trial(problem, info["optimum"], kind, params, design, info["A"], seed, rounds, reads)
+    kind, params = ALL_SAMPLERS[sampler]
+    r = multiround.run_trial(problem, info["optimum"], kind, params, design, info["A"], seed, rounds, reads,
+                             start=start)
     r["sampler_name"], r["instance"] = sampler, list(inst)
     return r
 
@@ -124,7 +128,7 @@ def main():
     instances = INSTANCES[:1] if args.smoke else INSTANCES
     seeds = [2026121601 + i for i in range(2 if args.smoke else 12)]
     rounds, reads = (3, 4) if args.smoke else (20, 8)
-    tasks = [(inst, s, d, seed, rounds, reads) for inst in instances for s in SAMPLERS for d in DESIGNS
+    tasks = [(inst, s, st, d, seed, rounds, reads) for inst in instances for s, st in SAMPLER_CELLS for d in DESIGNS
              for seed in seeds]
     t0 = time.time()
     with Pool(args.jobs, initializer=_init, initargs=(instances,)) as pool:
@@ -133,14 +137,15 @@ def main():
     table = {}
     for inst in instances:
         info = _PROBLEMS[inst][1]
-        for s in SAMPLERS:
+        for s, st in SAMPLER_CELLS:
             for d in DESIGNS:
-                rs = [r for r in results if (tuple(r["instance"]), r["sampler_name"], r["design"]) == (inst, s, d)]
+                rs = [r for r in results
+                      if (tuple(r["instance"]), r["sampler_name"], r["start"], r["design"]) == (inst, s, st, d)]
                 opt = info["optimum"]
                 ws = [r["best_weight"] for r in rs if r["best_weight"] is not None]
                 first = sorted(r["first_round_any_read_is_optimum"] for r in rs if r["first_round_any_read_is_optimum"])
                 cuts = [r["final_cycles_registered"] for r in rs if r["final_cycles_registered"] is not None]
-                key = f"n={inst[0]} seed={inst[1]} | {s} | {d}"
+                key = f"n={inst[0]} seed={inst[1]} | {s} | {st} start | {d}"
                 table[key] = {"trials": len(rs), "legal": len(ws), "optimum": sum(r["optimum_reached"] for r in rs),
                               "first_optimum_rounds": first,
                               "mean_gap_percent": round(100 * sum((opt - w) / opt for w in ws) / len(ws), 3) if ws else None,
@@ -153,7 +158,7 @@ def main():
         (out / "random_graphs.json").write_text(json.dumps(
             {"generator": {"p_extra": P_EXTRA, "w_lo": W_LO, "w_hi": W_HI}, "A_min": A_MIN, "A_factor": A_FACTOR,
              "seeds": seeds,
-             "rounds": rounds, "reads_per_round": reads, "samplers": SAMPLERS,
+             "rounds": rounds, "reads_per_round": reads, "samplers": {s: ALL_SAMPLERS[s] for s, _ in SAMPLER_CELLS},
              "instances": [_PROBLEMS[i][1] for i in instances], "summary": table, "trials": results},
             indent=1) + "\n")
 

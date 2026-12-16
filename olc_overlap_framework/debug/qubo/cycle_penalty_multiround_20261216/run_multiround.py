@@ -11,6 +11,8 @@ Experiments (each writes OUT_DIR/<name>.json):
                product, with SQA, Tabu 100 ms and Tabu 20 ms
   forced_long_cycle : a 97-edge cycle is registered before round 1 (the cycle of the lowest-energy feasible
                state that contains a 97-edge cycle); Tabu 100 ms and SQA with product / slack / mixed / cut_edge
+  tabu_budget, tabu_a_scan, tabu_forced_long_cycle : the Tabu parts again with a budget in restarts
+               (10 / 30 / 100 per read) instead of a wall-clock limit, each with warm and with random starts
   sampler_scan : mixed with a longer SQA (4800 sweeps) and a hand-tuned long SA; linear_replace with Tabu 20 ms
                (mixed with Tabu 20 ms is in policy)
 Trials are independent processes (one core each); Tabu's time limit is wall-clock, so do not
@@ -44,6 +46,10 @@ EXTRA_SAMPLERS = {
     "sqa_b5_4800": ("sqa", dict(sweeps=4800, beta=5.0, gamma=1.0, trotter=8)),
     "sa_tuned_120000": ("sa", dict(sweeps=120000, beta_min=0.003, beta_max=30.0)),
     "tabu_20ms": ("tabu", dict(timeout_ms=20)),
+    # Tabu with a budget in restarts (independent of machine load); 30 restarts take about 0.09 s per read here
+    "tabu_r10": ("tabu", dict(num_restarts=10)),
+    "tabu_r30": ("tabu", dict(num_restarts=30)),
+    "tabu_r100": ("tabu", dict(num_restarts=100)),
 }
 ALL_SAMPLERS = {**SAMPLERS, **EXTRA_SAMPLERS}
 _PROBLEM = None
@@ -64,7 +70,7 @@ def long_cycle(problem, length=97):
     bits = [0] * len(edges)
     for i in best[1]:
         bits[i] = 1
-    return next(c for c in harness.current_cycles(bits, nodes, edges) if len(c) == length)
+    return next(c for c in multiround.find_cycles(bits, nodes, edges) if len(c) == length)
 
 
 def _init(dataset, forced):
@@ -74,10 +80,10 @@ def _init(dataset, forced):
 
 
 def _one(task):
-    sampler, design, a, seed, rounds, reads, cut_source = task
+    sampler, design, a, seed, rounds, reads, cut_source, start = task
     kind, params = ALL_SAMPLERS[sampler]
     r = multiround.run_trial(_PROBLEM, OPTIMUM, kind, params, design, a, seed, rounds, reads, cut_source,
-                             initial_cuts=_FORCED)
+                             initial_cuts=_FORCED, start=start)
     r["sampler_name"] = sampler
     return r
 
@@ -133,19 +139,29 @@ def main():
                               for d in ("product", "slack", "mixed", "cut_edge")],
         "sampler_scan": [("tabu_20ms", "linear_replace", 0.3, "lowest"), ("sqa_b5_4800", "mixed", 0.3, "lowest"),
                          ("sa_tuned_120000", "mixed", 0.3, "lowest")],
+        # Tabu with a restart budget; the 5th entry is the start of rounds 2.. ("warm" or "random")
+        "tabu_budget": [("tabu_r30", d, 0.3, "lowest", st)
+                        for d in ("mixed", "slack", "product", "cut_edge", "linear_replace") for st in ("warm", "random")]
+                       + [("tabu_r10", d, 0.3, "lowest", st) for d in ("mixed", "linear_replace") for st in ("warm", "random")]
+                       + [("tabu_r100", "mixed", 0.3, "lowest", st) for st in ("warm", "random")],
+        "tabu_a_scan": [("tabu_r30", "mixed", a, "lowest", st) for a in (0.05, 0.1, 1.0) for st in ("warm", "random")],
+        "tabu_forced_long_cycle": [("tabu_r30", d, 0.3, "lowest", st) for d in ("product", "slack", "mixed", "cut_edge")
+                                   for st in ("warm", "random")],
     }
+    experiments = {k: [c if len(c) == 5 else (*c, "warm") for c in v] for k, v in experiments.items()}
     for name, cells in experiments.items():
         if args.only and name not in args.only.split(","):
             continue
-        tasks = [(s, d, a, seed, rounds, reads, src) for s, d, a, src in cells for seed in seeds]
+        tasks = [(s, d, a, seed, rounds, reads, src, st) for s, d, a, src, st in cells for seed in seeds]
         t0 = time.time()
-        forced = [long_cycle(harness.load(args.dataset))] if name == "forced_long_cycle" else None
+        forced = [long_cycle(harness.load(args.dataset))] if "forced_long_cycle" in name else None
         with Pool(args.jobs, initializer=_init, initargs=(args.dataset, forced)) as pool:
             results = pool.map(_one, tasks, chunksize=1)
         table = {}
-        for s, d, a, src in cells:
-            rs = [r for r in results if (r["sampler_name"], r["design"], r["A"], r["cut_source"]) == (s, d, a, src)]
-            key = f"{s} | {d} | A={a} | cuts from {src}"
+        for s, d, a, src, st in cells:
+            rs = [r for r in results
+                  if (r["sampler_name"], r["design"], r["A"], r["cut_source"], r["start"]) == (s, d, a, src, st)]
+            key = f"{s} | {d} | A={a} | cuts from {src} | {st} start"
             table[key] = summarize(rs)
             print(name, key, json.dumps(table[key]), flush=True)
         print(name, "wall seconds", round(time.time() - t0, 1), flush=True)
