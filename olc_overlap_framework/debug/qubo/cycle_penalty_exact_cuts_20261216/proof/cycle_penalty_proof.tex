@@ -28,7 +28,7 @@
 
 \title{按需添加精确环惩罚的边变量 QUBO：\\基态为最优 Hamilton 路径的证明}
 \author{}
-\date{2026 年 12 月 16 日}
+\date{2026 年 12 月 16 日（第 2 版）}
 
 \begin{document}
 \maketitle
@@ -40,7 +40,11 @@
 那么 (i) 任何一轮的基态只要不含环，就是最优 Hamilton 路径；(ii) 迭代在有限轮内必然到达这样的一轮；
 (iii) 把图中全部有向环都加入后得到的静态哈密顿量，其基态恰好是全体最优 Hamilton 路径。
 同时给出三处不能放宽的地方：对环上每条边加线性惩罚时结论 (i) 不成立；每轮替换惩罚时迭代可以永不终止；
-阈值 $A>\Delta_0$ 不能再降低。最后列出本证明没有回答的问题。
+阈值 $A>\Delta_0$ 不能再降低。
+第 2 版增加了四部分：(iv) 轮数的上界（由代价不高于最优路径的带环状态个数、以及圈数 $\mu=|E|-N+1$ 给出）和稀疏图上轮数为 $2^k+1$ 的一族例子；
+(v) 不同的环可以用不同的设计、积的中间变量可以在环之间共用，而按边共用断边选择变量则不精确；
+(vi) 求解器不精确时，在「以不小于 $p$ 的概率返回基态」或「能量单调」这两种对求解器的假设之下，首次读到最优路径的期望轮数的上界。
+最后列出本证明没有回答的问题。
 \end{abstract}
 
 \section{设定与记号}
@@ -361,6 +365,306 @@ $(x,y)$ 是 $H_{\Z(G)}$ 的全局最小点，当且仅当 $x$ 是最优 Hamilton
 $n_{\C}$ 关于 $\C$ 单调不减，故 $\gamma_{\C}$ 也是；最后的不等式就是定理 \ref{thm:static} 证明中的估计。
 \end{proof}
 
+\begin{proposition}[轮数的上界]\label{prop:rounds}
+在定理 \ref{thm:term} 的条件下，令
+\begin{align*}
+\mathcal{L}&=\{x\in\F\setminus\Pset:\ c(x)\le E^\ast\},\qquad \mu=|E|-N+1,\\
+\Z_{\mathcal{L}}&=\{C\in\Z(G):\ \text{存在 }x\in\mathcal{L}\text{ 使 }C\subseteq S(x)\}.
+\end{align*}
+则累积迭代中不终止的轮数（$Z_t\ne\emptyset$ 的轮数）不超过 $\min\{|\mathcal{L}|,\ |\Z_{\mathcal{L}}|,\ 2^{\mu}-1\}$。
+\end{proposition}
+
+\begin{proof}
+设第 $t$ 轮不终止。$x^t\in\F$ 含环，由定理 \ref{thm:term}(a) 它不含 $\C_t$ 中的环，所以 $\Hhat_{\C_t}(x^t)=c(x^t)$；
+由定理 \ref{thm:main}(a)，$c(x^t)=\min H_{\C_t}\le E^\ast$。故 $x^t\in\mathcal{L}$，$Z_t\subseteq\Z_{\mathcal{L}}$。
+这一轮之后 $x^t$ 的环都属于 $\C_s$（$s>t$），由定理 \ref{thm:term}(a)，$x^t$ 不再是以后任何一轮的基态。
+所以各个不终止轮的 $x^t$ 互不相同，轮数不超过 $|\mathcal{L}|$。
+由定理 \ref{thm:term}(b)，每个不终止轮至少把一个尚未登记的 $\Z_{\mathcal{L}}$ 中的环加入，轮数不超过 $|\Z_{\mathcal{L}}|$。
+最后，$G$ 有 Hamilton 路径，所以忽略方向后连通（方向相反的一对边看作两条平行边），它的圈空间在 $\mathrm{GF}(2)$ 上的维数是 $\mu$。
+每个有向环的边集是圈空间中的一个非零向量，不同的有向环边集不同，所以 $|\Z_{\mathcal{L}}|\le|\Z(G)|\le 2^{\mu}-1$。
+\end{proof}
+
+\begin{remark}
+$\mathcal{L}$ 是「代价不高于最优 Hamilton 路径的带环状态」的集合。命题 \ref{prop:rounds} 说明轮数由这样的状态有多少个决定，
+而不是由图里有多少个环决定。$\mu=O(\log N)$ 时，即 $|E|\le N+c\log_2N$ 时，轮数不超过 $N^{c}$。
+\end{remark}
+
+\section{稀疏图上的轮数：指数下界}\label{sec:sparse}
+
+本节说明定理 \ref{thm:term} 的轮数在最坏情况下是指数的，即使图是稀疏的（$|E|=O(N)$，入度出度有常数上界）。
+
+\begin{definition}[图族 $G(k,m)$]\label{def:family}
+设 $k\ge 3$，$m\ge 1$，$W>0$。
+\begin{itemize}
+\item 顶点：层顶点 $u_{i,a}$（$i\in\mathbb{Z}_k$，$a\in\{0,1\}$）和链顶点 $q_1,\dots,q_m$。
+\item 层间边：对所有 $i\in\mathbb{Z}_k$ 和 $a,b\in\{0,1\}$ 有边 $u_{i,a}\to u_{i+1,b}$（下标 $i+1$ 按模 $k$ 计算），共 $4k$ 条，代价非负且总和小于 $W$。
+\item 链边：$q_j\to q_{j+1}$（$1\le j<m$），代价 $0$。
+\item 桥：$q_m\to u_{0,0}$，代价 $W$。
+\end{itemize}
+于是 $N=2k+m$，$|E|=4k+m$，$\mu=2k+1$。$k\ge 3$ 保证没有自环、重边和方向相反的一对边。
+除 $u_{0,0}$ 的入度为 $3$ 外，所有顶点的入度、出度都不超过 $2$。
+\end{definition}
+
+\begin{theorem}[指数轮数]\label{thm:sparse}
+在 $G(k,m)$ 上设假设 \ref{as:coef} 成立且 $A>\Delta_0$。则累积迭代恰好进行 $2^k+1$ 轮，与基态并列时怎样选取无关。
+终止时 $\C_t=\Z(G)$，$|\Z(G)|=3\cdot 2^{k-1}$。
+\end{theorem}
+
+\begin{proof}
+\emph{(1) 不选桥的可行状态恰有 $2^k$ 个，每个都含环。}
+设 $x\in\F$ 不选桥。链边至多选 $m-1$ 条；层间边的起点都是层顶点，出度不超过 $1$，所以层间边至多选 $2k$ 条。
+总共要选 $N-1=2k+m-1$ 条，于是链边全选，层间边恰选 $2k$ 条，每个层顶点的出度为 $1$。
+这 $2k$ 条边的终点都是层顶点且入度不超过 $1$，所以每个层顶点的入度也是 $1$。
+因此第 $i$ 层到第 $i+1$ 层之间选中的两条边要么是「平行」的 $u_{i,a}\to u_{i+1,a}$（$a=0,1$），要么是「交叉」的 $u_{i,a}\to u_{i+1,1-a}$。
+$k$ 个层间各有两种选法，共 $2^k$ 个状态。路径分量是链 $q_1\to\dots\to q_m$，全部层顶点都在环上：
+从 $u_{0,a}$ 出发沿选中的边走 $k$ 步回到第 $0$ 层，交叉次数为偶数时回到 $u_{0,a}$，状态含两个长度为 $k$ 的环；
+为奇数时到达 $u_{0,1-a}$，状态含一个长度为 $2k$ 的环。
+
+\emph{(2) $G$ 的有向环，以及每个环只属于一个不选桥的状态。}
+$q_1$ 没有入边，$q_{j+1}$ 的入边只有 $q_j\to q_{j+1}$，所以有向环不经过链顶点，只由层间边组成。
+每条层间边使层号加 $1$，所以环长是 $k$ 的倍数；环是简单的，所以长度为 $k$（每层恰一个顶点）或 $2k$（经过全部层顶点）。
+长度为 $2k$ 的环就是一个不选桥状态的全部层间边，它决定了这个状态；这样的环与「交叉次数为奇数」的状态一一对应，共 $2^{k-1}$ 个。
+长度为 $k$ 的环经过 $u_{0,a_0},\dots,u_{k-1,a_{k-1}}$ 时，在含它的不选桥状态中，$u_{i,1-a_i}$ 的出边只能指向入度尚未被占用的 $u_{i+1,1-a_{i+1}}$，
+所以状态也被唯一确定；这样的环共 $2^k$ 个。
+因此 $|\Z(G)|=2^k+2^{k-1}=3\cdot 2^{k-1}$，每个有向环恰属于一个不选桥的状态，两个不同的不选桥状态没有公共的环。
+
+\emph{(3) 代价。}不选桥的状态代价小于 $W$；选桥的状态代价不小于 $W$。
+链顶点与层顶点之间只有桥这一条边，而 Hamilton 路径是连通的并且同时经过这两类顶点，所以必须选桥。
+Hamilton 路径存在，例如 $q_1\to\dots\to q_m\to u_{0,0}\to u_{1,0}\to\dots\to u_{k-1,0}\to u_{0,1}\to u_{1,1}\to\dots\to u_{k-1,1}$。故 $E^\ast\ge W$。
+
+\emph{(4) 数轮数。}由定理 \ref{thm:term}(a)，每轮的基态属于 $\F$，不含已登记的环，能量等于它的代价。
+只要还有某个不选桥的状态 $y$ 不含已登记的环，它的能量 $c(y)<W$ 就小于任何选桥状态的能量，
+所以这一轮的基态是一个不选桥、不含已登记环的状态；由 (1) 它含环，迭代不终止；它的环全部被登记，由 (2) 这些环不属于别的不选桥状态。
+所以每一轮恰好使一个不选桥的状态含有已登记的环。归纳可知前 $2^k$ 轮的基态是 $2^k$ 个互不相同的不选桥状态，
+此时由 (2) 全部有向环都已登记，第 $2^k+1$ 轮的基态不含环，由定理 \ref{thm:main}(b) 是最优 Hamilton 路径。
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+(i) 取 $m=1$：$N=2k+1$，$|E|=2N-1$，轮数为 $2^{(N-1)/2}+1$。
+(ii) 对任意 $0<\varepsilon<1$，取 $m\ge 2k(1-\varepsilon)/\varepsilon$，则 $|E|\le(1+\varepsilon)N$，而轮数仍为 $2^k+1$；
+取 $m=\lceil 2k(1-\varepsilon)/\varepsilon\rceil$ 时 $k\ge\varepsilon (N-1)/2$。
+(iii) 这族图上轮数为 $2^{(\mu-1)/2}+1$，而命题 \ref{prop:rounds} 给出任何图上轮数不超过 $2^{\mu}$。
+所以用 $\mu$ 表达的上界中，指数至多可以改进一个常数因子；仅凭 $|E|=O(N)$ 得不到多项式轮数，$\mu=O(\log N)$ 则可以。
+\end{corollary}
+
+\begin{proof}
+(i) 直接代入。(ii) $|E|\le(1+\varepsilon)N$ 即 $4k+m\le(1+\varepsilon)(2k+m)$，等价于 $m\ge 2k(1-\varepsilon)/\varepsilon$。
+取 $m=\lceil 2k(1-\varepsilon)/\varepsilon\rceil$ 时 $m<2k(1-\varepsilon)/\varepsilon+1$，于是 $N=2k+m<2k/\varepsilon+1$，即 $k>\varepsilon(N-1)/2$。
+(iii) $\mu=2k+1$。
+\end{proof}
+
+\begin{remark}
+这是最坏情况。它依赖一种特定的代价结构：有指数多个带环状态都比任何 Hamilton 路径便宜（这里靠一条很贵的桥实现），
+而每登记一批环只能排除其中一个。对具体实例应当看 $|\mathcal{L}|$（命题 \ref{prop:rounds}）。
+\end{remark}
+
+\section{混合设计与共用的辅助变量}\label{sec:mixed}
+
+定义 \ref{def:HC} 已经允许不同的环用不同的设计。本节再允许积的中间变量在环之间共用，并说明哪一种共用是不行的。
+
+\begin{definition}[共用前缀的积]\label{def:shared}
+设 $\C_{\mathrm{pr}}\subseteq\C$ 是使用积设计的环。对每个 $C\in\C_{\mathrm{pr}}$ 固定它的边的一个排列 $(e^C_1,\dots,e^C_{L_C})$。
+对 $1\le d\le L_C$，称序列 $\sigma=(e^C_1,\dots,e^C_d)$ 为 $C$ 的长度为 $d$ 的\emph{前缀}，
+$\sigma^-$ 表示去掉最后一项后的序列，$\mathrm{last}(\sigma)$ 表示最后一项。
+令 $T$ 为所有 $C\in\C_{\mathrm{pr}}$ 的长度在 $2$ 到 $L_C-1$ 之间的前缀的集合，相同的序列只算一次。
+对每个 $\sigma\in T$ 取一个辅助变量 $z_\sigma\in\{0,1\}$；对长度为 $1$ 的序列约定 $z_{(e)}:=x_e$。
+记 $\sigma_C$ 为 $C$ 的长度为 $L_C-1$ 的前缀。定义
+\begin{equation}\label{eq:shared}
+P^{\mathrm{sh}}(x,z)=M\sum_{\sigma\in T}\rho\bigl(z_{\sigma^-},x_{\mathrm{last}(\sigma)};z_\sigma\bigr)
++A\sum_{C\in\C_{\mathrm{pr}}}z_{\sigma_C}\,x_{e^C_{L_C}} .
+\end{equation}
+\end{definition}
+
+两个环的排列有相同的前缀时，它们共用这段前缀上的 $z$；任何两个环都没有长度不小于 $2$ 的公共前缀时，
+\eqref{eq:shared} 就是定义 \ref{def:gadgets} 的积设计逐环相加。
+
+\begin{lemma}[共用的积]\label{lem:shared}
+设 $M\ge A$。(i) $P^{\mathrm{sh}}\ge 0$，并且对任意 $x$ 有 $\min_zP^{\mathrm{sh}}(x,z)\le A\,n_{\C_{\mathrm{pr}}}(x)$。
+(ii) 对 $x\in\F$ 有 $\min_zP^{\mathrm{sh}}(x,z)=A\,n_{\C_{\mathrm{pr}}}(x)$。
+\end{lemma}
+
+\begin{proof}
+(i) 非负性来自引理 \ref{lem:rosenberg}。取 $z_\sigma=\prod_{e\in\sigma}x_e$，则每个 $\rho$ 项为 $0$，
+第二个和式的第 $C$ 项等于 $A\prod_{e\in C}x_e=A\chi_C(x)$。
+
+(ii) 设 $x\in\F$，$C_1,\dots,C_r$ 是 $\C_{\mathrm{pr}}$ 中被 $S(x)$ 包含的环。由引理 \ref{lem:structure}，它们两两没有公共顶点，从而两两没有公共边。
+取任意 $z$，对每个 $C_i$ 指定 \eqref{eq:shared} 中的一项：若 $z_{\sigma_{C_i}}=1$（$L_{C_i}=2$ 时 $z_{\sigma_{C_i}}=x_{e_1}=1$），指定第二个和式中 $C_i$ 的那一项，它等于 $A$；
+若 $z_{\sigma_{C_i}}=0$，取 $C_i$ 的最短的满足 $z_\sigma=0$ 的前缀 $\sigma$（长度不小于 $2$），则 $z_{\sigma^-}=1$、$x_{\mathrm{last}(\sigma)}=1$，
+由引理 \ref{lem:rosenberg}，$\sigma$ 对应的 $\rho$ 项至少为 $1$，指定这一项，它至少为 $M$。
+不同的 $C_i$ 指定的项互不相同：第二个和式的项按环区分；被指定的 $\rho$ 项的前缀 $\sigma$ 由 $C_i$ 的至少两条边组成，而不同的 $C_i$ 没有公共边。
+其余各项非负，所以 $P^{\mathrm{sh}}(x,z)\ge r\min\{A,M\}=A\,n_{\C_{\mathrm{pr}}}(x)$。结合 (i) 得等式。
+\end{proof}
+
+\begin{remark}
+对 $x\notin\F$，(ii) 可以不成立：两个有公共前缀的环同时被选全时，令公共前缀上的一个 $z$ 取 $0$，只付一次 $M$ 就免去两个环的 $A$（$M<2A$ 时最小值小于 $2A$）。
+下面的推论说明这不影响任何结论，因为基态总在 $\F$ 中。
+\end{remark}
+
+\begin{corollary}[混合设计]\label{cor:mixed}
+设假设 \ref{as:graph}、\ref{as:coef} 成立。在定义 \ref{def:HC} 中，允许每个环任选スラック型、断边选择型（辅助变量各环独立）或共用前缀的积（$M\ge A$）。则
+\begin{enumerate}
+\item[(i)] 对任意 $x$，$H_0(x)\le\min_yH_{\C}(x,y)\le\Hhat_{\C}(x)$；对 $x\in\F$，$\min_yH_{\C}(x,y)=\Hhat_{\C}(x)$；
+\item[(ii)] $H_{\C}$ 的全局最小点都满足 $x\in\F$，且 $\min H_{\C}=\min_{x\in\F}\Hhat_{\C}(x)$；
+\item[(iii)] 定理 \ref{thm:main}、\ref{thm:term}、\ref{thm:static}、\ref{thm:sparse} 与命题 \ref{prop:gap}、\ref{prop:rounds} 以及第 \ref{sec:solver} 节的结论全部照样成立；
+\item[(iv)] 迭代中途可以更换任何一个环所用的设计，上述结论不变。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) スラック型、断边选择型的辅助变量各环独立，共用的积是单独的一组变量，所以对 $y$ 取最小可以分组进行，用引理 \ref{lem:exact} 与 \ref{lem:shared}。
+(ii) 引理 \ref{lem:coef} 只用到惩罚非负、且在 $\Pset$ 上最小值为 $0$，这由 (i) 得到；于是全局最小点满足 $x\in\F$，再用 (i) 中 $\F$ 上的等式。
+(iii) 这些结论的证明用到引理 \ref{lem:elim} 的地方，要么是对 $x\in\F$ 用等式，要么只用 $\min H_{\C}=\min_{x\in\F}\Hhat_{\C}(x)$，两者都由 (i)(ii) 提供。
+(iv) $\Hhat_{\C}$ 只依赖环的集合 $\C$，不依赖每个环用哪种设计，而各轮的结论都是通过 $\Hhat_{\C_t}$ 得到的。
+\end{proof}
+
+\begin{remark}[辅助变量最少的选法]
+不共用时，长度为 $L$ 的环用积需要 $L-2$ 个辅助变量，用スラック需要 $\lceil\log_2L\rceil$ 个。
+所以 $L\le 3$ 时积较少（$0$ 或 $1$ 个），$L=4,5$ 时两者相同，$L\ge 6$ 时スラック较少。断边选择型的 $L$ 个总是最多。
+\end{remark}
+
+\begin{remark}[按边共用断边选择变量是不精确的]\label{rem:shared-break}
+若把断边选择型的 $b_e$ 改为每条边一个、所有环共用，即 $A\sum_{C\in\C}\bigl[(\sum_{e\in C}b_e-1)^2+\sum_{e\in C}b_ex_e\bigr]$，
+它等于各环独立的设计再加上「同一条边在各环中的 $b$ 相等」的限制，所以对 $b$ 取最小后不小于 $A\,n_{\C}(x)$，但可以更大，Hamilton 路径也会被罚。
+例：顶点 $1,\dots,6$，边为路径 $1\to2\to3\to4\to5\to6$ 加上 $3\to1$、$6\to4$、$1\to5$、$4\to3$。取三个有向环
+$C_1=\{1\to2,\ 2\to3,\ 3\to1\}$，$C_2=\{4\to5,\ 5\to6,\ 6\to4\}$，$C_3=\{3\to1,\ 1\to5,\ 5\to6,\ 6\to4,\ 4\to3\}$，
+$x$ 取 Hamilton 路径 $1\to\dots\to6$。惩罚为 $0$ 要求每个环中恰有一条边的 $b_e=1$，且这条边未被选中。
+$C_1$ 中未被选中的边只有 $3\to1$，$C_2$ 中只有 $6\to4$，所以 $b_{3\to1}=b_{6\to4}=1$；这两条边都在 $C_3$ 上，$C_3$ 的第一项至少为 $A$。
+惩罚是 $A$ 的整数倍，所以最小值至少为 $A$（穷举得恰为 $A$），而精确的设计给出 $0$。
+每轮替换惩罚时不会遇到这个问题：同一个可行状态里的环两两没有公共边，按边与按环没有区别。
+\end{remark}
+
+\section{求解器不精确时：首次读到最优路径的期望轮数}\label{sec:solver}
+
+前面各节假定每轮得到全局最小点。本节把求解器看作随机的，在对它的两种假设之下给出期望轮数的上界。
+这两种假设是对求解器的\emph{假设}，本文不证明任何具体求解器满足它们。
+
+\begin{definition}[采样版累积迭代]\label{def:sampled}
+固定每轮的读出次数 $R\ge 1$。令 $\C_1=\emptyset$。对 $t=1,2,\dots$：
+\begin{enumerate}
+\item 对 $H_t:=H_{\C_t}$ 做 $R$ 次读出，得到状态 $s_{t,1},\dots,s_{t,R}$，$s_{t,r}=(x_{t,r},y_{t,r})$；
+\item 取其中能量 $H_t$ 最低的一个，记为 $\hat s_t=(\hat x_t,\hat y_t)$（并列时任取）；
+\item 若 $\hat x_t\in\F$，把 $S(\hat x_t)$ 所含的全部有向环（记为 $Z(\hat x_t)$）加入：$\C_{t+1}\supseteq\C_t\cup Z(\hat x_t)$。
+一般地只要求 $\C_t\subseteq\C_{t+1}\subseteq\Z(G)$，例如可以把其它读出中检测到的环一并加入；
+\item 保留到目前为止读到的代价最小的 Hamilton 路径（满足 $x_{t,r}\in\Pset$ 的读出）。
+\end{enumerate}
+记 $\Pset^\ast$ 为最优 Hamilton 路径的集合，$\tau$ 为第一次有某个读出满足 $x_{t,r}\in\Pset^\ast$ 的轮次 $t$（没有这样的轮次时 $\tau=\infty$）。
+\end{definition}
+
+从第 $\tau$ 轮起，保留的路径就是最优 Hamilton 路径。任何轮次保留的路径都是合法的 Hamilton 路径，其代价是 $E^\ast$ 的上界。
+
+记 $\pi_{t,r}$ 为给定此前全部读出与选择（「历史」）时第 $t$ 轮第 $r$ 次读出的条件分布。令
+\[
+\mathcal{G}_t=\arg\min H_t,\qquad
+\mathcal{O}_t=\{(x,y):x\in\Pset^\ast,\ H_t(x,y)=E^\ast\},\qquad
+\mathcal{B}_t=\{s:H_t(s)<E^\ast\},
+\]
+\[
+\mathcal{L}^{<}=\{x\in\F\setminus\Pset:\ c(x)<E^\ast\}\subseteq\mathcal{L},\qquad
+\Z_{\mathcal{L}^{<}}=\{C\in\Z(G):\ \text{存在 }x\in\mathcal{L}^{<}\text{ 使 }C\subseteq S(x)\}.
+\]
+$\mathcal{O}_t$ 非空（最优路径配上取最小值的辅助变量）。
+
+\begin{lemma}[能量不超过 $E^\ast$ 的状态]\label{lem:below}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，$A>\Delta_0$，$\C\subseteq\Z(G)$ 任意（设计可以按推论 \ref{cor:mixed} 混合）。
+若 $H_{\C}(x,y)\le E^\ast$，则 $x\in\F$，$n_{\C}(x)=0$，并且恰有下列两种情形之一：
+(a) $x\in\Pset^\ast$ 且 $H_{\C}(x,y)=E^\ast$；(b) $x\in\mathcal{L}$，$x$ 所含的环都不在 $\C$ 中。
+若 $H_{\C}(x,y)<E^\ast$，则必为情形 (b) 且 $x\in\mathcal{L}^{<}$。
+反过来，$x\in\mathcal{L}^{<}$ 且 $n_{\C}(x)=0$ 时 $\min_yH_{\C}(x,y)=c(x)<E^\ast$。
+\end{lemma}
+
+\begin{proof}
+引理 \ref{lem:coef} 的证明给出：$x\notin\F$ 时 $H_{\C}(x,y)>U\ge E^\ast$。所以 $x\in\F$，于是
+$H_{\C}(x,y)\ge\Hhat_{\C}(x)=c(x)+A\,n_{\C}(x)\ge m_{N-1}+A\,n_{\C}(x)$。若 $n_{\C}(x)\ge 1$，右边大于 $m_{N-1}+\Delta_0=E^\ast$，矛盾。
+故 $n_{\C}(x)=0$，$c(x)\le H_{\C}(x,y)\le E^\ast$。若 $x\in\Pset$，则 $c(x)\ge E^\ast$，只能 $c(x)=H_{\C}(x,y)=E^\ast$，即 (a)。
+若 $x\in\F\setminus\Pset$，则 $x\in\mathcal{L}$，而 $n_{\C}(x)=0$ 说明它的环都不在 $\C$ 中，即 (b)。
+$H_{\C}(x,y)<E^\ast$ 时 (a) 不可能，且 $c(x)<E^\ast$。最后一句来自推论 \ref{cor:mixed}(i)。
+\end{proof}
+
+\begin{assumption}[(A) 基态概率有下界]\label{as:A}
+存在 $p\in(0,1]$，使得对所有 $t$、$r$ 和所有历史，$\pi_{t,r}(\mathcal{G}_t)\ge p$。
+\end{assumption}
+
+\begin{assumption}[(C) 能量单调]\label{as:C}
+对所有 $t$、$r$ 和所有历史：
+(C1) 若 $H_t(s)<H_t(s')$，则 $\pi_{t,r}(s)\ge\pi_{t,r}(s')$；
+(C2) 存在与 $t$、$r$、历史无关的 $p^\ast\in(0,1]$ 和某个 $s^\ast_t\in\mathcal{O}_t$，使 $\pi_{t,r}(s^\ast_t)\ge p^\ast$。
+\end{assumption}
+
+(C1) 说的是能量较低的状态被返回的概率不小于能量较高的状态；对能量相同的状态不作要求。
+(C2) 中的 $p^\ast$ 是求解器返回某一个指定的最优状态的概率的下界。
+
+\begin{theorem}[假设 (A) 下的期望轮数]\label{thm:A}
+设假设 \ref{as:graph}、\ref{as:coef}、\ref{as:A} 成立，$A>\Delta_0$。令 $D=\min\{|\mathcal{L}|,|\Z_{\mathcal{L}}|,2^{\mu}-1\}$，$\varrho=1-(1-p)^R$。则
+\[
+\mathbb{E}[\tau]\le\frac{D+1}{\varrho}=\frac{D+1}{1-(1-p)^R}\le\frac{D+1}{p},\qquad
+\Pr(\tau>T)\le\Pr\bigl(\mathrm{Bin}(T,\varrho)\le D\bigr)\quad(T\ge 1).
+\]
+特别地 $\tau<\infty$ 以概率 $1$ 成立。
+\end{theorem}
+
+\begin{proof}
+称第 $t$ 轮为\emph{好轮}，如果至少有一次读出属于 $\mathcal{G}_t$。逐次读出取条件概率，给定第 $t$ 轮开始前的历史，好轮的条件概率不小于 $\varrho$。
+
+在好轮中 $\hat s_t$ 的能量等于 $\min H_t$，故 $\hat s_t\in\mathcal{G}_t$。由定理 \ref{thm:main}(a)，$\min H_t\le E^\ast$，对 $\hat s_t$ 用引理 \ref{lem:below}：
+情形 (a) 时 $\hat x_t\in\Pset^\ast$，于是 $\tau\le t$；情形 (b) 时称这一轮为\emph{消去轮}：$\hat x_t\in\mathcal{L}$，它的环都不在 $\C_t$ 中，并在这一轮被加入 $\C_{t+1}$。
+对 $s>t$ 有 $n_{\C_s}(\hat x_t)\ge 1$，由引理 \ref{lem:below}，$H_s(\hat x_t,y)>E^\ast$ 对所有 $y$ 成立，所以 $\hat x_t$ 不会再是以后的消去轮中的 $\hat x_s$。
+因此各消去轮的 $\hat x_t$ 是 $\mathcal{L}$ 中互不相同的元素，且每个消去轮至少把一个尚未登记的 $\Z_{\mathcal{L}}$ 中的环加入，
+再由命题 \ref{prop:rounds} 证明中的 $|\Z_{\mathcal{L}}|\le 2^\mu-1$，消去轮至多 $D$ 个。
+
+于是前 $D+1$ 个好轮中至少有一个不是消去轮，在那一轮 $\tau\le t$。设 $T_j$ 是第 $j$ 个好轮的轮次，则 $\tau\le T_{D+1}$。
+给定历史，相邻两个好轮的间隔大于 $n$ 的条件概率不超过 $(1-\varrho)^n$，所以间隔的条件期望不超过 $\sum_{n\ge0}(1-\varrho)^n=1/\varrho$，
+$\mathbb{E}[T_{D+1}]\le(D+1)/\varrho$。同样的比较给出：前 $T$ 轮中好轮的个数随机地不小于 $\mathrm{Bin}(T,\varrho)$，而 $\tau>T$ 蕴含前 $T$ 轮中好轮不超过 $D$ 个。
+\end{proof}
+
+\begin{theorem}[假设 (C) 下的期望轮数]\label{thm:C}
+设假设 \ref{as:graph}、\ref{as:coef}、\ref{as:C} 成立，$A>\Delta_0$。令 $D^{<}=\min\{|\mathcal{L}^{<}|,|\Z_{\mathcal{L}^{<}}|,2^{\mu}-1\}\le D$。
+\begin{enumerate}
+\item[(a)] 只要 $\mathcal{B}_t\ne\emptyset$（即最优路径还不是 $H_t$ 的基态），每次读出都满足
+$\pi_{t,r}(\mathcal{B}_t)\ge|\mathcal{B}_t|\,\pi_{t,r}(s^\ast_t)\ge p^\ast$；
+而属于 $\mathcal{B}_t$ 的读出 $(x,y)$ 满足 $x\in\mathcal{L}^{<}$，它所含的环都尚未登记。
+也就是说：读到「能给出新环的状态」的概率不小于读到指定最优状态的概率。
+\item[(b)] $\displaystyle\mathbb{E}[\tau]\le\frac{D^{<}+1}{1-(1-p^\ast)^R}\le\frac{D^{<}+1}{p^\ast}$，且
+$\Pr(\tau>T)\le\Pr\bigl(\mathrm{Bin}(T,1-(1-p^\ast)^R)\le D^{<}\bigr)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) 对 $b\in\mathcal{B}_t$ 有 $H_t(b)<E^\ast=H_t(s^\ast_t)$，由 (C1)，$\pi_{t,r}(b)\ge\pi_{t,r}(s^\ast_t)\ge p^\ast$，对 $b$ 求和。后半句是引理 \ref{lem:below}。
+
+(b) 称第 $t$ 轮为好轮，如果某次读出属于 $\mathcal{B}_t$，或者某次读出满足 $x_{t,r}\in\Pset^\ast$。
+$\mathcal{B}_t\ne\emptyset$ 时由 (a)，每次读出落入 $\mathcal{B}_t$ 的条件概率不小于 $p^\ast$；
+$\mathcal{B}_t=\emptyset$ 时每次读出满足 $x_{t,r}\in\Pset^\ast$ 的条件概率不小于 $\pi_{t,r}(s^\ast_t)\ge p^\ast$。
+所以好轮的条件概率不小于 $1-(1-p^\ast)^R$。
+在好轮中，若没有读出属于 $\Pset^\ast$，则某次读出属于 $\mathcal{B}_t$，于是 $\hat s_t$ 的能量小于 $E^\ast$，$\hat s_t\in\mathcal{B}_t$，
+由引理 \ref{lem:below}，$\hat x_t\in\mathcal{L}^{<}$ 且它的环都不在 $\C_t$ 中，这一轮是消去轮。
+与定理 \ref{thm:A} 的证明相同，消去轮的 $\hat x_t$ 是 $\mathcal{L}^{<}$ 中互不相同的元素，每轮至少新登记一个 $\Z_{\mathcal{L}^{<}}$ 中的环，所以消去轮至多 $D^{<}$ 个，
+前 $D^{<}+1$ 个好轮中至少有一轮读到了 $\Pset^\ast$。其余与定理 \ref{thm:A} 的证明相同。
+\end{proof}
+
+\begin{proposition}[以概率 $1$ 读到最优路径]\label{prop:as}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，$A>\Delta_0$，每个环用哪种设计由一个固定的规则决定。
+\begin{enumerate}
+\item[(a)] 若求解器的输出分布只依赖当前的哈密顿量，并且对每个哈密顿量以正概率返回基态，则假设 \ref{as:A} 成立，从而 $\tau<\infty$ 以概率 $1$ 成立且 $\mathbb{E}[\tau]<\infty$。
+\item[(b)] (C1) 单独就推出假设 \ref{as:A}，其中 $p=2^{-n_{\max}}$，$n_{\max}$ 是迭代中可能出现的最大变量数。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) 可能出现的哈密顿量由 $\C_t\subseteq\Z(G)$ 决定，只有有限多个；取这有限多个正概率的最小值为 $p$。
+(b) 设 $H_t$ 有 $n$ 个变量。取 $\pi_{t,r}$ 最大的一个状态 $s_0$，则 $\pi_{t,r}(s_0)\ge 2^{-n}$。若 $s_0\notin\mathcal{G}_t$，
+任取 $g\in\mathcal{G}_t$，由 (C1)，$\pi_{t,r}(g)\ge\pi_{t,r}(s_0)$。两种情况下都有 $\pi_{t,r}(\mathcal{G}_t)\ge 2^{-n}\ge 2^{-n_{\max}}$。
+\end{proof}
+
+\begin{remark}[这些结论说了什么，没说什么]\label{rem:solver}
+(1) 精确求解器是 $p=1$ 的情形，此时定理 \ref{thm:A} 给出 $\tau\le D+1$，与命题 \ref{prop:rounds} 一致。
+(2) 两个定理把轮数分成两个因子：$D$ 或 $D^{<}$ 只由实例决定（有多少带环状态不比最优路径贵），$p$ 或 $p^\ast$ 只由求解器决定。
+环惩罚的设计只影响前者；$p$ 可以随变量数指数地小，本文对它的大小不作任何断言。
+(3) 假设 (C) 不要求求解器以多大概率返回基态，只要求它返回最优状态的概率有下界 $p^\ast$、并且不偏向能量更高的状态。
+任何只依赖能量且随能量不增的输出分布都满足 (C1)。本文不断言 SQA 的输出满足 (C1) 或 (A)。
+(4) 采样版算法不知道 $\tau$ 是否已经到达：没有精确求解就没有最优性的证书。
+(5) 第 3 步允许加入任意检测到的有向环，这不会破坏任何结论（定理 \ref{thm:main}(a) 对任意 $\C$ 成立），但会增加变量数，从而可能影响 $p$。
+\end{remark}
+
 \section{不能放宽的三处}
 
 \begin{example}[四个顶点的例子]\label{ex:four}
@@ -421,14 +725,16 @@ $c(x)+A\sum_{C\in\C}|C\cap S(x)|$。只要某条 Hamilton 路径与某个被惩�
 \section{本证明没有回答的问题}\label{sec:limits}
 
 \begin{enumerate}
-\item \textbf{需要多少个环。}定理 \ref{thm:term} 只给出轮数上界 $|\Z(G)|+1$，而 $|\Z(G)|$ 可以随 $N$ 指数增长。
-本文没有证明任何多项式上界。顺序变量型 QUBO 用多项式个辅助变量给出静态保证，这一点本方法在最坏情况下做不到；
+\item \textbf{需要多少个环。}最坏情况下轮数是指数的，稀疏图上也是如此（定理 \ref{thm:sparse}），所以不存在只依赖 $N$ 的多项式上界；
+$\mu=O(\log N)$ 时有多项式上界，一般情形由 $|\mathcal{L}|$ 控制（命题 \ref{prop:rounds}）。
+没有回答的是：实际的重叠图上 $|\mathcal{L}|$ 一般有多大；换成别的约束形式（例如按顶点集的子回路约束）最坏情况是否更好。
+顺序变量型 QUBO 用多项式个辅助变量给出静态保证，这一点本方法在最坏情况下做不到；
 「同等的保证」是对迭代终止时的哈密顿量（或 $\C=\Z(G)$）而言的。
-\item \textbf{求解器。}定理 \ref{thm:main}(b) 和定理 \ref{thm:term} 都假定每轮得到的是\emph{全局最小点}。
-对启发式求解器（SQA、SA、Tabu 等），仍然成立的只有定理 \ref{thm:main}(a)：
-无论环取自什么样本，加入后最优 Hamilton 路径的能量不变，$\min H_{\C}\le E^\ast$；
+\item \textbf{求解器。}定理 \ref{thm:main}(b) 和定理 \ref{thm:term} 假定每轮得到的是\emph{全局最小点}。
+第 \ref{sec:solver} 节把结论推广到不精确的求解器，但假设 \ref{as:A}、\ref{as:C} 是对求解器的假设：
+本文没有证明 SQA、SA、Tabu 或任何具体求解器满足它们，也没有给出 $p$、$p^\ast$ 的大小。
+不作任何假设时仍然成立的只有定理 \ref{thm:main}(a)：无论环取自什么样本，加入后最优 Hamilton 路径的能量不变，$\min H_{\C}\le E^\ast$；
 样本中任何落在 $\F$ 内且无环的状态都是合法的 Hamilton 路径，其代价是 $E^\ast$ 的上界。
-求解器以多大概率找到基态，不在本文范围内。
 \item \textbf{基态的唯一性。}累积迭代终止时 $\min H_{\C_t}=E^\ast$，但若恰有带环状态的能量也等于 $E^\ast$（$\gamma_{\C_t}=0$），
 它同样是基态。命题 \ref{prop:gap} 给出了排除这种情形的充要条件 $\gamma_{\C}>0$。
 \item \textbf{系数条件。}(K1)、(K2) 与 $A>\Delta_0$ 都是充分条件。命题 \ref{prop:tight} 说明 $A>\Delta_0$ 在最坏情况下不能降低，
@@ -461,6 +767,10 @@ $\Delta_0$ & $0.0144$ \\
 $m_{142}$ & $62.1721$ \\
 $m_{144}$、$m_{145}$ & $+\infty$（不存在这样的选法）\\
 累积迭代终止时的环数（$A=0.3$、$1$、硬约束） & $1$（一个 3 边环）\\
+$|\F|$，其中 Hamilton 路径 & $3456$，$192$ \\
+可行状态中出现的有向环个数 & $186$ \\
+$|\mathcal{L}|=|\mathcal{L}^{<}|$（代价不高于最优路径的带环状态） & $1$ \\
+$\mu=|E|-N+1$ & $118$ \\
 排除能量不超过第 2 名路径（高出 $0.2909$）的全部带环状态所需的环数（硬约束） & $2$（3 边、2 边各一个）\\
 \bottomrule
 \end{tabular}
@@ -472,6 +782,8 @@ $\Adeg=288>63.31$；$j=1$ 时 $32+62.17=94.17>63.31$；$j=-1,-2$ 时 $m=+\infty$
 \item 只加入第 $0$ 轮检测到的那个 3 边环后，基态就是最优 Hamilton 路径，此时 $\gamma_{\C}=0.0149$（$A\ge 0.03$ 时；能量最低的带环状态含一个 2 边环）。
 再把这个 2 边环也作为硬约束加入后，能量不超过第 2 名路径的状态只剩最优路径和第 2 名路径。
 三种设计此时的总变量数分别为 $264$（スラック）、$266$（断边选择）、$262$（积）。
+\item $|\mathcal{L}|=1$，所以命题 \ref{prop:rounds} 给出不终止的轮数至多为 $1$，与实际的 $2$ 轮终止一致；
+定理 \ref{thm:A}、\ref{thm:C} 中 $D=D^{<}=1$，期望轮数的上界是 $2/(1-(1-p)^R)$，这个实例上的困难全部在求解器的 $p$ 上。
 \item 线性惩罚在同样的精确求解下：$A=0.1$ 或 $0.3$ 且每轮替换时，在两个带环状态之间循环；
 $A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停在第 3 名路径（权重 1,336,620）。
 \end{itemize}
@@ -479,7 +791,10 @@ $A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停�
 \begin{itemize}
 \item \texttt{run\_exact.py}：本节的表和上面后两条；
 \item \texttt{run\_proof\_checks.py}：$m_k$ 与 (K2) 的核对，以及例 \ref{ex:four} 的穷举；
-\item \texttt{results/}：以上两个脚本写出的结果文件。
+\item \texttt{run\_round\_bounds.py}：图族 $G(k,m)$ 上的轮数（$k=3,\dots,7$，都恰为 $2^k+1$）、本节的 $|\F|$ 与 $|\mathcal{L}|$、
+以及例 \ref{ex:four} 上两种求解器假设的模拟（平均轮数都在定理 \ref{thm:A}、\ref{thm:C} 的上界之内）；
+\item \texttt{run\_shared\_aux\_check.py}：注 \ref{rem:shared-break} 的例子的穷举，以及 complex144 上各设计的辅助变量数；
+\item \texttt{results/}：以上脚本写出的结果文件。
 \end{itemize}
 
 \begin{thebibliography}{9}

@@ -1,0 +1,403 @@
+{
+ "sparse_family": [
+  {
+   "k": 3,
+   "m": 1,
+   "layer_costs": "zero",
+   "N": 7,
+   "E": 13,
+   "feasible_states": 16,
+   "cycles_in_feasible_states": 12,
+   "expected_rounds_2^k+1": 9,
+   "rounds_3_tie_seeds": [
+    9,
+    9,
+    9
+   ],
+   "registered_cycles_at_end": [
+    12,
+    12,
+    12
+   ],
+   "3*2^(k-1)": 12,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 3,
+   "m": 1,
+   "layer_costs": "random",
+   "N": 7,
+   "E": 13,
+   "feasible_states": 16,
+   "cycles_in_feasible_states": 12,
+   "expected_rounds_2^k+1": 9,
+   "rounds_3_tie_seeds": [
+    9,
+    9,
+    9
+   ],
+   "registered_cycles_at_end": [
+    12,
+    12,
+    12
+   ],
+   "3*2^(k-1)": 12,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 4,
+   "m": 1,
+   "layer_costs": "zero",
+   "N": 9,
+   "E": 17,
+   "feasible_states": 32,
+   "cycles_in_feasible_states": 24,
+   "expected_rounds_2^k+1": 17,
+   "rounds_3_tie_seeds": [
+    17,
+    17,
+    17
+   ],
+   "registered_cycles_at_end": [
+    24,
+    24,
+    24
+   ],
+   "3*2^(k-1)": 24,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 4,
+   "m": 1,
+   "layer_costs": "random",
+   "N": 9,
+   "E": 17,
+   "feasible_states": 32,
+   "cycles_in_feasible_states": 24,
+   "expected_rounds_2^k+1": 17,
+   "rounds_3_tie_seeds": [
+    17,
+    17,
+    17
+   ],
+   "registered_cycles_at_end": [
+    24,
+    24,
+    24
+   ],
+   "3*2^(k-1)": 24,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 5,
+   "m": 1,
+   "layer_costs": "zero",
+   "N": 11,
+   "E": 21,
+   "feasible_states": 64,
+   "cycles_in_feasible_states": 48,
+   "expected_rounds_2^k+1": 33,
+   "rounds_3_tie_seeds": [
+    33,
+    33,
+    33
+   ],
+   "registered_cycles_at_end": [
+    48,
+    48,
+    48
+   ],
+   "3*2^(k-1)": 48,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 5,
+   "m": 1,
+   "layer_costs": "random",
+   "N": 11,
+   "E": 21,
+   "feasible_states": 64,
+   "cycles_in_feasible_states": 48,
+   "expected_rounds_2^k+1": 33,
+   "rounds_3_tie_seeds": [
+    33,
+    33,
+    33
+   ],
+   "registered_cycles_at_end": [
+    48,
+    48,
+    48
+   ],
+   "3*2^(k-1)": 48,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 6,
+   "m": 1,
+   "layer_costs": "zero",
+   "N": 13,
+   "E": 25,
+   "feasible_states": 128,
+   "cycles_in_feasible_states": 96,
+   "expected_rounds_2^k+1": 65,
+   "rounds_3_tie_seeds": [
+    65,
+    65,
+    65
+   ],
+   "registered_cycles_at_end": [
+    96,
+    96,
+    96
+   ],
+   "3*2^(k-1)": 96,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 6,
+   "m": 1,
+   "layer_costs": "random",
+   "N": 13,
+   "E": 25,
+   "feasible_states": 128,
+   "cycles_in_feasible_states": 96,
+   "expected_rounds_2^k+1": 65,
+   "rounds_3_tie_seeds": [
+    65,
+    65,
+    65
+   ],
+   "registered_cycles_at_end": [
+    96,
+    96,
+    96
+   ],
+   "3*2^(k-1)": 96,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 7,
+   "m": 1,
+   "layer_costs": "zero",
+   "N": 15,
+   "E": 29,
+   "feasible_states": 256,
+   "cycles_in_feasible_states": 192,
+   "expected_rounds_2^k+1": 129,
+   "rounds_3_tie_seeds": [
+    129,
+    129,
+    129
+   ],
+   "registered_cycles_at_end": [
+    192,
+    192,
+    192
+   ],
+   "3*2^(k-1)": 192,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 7,
+   "m": 1,
+   "layer_costs": "random",
+   "N": 15,
+   "E": 29,
+   "feasible_states": 256,
+   "cycles_in_feasible_states": 192,
+   "expected_rounds_2^k+1": 129,
+   "rounds_3_tie_seeds": [
+    129,
+    129,
+    129
+   ],
+   "registered_cycles_at_end": [
+    192,
+    192,
+    192
+   ],
+   "3*2^(k-1)": 192,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 3,
+   "m": 5,
+   "layer_costs": "zero",
+   "N": 11,
+   "E": 17,
+   "feasible_states": 16,
+   "cycles_in_feasible_states": 12,
+   "expected_rounds_2^k+1": 9,
+   "rounds_3_tie_seeds": [
+    9,
+    9,
+    9
+   ],
+   "registered_cycles_at_end": [
+    12,
+    12,
+    12
+   ],
+   "3*2^(k-1)": 12,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 3,
+   "m": 5,
+   "layer_costs": "random",
+   "N": 11,
+   "E": 17,
+   "feasible_states": 16,
+   "cycles_in_feasible_states": 12,
+   "expected_rounds_2^k+1": 9,
+   "rounds_3_tie_seeds": [
+    9,
+    9,
+    9
+   ],
+   "registered_cycles_at_end": [
+    12,
+    12,
+    12
+   ],
+   "3*2^(k-1)": 12,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 5,
+   "m": 10,
+   "layer_costs": "zero",
+   "N": 20,
+   "E": 30,
+   "feasible_states": 64,
+   "cycles_in_feasible_states": 48,
+   "expected_rounds_2^k+1": 33,
+   "rounds_3_tie_seeds": [
+    33,
+    33,
+    33
+   ],
+   "registered_cycles_at_end": [
+    48,
+    48,
+    48
+   ],
+   "3*2^(k-1)": 48,
+   "ends_on_optimal_path": true
+  },
+  {
+   "k": 5,
+   "m": 10,
+   "layer_costs": "random",
+   "N": 20,
+   "E": 30,
+   "feasible_states": 64,
+   "cycles_in_feasible_states": 48,
+   "expected_rounds_2^k+1": 33,
+   "rounds_3_tie_seeds": [
+    33,
+    33,
+    33
+   ],
+   "registered_cycles_at_end": [
+    48,
+    48,
+    48
+   ],
+   "3*2^(k-1)": 48,
+   "ends_on_optimal_path": true
+  }
+ ],
+ "complex144": {
+  "N": 144,
+  "E": 261,
+  "cyclomatic_number_mu": 118,
+  "feasible_states": 3456,
+  "hamilton_paths": 192,
+  "cycles_in_feasible_states": 186,
+  "E_opt": 63.309213269013156,
+  "cycle_states_strictly_below_E_opt": 1,
+  "cycle_states_not_above_E_opt": 1,
+  "their_cycles": 1,
+  "energies_of_those_states_minus_E_opt": [
+   -0.014412482877730781
+  ]
+ },
+ "four_vertex_inexact_solver": [
+  {
+   "condition": "A",
+   "p": 0.1,
+   "reads": 1,
+   "mean_first_round": 4.4076,
+   "bound": 30.000000000000007
+  },
+  {
+   "condition": "A",
+   "p": 0.1,
+   "reads": 4,
+   "mean_first_round": 1.7327,
+   "bound": 8.72346612387322
+  },
+  {
+   "condition": "A",
+   "p": 0.3,
+   "reads": 1,
+   "mean_first_round": 3.78235,
+   "bound": 9.999999999999998
+  },
+  {
+   "condition": "A",
+   "p": 0.3,
+   "reads": 4,
+   "mean_first_round": 1.882,
+   "bound": 3.9478878799842083
+  },
+  {
+   "condition": "A",
+   "p": 0.6,
+   "reads": 1,
+   "mean_first_round": 3.3164,
+   "bound": 5.0
+  },
+  {
+   "condition": "A",
+   "p": 0.6,
+   "reads": 4,
+   "mean_first_round": 2.2421,
+   "bound": 3.0788177339901477
+  },
+  {
+   "condition": "C",
+   "beta": 0.2,
+   "p_star": 0.10801741721030358,
+   "reads": 1,
+   "mean_first_round": 4.62775,
+   "bound": 27.77329876494988
+  },
+  {
+   "condition": "C",
+   "beta": 0.2,
+   "p_star": 0.10801741721030358,
+   "reads": 4,
+   "mean_first_round": 2.0598,
+   "bound": 8.175094303162025
+  },
+  {
+   "condition": "C",
+   "beta": 0.5,
+   "p_star": 0.03600811066476383,
+   "reads": 1,
+   "mean_first_round": 4.10995,
+   "bound": 83.31456287529369
+  },
+  {
+   "condition": "C",
+   "beta": 0.5,
+   "p_star": 0.03600811066476383,
+   "reads": 4,
+   "mean_first_round": 2.58615,
+   "bound": 21.988007998173483
+  }
+ ]
+}
