@@ -68,7 +68,7 @@ def add_linear(bqm, cycles, a):
 
 
 def add_product(bqm, cycles, a):
-    """Brief design (3): a * prod_{e in C} x_e, Rosenberg chain with M = 4a."""
+    """Product design: a * prod_{e in C} x_e, Rosenberg chain with M = 4a."""
     meta, m = [], 4.0 * a
     for ci, cyc in enumerate(cycles):
         if len(cyc) == 2:

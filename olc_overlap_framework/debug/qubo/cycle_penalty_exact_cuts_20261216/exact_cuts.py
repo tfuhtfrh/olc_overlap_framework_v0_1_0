@@ -137,7 +137,7 @@ def iterate(problem, model, a, update, max_rounds=200):
 
 
 def aux_counts(cycles):
-    """Auxiliary variables each design of the brief needs for a set of cycles."""
+    """Auxiliary variables each of the three designs needs for a set of cycles."""
     def slack_bits(u):  # bounded binary encoding of 0..u
         k, rem, p = 0, int(u), 1
         while rem > 0:

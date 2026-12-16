@@ -1,0 +1,175 @@
+{
+ "states": [
+  {
+   "edges": "abd",
+   "cost": 3,
+   "cycles": [
+    [
+     "a",
+     "d"
+    ]
+   ]
+  },
+  {
+   "edges": "bde",
+   "cost": 4,
+   "cycles": [
+    [
+     "b",
+     "e"
+    ]
+   ]
+  },
+  {
+   "edges": "abe",
+   "cost": 5,
+   "cycles": [
+    [
+     "b",
+     "e"
+    ]
+   ]
+  },
+  {
+   "edges": "ade",
+   "cost": 6,
+   "cycles": [
+    [
+     "a",
+     "d"
+    ]
+   ]
+  },
+  {
+   "edges": "age",
+   "cost": 8,
+   "cycles": []
+  }
+ ],
+ "runs": [
+  {
+   "update": "replace",
+   "A": 0.5,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "abd",
+    "abd",
+    "abd",
+    "abd",
+    "abd"
+   ]
+  },
+  {
+   "update": "replace",
+   "A": 2.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "bde",
+    "abd",
+    "bde"
+   ]
+  },
+  {
+   "update": "replace",
+   "A": 4.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "bde",
+    "abd",
+    "bde"
+   ]
+  },
+  {
+   "update": "replace",
+   "A": 6.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "bde",
+    "abd",
+    "bde"
+   ]
+  },
+  {
+   "update": "replace",
+   "A": 100.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "bde",
+    "abd",
+    "bde"
+   ]
+  },
+  {
+   "update": "accumulate",
+   "A": 0.5,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "abd",
+    "abd",
+    "abd",
+    "abd",
+    "abd"
+   ]
+  },
+  {
+   "update": "accumulate",
+   "A": 2.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "abd",
+    "abd",
+    "abd"
+   ]
+  },
+  {
+   "update": "accumulate",
+   "A": 4.0,
+   "reaches_hamilton_path": false,
+   "ground_states": [
+    "abd",
+    "bde",
+    "abd",
+    "abd",
+    "abd",
+    "abd"
+   ]
+  },
+  {
+   "update": "accumulate",
+   "A": 6.0,
+   "reaches_hamilton_path": true,
+   "ground_states": [
+    "abd",
+    "bde",
+    "age"
+   ]
+  },
+  {
+   "update": "accumulate",
+   "A": 100.0,
+   "reaches_hamilton_path": true,
+   "ground_states": [
+    "abd",
+    "bde",
+    "age"
+   ]
+  }
+ ]
+}

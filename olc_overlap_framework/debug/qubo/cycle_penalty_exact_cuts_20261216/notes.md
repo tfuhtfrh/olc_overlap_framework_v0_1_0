@@ -29,6 +29,25 @@
 4. 对应关系。这是 TSP 整数规划里按需添加子回路消除约束（DFJ 形式加割平面）的 QUBO 版；顺序变量型对应 MTZ 形式。
 5. 限制。保证的是停下来之后的哈密顿量；最坏情况下需要的环数没有多项式上界。每轮替换惩罚时 (c) 不成立。
 
+## 完整的证明（独立文档）
+
+`proof/cycle_penalty_proof.tex` 和编译好的 `proof/cycle_penalty_proof.pdf`（9 页，中文；`xelatex` 编译两遍，需要 ctex 和 fandol 字体）。
+它把上面的路线写成带完整证明的引理和定理，穷举改成了对任意环长成立的代数证明。和上面的路线相比多出来的内容：
+
+- 约束系数的充分条件。(K1) min{A_count, A_degree} > U，或 (K2) A_degree > U 且对每个 j ≠ 0 有 A_count·j² + m_{N−1−j} > U。
+  U 是 E* 的任意上界，m_k 是恰好选 k 条边且满足度约束时的最小代价（二部图最小代价匹配）。
+- A 的阈值写成 A > Δ0 = E* − m_{N−1}，m_{N−1} 就是第 0 轮的基态能量。
+- 静态版本：把全部有向环都加入后，基态恰好是全体最优 Hamilton path。
+- 三处不能放宽：线性罚则下界不成立；每轮替换时可以永不终止；A > Δ0 不能降低。后两处用一个 4 顶点 5 条边的例子证明。
+- 证明没有回答的问题单列一节（环数没有多项式上界、要求每轮拿到真正的基态、基态唯一性、系数条件只是充分条件、只处理经过全部顶点的路径）。
+
+配套的数值核对 `run_proof_checks.py`（约 1 秒）：
+
+- `results/coefficient_condition_complex144.json`：complex144 上 m_141 = 61.2517，m_142 = 62.1721，m_143 = 63.2948，m_144 和 m_145 不存在。
+  A_count = 32、A_degree = 288 不满足 (K1)，满足 (K2)。
+- `results/four_vertex_example.json`：4 顶点例子的穷举。5 个可行状态，E* = 8，Δ0 = 5。
+  替换更新在 A = 0.5、2、4、6、100 下都得不到路径；累积更新在 A = 0.5、2、4 下失败，在 A = 6、100 下得到路径。
+
 ## complex144 上的精确验证
 
 内层求解换成整数规划（HiGHS），每轮得到 H_A = 0 上的真正基态。结果在 `results/exact_iteration_complex144.json`。
@@ -78,6 +97,7 @@
 ```
 python run_exact.py      # 约 1 秒，写 results/ 下三个 json
 python run_samplers.py   # 约 5 分钟；--smoke 只跑 1 个种子且不写文件
+python run_proof_checks.py  # 约 1 秒，写 results/ 下两个 json
 ```
 
 ## 未做

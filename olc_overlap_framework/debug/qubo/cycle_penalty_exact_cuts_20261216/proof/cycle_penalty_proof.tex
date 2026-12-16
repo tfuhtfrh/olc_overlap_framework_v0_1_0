@@ -1,0 +1,494 @@
+% Compile with: xelatex cycle_penalty_proof.tex (twice)
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\newtheorem{example}{例}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+\renewcommand{\proofname}{证明}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Z}{\mathcal{Z}}
+\newcommand{\Hhat}{\widehat{H}}
+\newcommand{\Acnt}{A_{\mathrm{cnt}}}
+\newcommand{\Adeg}{A_{\mathrm{deg}}}
+
+\title{按需添加精确环惩罚的边变量 QUBO：\\基态为最优 Hamilton 路径的证明}
+\author{}
+\date{2026 年 12 月 16 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+考虑有向图上带权 Hamilton 路径问题的边变量 QUBO：基础哈密顿量只约束选中边数和各顶点的入度、出度，
+环由经典计算检测，再以惩罚项加入哈密顿量。本文证明：如果环惩罚只在整个环被选中时才起作用
+（スラック型、断边选择型、积的二次化三种设计都满足），惩罚逐轮累积，且惩罚系数 $A$ 大于一个可计算的阈值，
+那么 (i) 任何一轮的基态只要不含环，就是最优 Hamilton 路径；(ii) 迭代在有限轮内必然到达这样的一轮；
+(iii) 把图中全部有向环都加入后得到的静态哈密顿量，其基态恰好是全体最优 Hamilton 路径。
+同时给出三处不能放宽的地方：对环上每条边加线性惩罚时结论 (i) 不成立；每轮替换惩罚时迭代可以永不终止；
+阈值 $A>\Delta_0$ 不能再降低。最后列出本证明没有回答的问题。
+\end{abstract}
+
+\section{设定与记号}
+
+\begin{assumption}[图与代价]\label{as:graph}
+$G=(V,E)$ 是有向图，$N=|V|\ge 2$，没有自环，也没有重复的有向边（方向相反的一对边 $u\to v$、$v\to u$ 允许同时存在）。
+每条边 $e\in E$ 有代价 $c_e\ge 0$。$G$ 至少有一条 Hamilton 路径，即恰好经过每个顶点一次的有向路径。
+\end{assumption}
+
+对 $x\in\{0,1\}^E$，记选中的边集为 $S(x)=\{e\in E: x_e=1\}$，
+顶点 $v$ 在 $S(x)$ 中的出度、入度为 $d^+_x(v)$、$d^-_x(v)$，总代价为 $c(x)=\sum_{e\in E}c_e x_e$。
+
+\begin{definition}[基础哈密顿量]
+取系数 $\Acnt>0$、$\Adeg>0$，令
+\begin{align}
+H_A(x) &= \Acnt\Bigl(\sum_{e\in E}x_e-(N-1)\Bigr)^2
+ +\Adeg\sum_{v\in V}\Bigl[\binom{d^-_x(v)}{2}+\binom{d^+_x(v)}{2}\Bigr], \label{eq:HA}\\
+H_0(x) &= H_A(x)+c(x). \label{eq:H0}
+\end{align}
+\end{definition}
+
+式 \eqref{eq:HA} 的第二项就是「同一顶点的两条入边（或两条出边）同时被选时各罚 $\Adeg$」的二次项之和，
+所以 $H_0$ 是 $|E|$ 个二值变量的二次函数。代价项的系数取为 $1$ 不失一般性。
+
+\begin{definition}[可行集、Hamilton 路径、最优值]
+\begin{align*}
+\F &= \{x: H_A(x)=0\}=\{x: |S(x)|=N-1,\ d^+_x(v)\le 1,\ d^-_x(v)\le 1\ \ \forall v\},\\
+\Pset &= \{x: S(x)\text{ 是某条 Hamilton 路径的边集}\}\subseteq\F,\qquad
+E^\ast=\min_{x\in\Pset}c(x).
+\end{align*}
+对整数 $k$，记 $m_k$ 为「恰好选 $k$ 条边、且所有入度出度都不超过 $1$」的 $x$ 中 $c(x)$ 的最小值（不存在这样的 $x$ 时记 $m_k=+\infty$）。
+特别地 $m_{N-1}=\min_{x\in\F}c(x)$。定义
+\begin{equation}\label{eq:delta0}
+\Delta_0=E^\ast-m_{N-1}\ \ge 0 .
+\end{equation}
+\end{definition}
+
+$\Delta_0$ 是「去掉无环要求」带来的代价下降量。$m_k$ 是二部图上的最小代价 $k$ 匹配，可在多项式时间内算出。
+
+\begin{definition}[有向环]
+\emph{有向环}指 $G$ 中一条有向简单闭路的边集 $C\subseteq E$，长度 $L=|C|\ge 2$。
+全体有向环的集合记为 $\Z(G)$。对有向环 $C$，令 $\chi_C(x)=\prod_{e\in C}x_e\in\{0,1\}$，
+即 $\chi_C(x)=1$ 当且仅当 $C\subseteq S(x)$。对一组有向环 $\C\subseteq\Z(G)$，令 $n_{\C}(x)=\sum_{C\in\C}\chi_C(x)$。
+\end{definition}
+
+\section{结构引理}
+
+\begin{lemma}[可行状态是一条路径加若干个环]\label{lem:structure}
+设 $x\in\F$。则存在唯一的入度为 $0$ 的顶点 $s$ 和唯一的出度为 $0$ 的顶点 $t$，并且 $S(x)$ 是下列边集的不交并：
+一条从 $s$ 到 $t$ 的有向路径 $P$（$s=t$ 时 $P$ 只有一个顶点、没有边），以及 $r\ge 0$ 个有向环 $C_1,\dots,C_r$；
+这些环两两没有公共顶点，也与 $P$ 没有公共顶点。$S(x)$ 所包含的有向环恰好是 $C_1,\dots,C_r$。特别地
+\[
+x\in\Pset\iff r=0\iff S(x)\text{ 不包含任何有向环}.
+\]
+\end{lemma}
+
+\begin{proof}
+因为 $\sum_v d^+_x(v)=|S(x)|=N-1$ 且每个 $d^+_x(v)\in\{0,1\}$，恰有一个顶点 $t$ 出度为 $0$；同理恰有一个顶点 $s$ 入度为 $0$。
+对 $v\ne t$，记 $\sigma(v)$ 为 $v$ 的唯一一条选中出边的终点。由于入度不超过 $1$，$\sigma:V\setminus\{t\}\to V\setminus\{s\}$ 是单射。
+
+\emph{路径。}令 $v_0=s$，只要 $v_i\ne t$ 就令 $v_{i+1}=\sigma(v_i)$。这些顶点互不相同：
+否则取最小的 $i$ 使得存在 $j>i$ 满足 $v_i=v_j$。若 $i\ge 1$，则 $\sigma(v_{i-1})=\sigma(v_{j-1})$，由单射性 $v_{i-1}=v_{j-1}$，与 $i$ 的最小性矛盾；
+若 $i=0$，则 $s=\sigma(v_{j-1})$，与 $s$ 入度为 $0$ 矛盾。顶点有限，所以序列必在某个 $v_\ell=t$ 处结束，得到有向路径 $P=(v_0,\dots,v_\ell)$。
+
+\emph{环。}令 $R=V\setminus\{v_0,\dots,v_\ell\}$。对 $v\in R$ 有 $v\ne t$，故 $\sigma(v)$ 有定义；$\sigma(v)\ne s$；
+若 $\sigma(v)=v_i$（$i\ge 1$），则 $\sigma(v)=\sigma(v_{i-1})$，由单射性 $v=v_{i-1}\notin R$，矛盾。
+所以 $\sigma$ 把 $R$ 单射地映入 $R$，从而是有限集 $R$ 上的置换。它的每个轨道 $\{v,\sigma(v),\dots,\sigma^{L-1}(v)\}$（$\sigma^L(v)=v$）
+给出一个由选中边组成的有向环；因为没有自环，$L\ge 2$。不同轨道没有公共顶点，也都不含 $P$ 的顶点。
+每条选中边都形如 $(v,\sigma(v))$，$v\ne t$：$v\in P$ 时它属于 $P$，$v\in R$ 时它属于 $v$ 所在轨道的环。这就得到所述的不交并分解。
+
+\emph{没有别的环。}设有向环 $Z\subseteq S(x)$。$Z$ 上每个顶点 $w$ 都有选中的出边，且 $\sigma(w)$ 仍在 $Z$ 上。
+若某个 $v_i$ 在 $Z$ 上，则 $v_{i+1},\dots,v_\ell=t$ 都在 $Z$ 上，但 $t$ 没有出边，矛盾。故 $Z$ 的顶点都在 $R$ 中，$Z$ 就是其中任一顶点的轨道所给出的环。
+
+\emph{等价性。}$r=0$ 等价于 $R=\emptyset$，即 $P$ 经过全部 $N$ 个顶点，也就是 $x\in\Pset$。
+\end{proof}
+
+\begin{remark}
+由引理 \ref{lem:structure}，对 $x\in\F$ 检测全部有向环只需沿 $\sigma$ 走一遍，时间为 $O(N)$。
+\end{remark}
+
+\section{约束系数的充分条件}
+
+下面的环惩罚都是非负的，所以带惩罚的哈密顿量处处不小于 $H_A(x)+c(x)$。
+要保证基态落在 $\F$ 中，只需 $H_A$ 的系数足够大。
+
+\begin{lemma}[基态满足边数与度约束]\label{lem:coef}
+设 $H(x,y)=H_0(x)+Q(x,y)$，其中 $Q\ge 0$，并且对每个 $x\in\Pset$ 有 $\min_y Q(x,y)=0$。
+设 $U$ 是任意满足 $U\ge E^\ast$ 的数（例如某条已知 Hamilton 路径的代价，或 $(N-1)\max_e c_e$）。
+如果下面两个条件之一成立，则 $H$ 的每个全局最小点 $(x,y)$ 都满足 $x\in\F$：
+\begin{itemize}
+\item[(K1)] $\min\{\Acnt,\Adeg\}>U$；
+\item[(K2)] $\Adeg>U$，并且对每个非零整数 $j\le N-1$ 都有 $\Acnt\, j^2+m_{N-1-j}>U$。
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+取最优 Hamilton 路径 $x^\ast$，则 $\min H\le \min_y H(x^\ast,y)=c(x^\ast)=E^\ast\le U$。
+设 $x\notin\F$。若某个顶点的入度或出度不小于 $2$，则 $H_A(x)\ge\Adeg$；否则 $|S(x)|=N-1-j$，$j\ne 0$，$j\le N-1$，
+此时 $H_A(x)=\Acnt j^2$ 且 $c(x)\ge m_{N-1-j}$。于是在 (K1) 下 $H(x,y)\ge H_A(x)\ge\min\{\Acnt,\Adeg\}>U$；
+在 (K2) 下，有度冲突时 $H(x,y)\ge\Adeg>U$，没有度冲突时 $H(x,y)\ge\Acnt j^2+m_{N-1-j}>U$。
+两种情形都有 $H(x,y)>U\ge\min H$，所以 $x$ 不可能出现在全局最小点中。
+\end{proof}
+
+\begin{assumption}[约束系数]\label{as:coef}
+$\Acnt$、$\Adeg$ 满足引理 \ref{lem:coef} 的 (K1) 或 (K2)。
+\end{assumption}
+
+\begin{remark}
+(K1)、(K2) 都只是充分条件，而且与加入了哪些环、$A$ 取多大无关。
+(K2) 中只有满足 $\Acnt j^2\le U$ 的有限个 $j$ 需要检查，每个 $m_k$ 都可在多项式时间内算出。
+\end{remark}
+
+\section{三种环惩罚的精确性}
+
+本节固定一个长度为 $L\ge 2$ 的有向环 $C$ 和系数 $A>0$，记 $k=\sum_{e\in C}x_e\in\{0,1,\dots,L\}$。
+三种设计各自引入只属于 $C$ 的辅助二值变量，记作 $y_C$。
+
+\begin{definition}[三种设计]\label{def:gadgets}
+\begin{enumerate}
+\item \textbf{スラック型。}取正整数权 $w_1,\dots,w_q$ 和辅助变量 $u\in\{0,1\}^q$，令 $s(u)=\sum_i w_iu_i$，
+\begin{equation}\label{eq:slack}
+P^{\mathrm{sl}}_C(x,u)=A\bigl(k+s(u)-(L-1)\bigr)^2 .
+\end{equation}
+要求权满足\emph{覆盖条件}：$\{0,1,\dots,L-1\}\subseteq\{s(u):u\in\{0,1\}^q\}$。
+\item \textbf{断边选择型。}对每条 $e\in C$ 取辅助变量 $b_e\in\{0,1\}$，
+\begin{equation}\label{eq:break}
+P^{\mathrm{br}}_C(x,b)=A\Bigl(\sum_{e\in C}b_e-1\Bigr)^2+A\sum_{e\in C}b_ex_e .
+\end{equation}
+\item \textbf{积的二次化。}把 $C$ 的边任意排成 $e_1,\dots,e_L$，简记 $x_i=x_{e_i}$。$L=2$ 时不用辅助变量，
+$P^{\mathrm{pr}}_C(x)=A\,x_1x_2$。$L\ge 3$ 时取辅助变量 $z_2,\dots,z_{L-1}\in\{0,1\}$ 和系数 $M>0$，约定 $z_1:=x_1$，
+\begin{equation}\label{eq:prod}
+P^{\mathrm{pr}}_C(x,z)=M\sum_{i=2}^{L-1}\rho(z_{i-1},x_i;z_i)+A\,z_{L-1}x_L,\qquad
+\rho(a,b;z)=ab-2az-2bz+3z .
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+三者都是二值变量的二次函数，并且处处非负（\eqref{eq:slack}、\eqref{eq:break} 显然；\eqref{eq:prod} 见引理 \ref{lem:rosenberg}）。
+
+\begin{lemma}[スラック的编码]\label{lem:encoding}
+下列两种取权方式都满足覆盖条件：
+(i) 标准二进制 $w_i=2^{i-1}$（$i=1,\dots,q$），其中 $2^q\ge L$；
+(ii) 截断二进制：令 $r=\lfloor\log_2L\rfloor$，$\lambda=L-2^r$，取权 $1,2,\dots,2^{r-1}$，当 $\lambda>0$ 时再加一个权 $\lambda$。
+方式 (ii) 用 $\lceil\log_2L\rceil$ 个辅助变量，$s(u)$ 的取值集合恰为 $\{0,\dots,L-1\}$。
+\end{lemma}
+
+\begin{proof}
+(i) $s(u)$ 取遍 $\{0,\dots,2^q-1\}\supseteq\{0,\dots,L-1\}$。
+(ii) 前 $r$ 个权给出 $\{0,\dots,2^r-1\}$ 中的每个整数。设 $2^r\le\tau\le L-1$（此时必有 $\lambda>0$）。
+由 $\lambda\le 2^r-1$ 得 $\tau-\lambda\ge 1$，由 $\tau\le L-1$ 得 $\tau-\lambda\le 2^r-1$，
+所以 $\tau$ 等于 $\lambda$ 加上前 $r$ 个权的某个子集和。全部权之和为 $2^r-1+\lambda=L-1$，故取值不超过 $L-1$。
+\end{proof}
+
+\begin{lemma}[$\rho$ 的性质]\label{lem:rosenberg}
+对 $a,b,z\in\{0,1\}$：$z=ab$ 时 $\rho(a,b;z)=0$，$z\ne ab$ 时 $\rho(a,b;z)\ge 1$。
+\end{lemma}
+
+\begin{proof}
+$z=0$ 时 $\rho=ab$，它在 $ab=0$ 时为 $0$，在 $ab=1$ 时为 $1$。
+$z=1$ 时 $\rho=ab-2a-2b+3$：$(a,b)=(1,1)$ 给出 $0$，$(1,0)$ 和 $(0,1)$ 给出 $1$，$(0,0)$ 给出 $3$。
+\end{proof}
+
+\begin{lemma}[精确性]\label{lem:exact}
+对任意 $x\in\{0,1\}^E$，
+\[
+\min_u P^{\mathrm{sl}}_C(x,u)=\min_b P^{\mathrm{br}}_C(x,b)=A\,\chi_C(x),
+\]
+并且当 $M\ge A$ 时 $\min_z P^{\mathrm{pr}}_C(x,z)=A\,\chi_C(x)$。
+也就是说，对辅助变量取最小值之后，三种设计都是「$C$ 的边全部被选时罚 $A$，否则罚 $0$」。
+\end{lemma}
+
+\begin{proof}
+\emph{スラック型。}$s(u)$ 总是非负整数。若 $k\le L-1$，由覆盖条件可取 $u$ 使 $s(u)=L-1-k$，此时 $P^{\mathrm{sl}}_C=0$，而 $P^{\mathrm{sl}}_C\ge 0$，故最小值为 $0$。
+若 $k=L$，则 $P^{\mathrm{sl}}_C=A(1+s(u))^2\ge A$，在 $s(u)=0$（即 $u=0$）时取等号。
+
+\emph{断边选择型。}记 $\beta=\sum_{e\in C}b_e$。若 $k\le L-1$，取一条未选中的边 $e_0\in C$（$x_{e_0}=0$），令 $b_{e_0}=1$、其余 $b_e=0$，
+则 $P^{\mathrm{br}}_C=0$；又 $P^{\mathrm{br}}_C\ge 0$，故最小值为 $0$。
+若 $k=L$，则 $\sum_e b_ex_e=\beta$，$P^{\mathrm{br}}_C=A\bigl((\beta-1)^2+\beta\bigr)=A(\beta^2-\beta+1)$。
+对整数 $\beta\ge 0$ 有 $\beta^2-\beta=\beta(\beta-1)\ge 0$，故 $P^{\mathrm{br}}_C\ge A$，在 $\beta\in\{0,1\}$ 时取等号。
+
+\emph{积的二次化。}$L=2$ 时 $P^{\mathrm{pr}}_C=Ax_1x_2=A\chi_C(x)$。设 $L\ge 3$。由引理 \ref{lem:rosenberg}，$P^{\mathrm{pr}}_C\ge 0$。
+\emph{上界}：取 $z_i=x_1x_2\cdots x_i$（$i=2,\dots,L-1$），则 $z_i=z_{i-1}x_i$，所有 $\rho$ 项为 $0$，
+$P^{\mathrm{pr}}_C=A\,z_{L-1}x_L=A\prod_{i=1}^{L}x_i=A\chi_C(x)$。所以 $\min_zP^{\mathrm{pr}}_C\le A\chi_C(x)$，$\chi_C(x)=0$ 时最小值就是 $0$。
+\emph{下界}：设 $\chi_C(x)=1$，即所有 $x_i=1$，取任意 $z$。若 $z_{L-1}=1$，则末项等于 $A$，其余项非负，$P^{\mathrm{pr}}_C\ge A$。
+若 $z_{L-1}=0$，取最小的 $i\in\{2,\dots,L-1\}$ 使 $z_i=0$；由最小性（$i=2$ 时由 $z_1=x_1=1$）有 $z_{i-1}=1$，
+于是 $z_{i-1}x_i=1\ne z_i$，由引理 \ref{lem:rosenberg} 该项至少为 $M$，故 $P^{\mathrm{pr}}_C\ge M\ge A$。
+\end{proof}
+
+\begin{remark}[$M\ge A$ 是必要的]\label{rem:M}
+若 $L\ge 3$ 且 $M<A$，取所有 $x_i=1$、所有 $z_i=0$，则只有 $i=2$ 的 $\rho$ 项非零（等于 $1$），$P^{\mathrm{pr}}_C=M<A$。
+此时整环的惩罚只有 $M$，下文中的 $A$ 要换成 $\min\{A,M\}$。
+\end{remark}
+
+\begin{remark}[辅助变量个数]
+一个长度为 $L$ 的环需要的辅助变量：スラック型（截断二进制）$\lceil\log_2L\rceil$ 个，断边选择型 $L$ 个，积的二次化 $\max\{L-2,0\}$ 个。
+\end{remark}
+
+\section{带环惩罚的哈密顿量与主定理}
+
+\begin{definition}\label{def:HC}
+设 $\C\subseteq\Z(G)$ 是任意一组有向环。对每个 $C\in\C$ 任选定义 \ref{def:gadgets} 中的一种设计 $P_C(x,y_C)$
+（不同的环可以用不同的设计；积的二次化要求 $M\ge A$），各环的辅助变量互不共用，$y=(y_C)_{C\in\C}$。令
+\begin{equation}\label{eq:HC}
+H_{\C}(x,y)=H_0(x)+\sum_{C\in\C}P_C(x,y_C),\qquad
+\Hhat_{\C}(x)=H_0(x)+A\,n_{\C}(x).
+\end{equation}
+\end{definition}
+
+$H_{\C}$ 是 $|E|+\sum_{C\in\C}(\text{$C$ 的辅助变量数})$ 个二值变量的二次函数，即一个 QUBO。
+
+\begin{lemma}[消去辅助变量]\label{lem:elim}
+对任意 $x$，$\min_yH_{\C}(x,y)=\Hhat_{\C}(x)$。因此 $\min_{x,y}H_{\C}=\min_x\Hhat_{\C}$，
+且 $(x^\circ,y^\circ)$ 是 $H_{\C}$ 的全局最小点时 $x^\circ$ 是 $\Hhat_{\C}$ 的全局最小点、$H_{\C}(x^\circ,y^\circ)=\Hhat_{\C}(x^\circ)$。
+\end{lemma}
+
+\begin{proof}
+各环的辅助变量互不共用，所以 $\min_y\sum_CP_C(x,y_C)=\sum_C\min_{y_C}P_C(x,y_C)=A\sum_C\chi_C(x)$（引理 \ref{lem:exact}）。
+\end{proof}
+
+\begin{theorem}[下界与最优性判据]\label{thm:main}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，$A>0$，$\C\subseteq\Z(G)$ 任意。
+\begin{enumerate}
+\item[(a)] 对每个 $x\in\Pset$ 有 $\Hhat_{\C}(x)=c(x)$。因此 $\min H_{\C}\le E^\ast$；
+并且 $\C\subseteq\C'$ 时 $\min H_{\C}\le\min H_{\C'}\le E^\ast$。
+\item[(b)] 设 $(x^\circ,y^\circ)$ 是 $H_{\C}$ 的全局最小点。如果 $S(x^\circ)$ 不包含有向环，
+那么 $x^\circ$ 是最优 Hamilton 路径：$x^\circ\in\Pset$ 且 $c(x^\circ)=E^\ast=\min H_{\C}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $x\in\Pset$ 时 $H_A(x)=0$；由引理 \ref{lem:structure}，$S(x)$ 不含有向环，故 $n_{\C}(x)=0$，$\Hhat_{\C}(x)=c(x)$。
+对最优 Hamilton 路径 $x^\ast$ 用引理 \ref{lem:elim} 得 $\min H_{\C}\le\Hhat_{\C}(x^\ast)=E^\ast$。
+$\C\subseteq\C'$ 时 $\Hhat_{\C}\le\Hhat_{\C'}$ 逐点成立，故 $\min H_{\C}\le\min H_{\C'}$。
+
+(b) 取引理 \ref{lem:coef} 中的 $Q=\sum_CP_C$：$Q\ge 0$，且由 (a) 的论证对 $x\in\Pset$ 有 $\min_yQ(x,y)=0$。
+由假设 \ref{as:coef}，$x^\circ\in\F$。$S(x^\circ)$ 不含有向环，由引理 \ref{lem:structure}，$x^\circ\in\Pset$，所以 $c(x^\circ)\ge E^\ast$。
+另一方面由引理 \ref{lem:elim} 与 (a)，$c(x^\circ)=\Hhat_{\C}(x^\circ)=\min H_{\C}\le E^\ast$。
+\end{proof}
+
+定理 \ref{thm:main} 对任意的环集合 $\C$、任意的 $A>0$ 成立，与这些环是怎样被找到的无关。
+它说明 $H_{\C}$ 是原问题的一个松弛：最优 Hamilton 路径的能量始终是 $E^\ast$，
+而松弛问题的最优解一旦可行（无环），就是原问题的最优解。
+
+\section{累积迭代的有限终止与\texorpdfstring{ $A$ }{ A }的阈值}
+
+\begin{definition}[累积迭代]\label{def:alg}
+令 $\C_0=\emptyset$。对 $t=0,1,2,\dots$：
+\begin{enumerate}
+\item 求 $H_{\C_t}$ 的一个全局最小点 $(x^t,y^t)$；
+\item 求出 $S(x^t)$ 所包含的全部有向环，记为 $Z_t$；
+\item 若 $Z_t=\emptyset$，停止并输出 $x^t$；否则令 $\C_{t+1}=\C_t\cup Z_t$，进入下一轮。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[基态不含已惩罚的环；有限终止]\label{thm:term}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，并且
+\begin{equation}\label{eq:threshold}
+A>\Delta_0=E^\ast-m_{N-1}.
+\end{equation}
+\begin{enumerate}
+\item[(a)] 对任意 $\C\subseteq\Z(G)$ 和 $H_{\C}$ 的任意全局最小点 $(x^\circ,y^\circ)$，$S(x^\circ)$ 不包含 $\C$ 中的任何环，即 $n_{\C}(x^\circ)=0$。
+\item[(b)] 在累积迭代中，只要 $Z_t\ne\emptyset$，就有 $Z_t\cap\C_t=\emptyset$，从而 $|\C_{t+1}|\ge|\C_t|+1$。
+迭代至多进行 $|\Z(G)|+1$ 轮就停止，输出的 $x^t$ 是最优 Hamilton 路径。
+\item[(c)] 各轮的基态能量 $\ell_t=\min H_{\C_t}$ 单调不减，满足 $m_{N-1}=\ell_0\le\ell_1\le\dots\le E^\ast$，在终止轮等于 $E^\ast$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) 由假设 \ref{as:coef} 与引理 \ref{lem:coef}，$x^\circ\in\F$，故 $H_A(x^\circ)=0$ 且 $c(x^\circ)\ge m_{N-1}$。
+若 $n_{\C}(x^\circ)\ge 1$，则由引理 \ref{lem:elim}
+\[
+\min H_{\C}=\Hhat_{\C}(x^\circ)=c(x^\circ)+A\,n_{\C}(x^\circ)\ge m_{N-1}+A>m_{N-1}+\Delta_0=E^\ast,
+\]
+与定理 \ref{thm:main}(a) 的 $\min H_{\C}\le E^\ast$ 矛盾。
+
+(b) 由 (a)，$x^t$ 不含 $\C_t$ 中的环，而 $Z_t$ 中的环都含于 $S(x^t)$，故 $Z_t\cap\C_t=\emptyset$。
+于是每个不终止的轮次都使 $\C_t$ 至少增加一个环；$\C_t\subseteq\Z(G)$ 是有限集，所以不终止的轮次至多 $|\Z(G)|$ 个。
+终止时 $S(x^t)$ 不含有向环，由定理 \ref{thm:main}(b)，$x^t$ 是最优 Hamilton 路径。
+
+(c) 单调性与上界来自定理 \ref{thm:main}(a)；$\ell_0=\min_{x}H_0(x)=m_{N-1}$ 来自假设 \ref{as:coef}；终止轮的等式来自定理 \ref{thm:main}(b)。
+\end{proof}
+
+\begin{remark}[阈值的取法]\label{rem:threshold}
+$E^\ast$ 事先未知，但第 $0$ 轮的基态能量就是 $m_{N-1}$。若已知某条 Hamilton 路径的代价 $U$，则 $\Delta_0\le U-m_{N-1}$，
+取 $A>U-m_{N-1}$ 即可；没有已知路径时可取 $A>(N-1)\max_ec_e-m_{N-1}$。
+各环可以用不同的系数 $A_C$，此时把上面的 $A$ 换成 $\min_CA_C$，所有结论不变。
+\end{remark}
+
+\begin{theorem}[静态哈密顿量]\label{thm:static}
+在定理 \ref{thm:term} 的条件下取 $\C=\Z(G)$。则 $\min H_{\Z(G)}=E^\ast$，并且
+$(x,y)$ 是 $H_{\Z(G)}$ 的全局最小点，当且仅当 $x$ 是最优 Hamilton 路径且 $y$ 使各 $P_C(x,\cdot)$ 取最小值。
+\end{theorem}
+
+\begin{proof}
+由引理 \ref{lem:coef}，全局最小点的 $x$ 属于 $\F$。若 $x\in\F\setminus\Pset$，由引理 \ref{lem:structure}，$S(x)$ 至少包含一个有向环，
+它属于 $\Z(G)$，故 $\Hhat_{\Z(G)}(x)\ge m_{N-1}+A>E^\ast$。若 $x\in\Pset$，则 $\Hhat_{\Z(G)}(x)=c(x)\ge E^\ast$，等号当且仅当 $x$ 最优。
+再用引理 \ref{lem:elim}。
+\end{proof}
+
+对一般的 $\C$，基态是否只有 Hamilton 路径由下面的量刻画。
+
+\begin{proposition}[能隙刻画]\label{prop:gap}
+设假设 \ref{as:graph}、\ref{as:coef} 成立，$A>0$，$\C\subseteq\Z(G)$。令
+\[
+\gamma_{\C}=\min_{x\in\F\setminus\Pset}\bigl(c(x)+A\,n_{\C}(x)\bigr)-E^\ast
+\]
+（$\F\setminus\Pset=\emptyset$ 时记 $\gamma_{\C}=+\infty$）。则
+\begin{itemize}
+\item $\gamma_{\C}>0$ 当且仅当 $H_{\C}$ 的全局最小点恰好是全体最优 Hamilton 路径（配上取最小值的 $y$），此时 $\min H_{\C}=E^\ast$；
+\item $\gamma_{\C}>0$ 时，$\gamma_{\C}$ 就是 $\F$ 中能量最低的带环状态与最优 Hamilton 路径之间的能量差；
+\item $\gamma_{\C}$ 关于 $\C$ 单调不减，且在定理 \ref{thm:term} 的条件下 $\gamma_{\Z(G)}\ge A-\Delta_0>0$。
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+由引理 \ref{lem:coef} 与 \ref{lem:elim}，$\min H_{\C}=\min_{x\in\F}\Hhat_{\C}(x)=\min\{E^\ast,\ E^\ast+\gamma_{\C}\}$，
+其中 $E^\ast$ 是 $\Pset$ 上的最小值（定理 \ref{thm:main}(a)），$E^\ast+\gamma_{\C}$ 是 $\F\setminus\Pset$ 上的最小值。前两条由此直接得到。
+$n_{\C}$ 关于 $\C$ 单调不减，故 $\gamma_{\C}$ 也是；最后的不等式就是定理 \ref{thm:static} 证明中的估计。
+\end{proof}
+
+\section{不能放宽的三处}
+
+\begin{example}[四个顶点的例子]\label{ex:four}
+取 $V=\{1,2,3,4\}$ 和五条边
+\[
+a:1\to 3\ (c=2),\quad b:4\to 2\ (c=0),\quad g:4\to 1\ (c=3),\quad d:3\to 1\ (c=1),\quad e:2\to 4\ (c=3).
+\]
+$b$ 与 $g$ 同起点，$g$ 与 $d$ 同终点，所以三条边的可行选法恰好是不同时含 $\{b,g\}$、也不同时含 $\{g,d\}$ 的那些，共五个：
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+状态 & 选中的边 & 代价 & 所含有向环 \\
+\midrule
+$x^{(1)}$ & $a,b,d$ & $3$ & $\{a,d\}$（$1\to3\to1$）\\
+$x^{(2)}$ & $b,d,e$ & $4$ & $\{b,e\}$（$4\to2\to4$）\\
+$x^{(3)}$ & $a,b,e$ & $5$ & $\{b,e\}$ \\
+$x^{(4)}$ & $a,d,e$ & $6$ & $\{a,d\}$ \\
+$x^{(5)}$ & $a,g,e$ & $8$ & 无（Hamilton 路径 $2\to4\to1\to3$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+所以 $\F=\{x^{(1)},\dots,x^{(5)}\}$，$\Pset=\{x^{(5)}\}$，$E^\ast=8$，$m_{N-1}=3$，$\Delta_0=5$。
+取 $\Acnt,\Adeg>8$，假设 \ref{as:coef} 成立。
+\end{example}
+
+\begin{proposition}[每轮替换惩罚时可以永不终止]\label{prop:replace}
+在例 \ref{ex:four} 中，把累积迭代的第 3 步改为「$\C_{t+1}=Z_t$」（只保留最新一轮检测到的环）。
+则对任何 $A>0$，无论平局时怎样选取，迭代永远得不到 Hamilton 路径。
+\end{proposition}
+
+\begin{proof}
+第 $0$ 轮的基态是 $x^{(1)}$，检测到环 $\{a,d\}$。只惩罚 $\{a,d\}$ 时五个状态的能量为
+$3+A,\ 4,\ 5,\ 6+A,\ 8$，基态是 $x^{(1)}$（$A<1$）或 $x^{(2)}$（$A>1$），$A=1$ 时二者平局。
+只惩罚 $\{b,e\}$ 时能量为 $3,\ 4+A,\ 5+A,\ 6,\ 8$，基态是 $x^{(1)}$。
+所以迭代中出现的基态只能是 $x^{(1)}$ 或 $x^{(2)}$，被惩罚的环集合只能是 $\{\{a,d\}\}$ 或 $\{\{b,e\}\}$，$x^{(5)}$ 永不出现。
+\end{proof}
+
+\begin{proposition}[阈值 $A>\Delta_0$ 不能降低]\label{prop:tight}
+在例 \ref{ex:four} 中，累积迭代输出 Hamilton 路径当且仅当 $A>5=\Delta_0$（$A=5$ 时出现平局）。
+\end{proposition}
+
+\begin{proof}
+第 $0$ 轮基态为 $x^{(1)}$，$\C_1=\{\{a,d\}\}$，能量为 $3+A,4,5,6+A,8$。
+若 $A<1$，基态仍是 $x^{(1)}$，它的环已在 $\C_1$ 中，没有新环可加，此后每轮都相同。
+若 $A>1$，基态是 $x^{(2)}$，$\C_2=\{\{a,d\},\{b,e\}\}$，能量为 $3+A,\ 4+A,\ 5+A,\ 6+A,\ 8$：
+$A<5$ 时基态是 $x^{(1)}$，同样没有新环可加；$A>5$ 时基态是 $x^{(5)}$，迭代终止于最优 Hamilton 路径。
+$A=1$ 与 $A=5$ 时出现平局，结果取决于平局的选取。
+\end{proof}
+
+\begin{remark}[线性惩罚不满足定理 \ref{thm:main}(a)]\label{rem:linear}
+若把环惩罚改为对环上每条边加线性项，即 $A\sum_{C\in\C}\sum_{e\in C}x_e$，则 Hamilton 路径 $x$ 的能量变为
+$c(x)+A\sum_{C\in\C}|C\cap S(x)|$。只要某条 Hamilton 路径与某个被惩罚的环有公共边，它的能量就被抬高，
+于是「最优 Hamilton 路径的能量恒为 $E^\ast$」不再成立，定理 \ref{thm:main} 的下界和最优性判据都失去依据，
+无环的基态也不必是最优路径。在例 \ref{ex:four} 中，唯一的 Hamilton 路径 $x^{(5)}$ 含有边 $a\in\{a,d\}$ 和 $e\in\{b,e\}$。
+实际数据上的表现见第 \ref{sec:c144} 节。
+\end{remark}
+
+\section{本证明没有回答的问题}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{需要多少个环。}定理 \ref{thm:term} 只给出轮数上界 $|\Z(G)|+1$，而 $|\Z(G)|$ 可以随 $N$ 指数增长。
+本文没有证明任何多项式上界。顺序变量型 QUBO 用多项式个辅助变量给出静态保证，这一点本方法在最坏情况下做不到；
+「同等的保证」是对迭代终止时的哈密顿量（或 $\C=\Z(G)$）而言的。
+\item \textbf{求解器。}定理 \ref{thm:main}(b) 和定理 \ref{thm:term} 都假定每轮得到的是\emph{全局最小点}。
+对启发式求解器（SQA、SA、Tabu 等），仍然成立的只有定理 \ref{thm:main}(a)：
+无论环取自什么样本，加入后最优 Hamilton 路径的能量不变，$\min H_{\C}\le E^\ast$；
+样本中任何落在 $\F$ 内且无环的状态都是合法的 Hamilton 路径，其代价是 $E^\ast$ 的上界。
+求解器以多大概率找到基态，不在本文范围内。
+\item \textbf{基态的唯一性。}累积迭代终止时 $\min H_{\C_t}=E^\ast$，但若恰有带环状态的能量也等于 $E^\ast$（$\gamma_{\C_t}=0$），
+它同样是基态。命题 \ref{prop:gap} 给出了排除这种情形的充要条件 $\gamma_{\C}>0$。
+\item \textbf{系数条件。}(K1)、(K2) 与 $A>\Delta_0$ 都是充分条件。命题 \ref{prop:tight} 说明 $A>\Delta_0$ 在最坏情况下不能降低，
+但对具体实例，较小的 $A$ 也可能成立。(K1)、(K2) 是否必要没有讨论。
+\item \textbf{问题范围。}本文处理的是「经过全部顶点一次」的带权 Hamilton 路径；起点终点不固定。
+不要求经过全部顶点的目标函数不在本文范围内。
+\end{enumerate}
+
+\section{与整数规划形式的对应}
+
+定理 \ref{thm:main}、\ref{thm:term} 是旅行商问题整数规划中一个经典做法的惩罚函数版本：
+Dantzig、Fulkerson、Johnson \cite{DFJ} 用子回路消除约束 $\sum_{e\in C}x_e\le|C|-1$ 排除环，并且只在当前解违反时才加入相应约束；
+这里 $\F$ 对应指派约束，三种设计是该不等式的三种惩罚实现（スラック型直接对应带松弛变量的不等式）。
+用顶点顺序变量排除环的做法对应 Miller、Tucker、Zemlin \cite{MTZ} 的紧凑形式。积的二次化使用 Rosenberg \cite{Rosenberg} 的替换惩罚 $\rho$。
+
+\section{一个实例上的数值对照}\label{sec:c144}
+
+以下数值不是证明的一部分，只用来说明各个量在实际数据上的大小。
+数据为 CHM13 complex144（$N=144$，$|E|=261$，代价 $c_e=(w_{\max}-w_e)/16791\in[0,1]$），
+内层求解用整数规划（HiGHS，最优性间隙 $0$）。
+
+\begin{center}
+\begin{tabular}{p{0.60\textwidth}p{0.32\textwidth}}
+\toprule
+量 & 数值 \\
+\midrule
+$E^\ast$（最优 Hamilton 路径，权重 1,343,093） & $63.3092$ \\
+$m_{N-1}=m_{143}$（权重 1,343,335，一条路径加一个 3 边环） & $63.2948$ \\
+$\Delta_0$ & $0.0144$ \\
+$m_{142}$ & $62.1721$ \\
+$m_{144}$、$m_{145}$ & $+\infty$（不存在这样的选法）\\
+累积迭代终止时的环数（$A=0.3$、$1$、硬约束） & $1$（一个 3 边环）\\
+排除能量不超过第 2 名路径（高出 $0.2909$）的全部带环状态所需的环数（硬约束） & $2$（3 边、2 边各一个）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item 系数 $\Acnt=32$、$\Adeg=288$ 不满足 (K1)（$32<E^\ast$），但满足 (K2)（取 $U=E^\ast$）：
+$\Adeg=288>63.31$；$j=1$ 时 $32+62.17=94.17>63.31$；$j=-1,-2$ 时 $m=+\infty$；$|j|\ge 2$ 时 $32j^2\ge128>63.31$。
+\item 只加入第 $0$ 轮检测到的那个 3 边环后，基态就是最优 Hamilton 路径，此时 $\gamma_{\C}=0.0149$（$A\ge 0.03$ 时；能量最低的带环状态含一个 2 边环）。
+再把这个 2 边环也作为硬约束加入后，能量不超过第 2 名路径的状态只剩最优路径和第 2 名路径。
+三种设计此时的总变量数分别为 $264$（スラック）、$266$（断边选择）、$262$（积）。
+\item 线性惩罚在同样的精确求解下：$A=0.1$ 或 $0.3$ 且每轮替换时，在两个带环状态之间循环；
+$A=0.3$ 且累积时停在第 2 名路径（权重 1,338,209）；$A=1$ 时停在第 3 名路径（权重 1,336,620）。
+\end{itemize}
+计算脚本和结果文件在本文所在目录的上一级：
+\begin{itemize}
+\item \texttt{run\_exact.py}：本节的表和上面后两条；
+\item \texttt{run\_proof\_checks.py}：$m_k$ 与 (K2) 的核对，以及例 \ref{ex:four} 的穷举；
+\item \texttt{results/}：以上两个脚本写出的结果文件。
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{DFJ} G. Dantzig, R. Fulkerson, S. Johnson. Solution of a large-scale traveling-salesman problem.
+\emph{Journal of the Operations Research Society of America}, 2(4):393--410, 1954.
+\bibitem{MTZ} C. E. Miller, A. W. Tucker, R. A. Zemlin. Integer programming formulation of traveling salesman problems.
+\emph{Journal of the ACM}, 7(4):326--329, 1960.
+\bibitem{Rosenberg} I. G. Rosenberg. Reduction of bivalent maximization to the quadratic case.
+\emph{Cahiers du Centre d'\'Etudes de Recherche Op\'erationnelle}, 17:71--74, 1975.
+\end{thebibliography}
+
+\end{document}
