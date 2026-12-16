@@ -13,6 +13,8 @@ import json
 import random
 import sys
 import time
+import zlib
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -73,7 +75,7 @@ def main():
         variables = list(bqm.variables)
         for start_name, start_bits in starts:
             for kind, params in SAMPLERS:
-                rng = random.Random(hash((name, start_name, kind)) % 10 ** 6)
+                rng = random.Random(zlib.crc32(f"{name}|{start_name}|{kind}".encode()))
                 t0 = time.time()
                 gaps, n_edge, n_exact, n_feasible, n_path = [], 0, 0, 0, 0
                 for r in range(READS):
@@ -95,12 +97,14 @@ def main():
                     "reads": READS, "ground_state_reads": int(n_exact), "reads_with_ground_edge_bits": int(n_edge),
                     "feasible_reads": int(n_feasible), "hamilton_path_reads": int(n_path),
                     "min_energy_gap": float(min(gaps)), "median_energy_gap": float(np.median(gaps)),
+                    "most_common_gaps": [[g, c] for g, c in Counter(round(g, 4) for g in gaps).most_common(4)],
                     "seconds": round(time.time() - t0, 1),
                 }
                 assert min(gaps) > -1e-9, "a read below the certified ground energy"
                 out["cells"].append(cell)
                 print({k: cell[k] for k in ("hamiltonian", "start", "sampler", "ground_state_reads", "reads_with_ground_edge_bits",
-                                            "feasible_reads", "hamilton_path_reads", "min_energy_gap", "median_energy_gap", "seconds")},
+                                            "feasible_reads", "hamilton_path_reads", "min_energy_gap", "median_energy_gap",
+                                            "most_common_gaps", "seconds")},
                       flush=True)
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "ground_state_rate_complex144.json").write_text(json.dumps(out, indent=1) + "\n")

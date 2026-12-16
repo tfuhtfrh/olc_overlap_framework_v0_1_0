@@ -17,69 +17,33 @@
    "reads": 60,
    "ground_state_reads": 0,
    "reads_with_ground_edge_bits": 0,
-   "feasible_reads": 50,
-   "hamilton_path_reads": 4,
-   "min_energy_gap": 1.0331725329706387,
-   "median_energy_gap": 4.171312012353155,
-   "seconds": 13.2
+   "feasible_reads": 55,
+   "hamilton_path_reads": 6,
+   "min_energy_gap": 0.3821094634477049,
+   "median_energy_gap": 3.3932166040731317,
+   "most_common_gaps": [
+    [
+     0.3821,
+     2
+    ],
+    [
+     4.1135,
+     2
+    ],
+    [
+     5.0853,
+     2
+    ],
+    [
+     2.4011,
+     1
+    ]
+   ],
+   "seconds": 14.6
   },
   {
    "hamiltonian": "round 1: H0",
    "variables": 261,
-   "start": "random",
-   "sampler": "sa",
-   "params": {
-    "sweeps": 1200
-   },
-   "reads": 60,
-   "ground_state_reads": 0,
-   "reads_with_ground_edge_bits": 0,
-   "feasible_reads": 8,
-   "hamilton_path_reads": 0,
-   "min_energy_gap": 3.454112321991488,
-   "median_energy_gap": 131.02977785715393,
-   "seconds": 9.3
-  },
-  {
-   "hamiltonian": "round 1: H0",
-   "variables": 261,
-   "start": "random",
-   "sampler": "tabu",
-   "params": {
-    "timeout_ms": 100
-   },
-   "reads": 60,
-   "ground_state_reads": 0,
-   "reads_with_ground_edge_bits": 0,
-   "feasible_reads": 60,
-   "hamilton_path_reads": 3,
-   "min_energy_gap": 0.014412482851184905,
-   "median_energy_gap": 0.029301411439519143,
-   "seconds": 6.3
-  },
-  {
-   "hamiltonian": "round 2: H0 + one exact cut",
-   "variables": 262,
-   "start": "random",
-   "sampler": "sqa",
-   "params": {
-    "beta": 5.0,
-    "gamma": 1.0,
-    "trotter": 8,
-    "sweeps": 1200
-   },
-   "reads": 60,
-   "ground_state_reads": 0,
-   "reads_with_ground_edge_bits": 0,
-   "feasible_reads": 58,
-   "hamilton_path_reads": 5,
-   "min_energy_gap": 0.7749389554592199,
-   "median_energy_gap": 3.904978857801325,
-   "seconds": 13.5
-  },
-  {
-   "hamiltonian": "round 2: H0 + one exact cut",
-   "variables": 262,
    "start": "random",
    "sampler": "sa",
    "params": {
@@ -89,10 +53,132 @@
    "ground_state_reads": 0,
    "reads_with_ground_edge_bits": 0,
    "feasible_reads": 9,
+   "hamilton_path_reads": 0,
+   "min_energy_gap": 2.7517717823866406,
+   "median_energy_gap": 38.54946102075428,
+   "most_common_gaps": [
+    [
+     294.748,
+     1
+    ],
+    [
+     4.5452,
+     1
+    ],
+    [
+     133.0761,
+     1
+    ],
+    [
+     130.4962,
+     1
+    ]
+   ],
+   "seconds": 9.4
+  },
+  {
+   "hamiltonian": "round 1: H0",
+   "variables": 261,
+   "start": "random",
+   "sampler": "tabu",
+   "params": {
+    "timeout_ms": 100
+   },
+   "reads": 60,
+   "ground_state_reads": 1,
+   "reads_with_ground_edge_bits": 1,
+   "feasible_reads": 60,
+   "hamilton_path_reads": 3,
+   "min_energy_gap": 0.0,
+   "median_energy_gap": 0.029301411439519143,
+   "most_common_gaps": [
+    [
+     0.0293,
+     56
+    ],
+    [
+     0.0144,
+     3
+    ],
+    [
+     0.0,
+     1
+    ]
+   ],
+   "seconds": 6.3
+  },
+  {
+   "hamiltonian": "round 2: H0 + one exact cut",
+   "variables": 262,
+   "start": "random",
+   "sampler": "sqa",
+   "params": {
+    "beta": 5.0,
+    "gamma": 1.0,
+    "trotter": 8,
+    "sweeps": 1200
+   },
+   "reads": 60,
+   "ground_state_reads": 0,
+   "reads_with_ground_edge_bits": 0,
+   "feasible_reads": 55,
    "hamilton_path_reads": 2,
-   "min_energy_gap": 2.9911857543502265,
-   "median_energy_gap": 130.70004764452278,
-   "seconds": 10.1
+   "min_energy_gap": 0.36769698059652,
+   "median_energy_gap": 4.061699720030084,
+   "most_common_gaps": [
+    [
+     6.0277,
+     1
+    ],
+    [
+     2.378,
+     1
+    ],
+    [
+     3.326,
+     1
+    ],
+    [
+     6.026,
+     1
+    ]
+   ],
+   "seconds": 13.7
+  },
+  {
+   "hamiltonian": "round 2: H0 + one exact cut",
+   "variables": 262,
+   "start": "random",
+   "sampler": "sa",
+   "params": {
+    "sweeps": 1200
+   },
+   "reads": 60,
+   "ground_state_reads": 0,
+   "reads_with_ground_edge_bits": 0,
+   "feasible_reads": 14,
+   "hamilton_path_reads": 1,
+   "min_energy_gap": 2.9729617057248205,
+   "median_energy_gap": 36.891706866795175,
+   "most_common_gaps": [
+    [
+     35.2719,
+     1
+    ],
+    [
+     4.3192,
+     1
+    ],
+    [
+     291.7476,
+     1
+    ],
+    [
+     132.7047,
+     1
+    ]
+   ],
+   "seconds": 9.9
   },
   {
    "hamiltonian": "round 2: H0 + one exact cut",
@@ -107,8 +193,26 @@
    "reads_with_ground_edge_bits": 0,
    "feasible_reads": 60,
    "hamilton_path_reads": 0,
-   "min_energy_gap": 0.014888928588334238,
-   "median_energy_gap": 0.014888928588334238,
+   "min_energy_gap": 0.01488892858761659,
+   "median_energy_gap": 0.3825859091841366,
+   "most_common_gaps": [
+    [
+     0.3826,
+     37
+    ],
+    [
+     0.0149,
+     19
+    ],
+    [
+     0.3706,
+     2
+    ],
+    [
+     0.3209,
+     2
+    ]
+   ],
    "seconds": 6.3
   },
   {
@@ -123,13 +227,31 @@
     "sweeps": 1200
    },
    "reads": 60,
-   "ground_state_reads": 1,
-   "reads_with_ground_edge_bits": 1,
-   "feasible_reads": 53,
+   "ground_state_reads": 0,
+   "reads_with_ground_edge_bits": 0,
+   "feasible_reads": 54,
    "hamilton_path_reads": 3,
-   "min_energy_gap": 0.0,
-   "median_energy_gap": 3.849779643821229,
-   "seconds": 14.1
+   "min_energy_gap": 0.3209457447767008,
+   "median_energy_gap": 3.693743672209166,
+   "most_common_gaps": [
+    [
+     4.1238,
+     1
+    ],
+    [
+     4.8588,
+     1
+    ],
+    [
+     1.474,
+     1
+    ],
+    [
+     2.0571,
+     1
+    ]
+   ],
+   "seconds": 13.7
   },
   {
    "hamiltonian": "round 2: H0 + one exact cut",
@@ -142,11 +264,29 @@
    "reads": 60,
    "ground_state_reads": 0,
    "reads_with_ground_edge_bits": 0,
-   "feasible_reads": 8,
-   "hamilton_path_reads": 0,
-   "min_energy_gap": 1.6699422309466172,
-   "median_energy_gap": 131.31805729267853,
-   "seconds": 10.2
+   "feasible_reads": 10,
+   "hamilton_path_reads": 1,
+   "min_energy_gap": 1.9157286641959317,
+   "median_energy_gap": 130.5247156214424,
+   "most_common_gaps": [
+    [
+     35.4367,
+     1
+    ],
+    [
+     131.4309,
+     1
+    ],
+    [
+     4.1917,
+     1
+    ],
+    [
+     130.5926,
+     1
+    ]
+   ],
+   "seconds": 9.5
   },
   {
    "hamiltonian": "round 2: H0 + one exact cut",
@@ -161,8 +301,18 @@
    "reads_with_ground_edge_bits": 0,
    "feasible_reads": 60,
    "hamilton_path_reads": 0,
-   "min_energy_gap": 0.014888928588334238,
-   "median_energy_gap": 0.014888928588334238,
+   "min_energy_gap": 0.01488892858761659,
+   "median_energy_gap": 0.28558751714881225,
+   "most_common_gaps": [
+    [
+     0.2856,
+     56
+    ],
+    [
+     0.0149,
+     4
+    ]
+   ],
    "seconds": 6.3
   }
  ]

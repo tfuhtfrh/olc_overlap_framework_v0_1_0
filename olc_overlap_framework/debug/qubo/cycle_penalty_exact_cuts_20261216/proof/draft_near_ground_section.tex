@@ -1,0 +1,115 @@
+\subsection{只要求读出接近基态的版本}\label{sec:near}
+
+第 \ref{sec:c144} 节的实测表明，假设 \ref{as:A} 中的 $p$ 在实际求解器上很小；另一方面 Tabu 的读出虽然很少是基态，却大多落在基态之上很窄的一段能量里，
+并且它停留的正是带环状态。本小节把「环惩罚把困住求解器的带环状态排除掉」这一机制写成定理。
+先说明为什么不能把条件取成「求解器返回某个局部极小」，再给出能够证明的版本。
+
+\begin{proposition}[每个可行状态始终是单比特翻转下的局部极小]\label{prop:localmin}
+设假设 \ref{as:graph} 成立，$\C\subseteq\Z(G)$ 任意，$H_{\C}$ 如定义 \ref{def:HC}。记 $c_{\max}=\max_ec_e$，并设 $\Acnt>c_{\max}+A$。
+设 $x\in\F$，$y$ 使 $H_{\C}(x,\cdot)$ 取最小值。则
+\begin{enumerate}
+\item[(a)] 翻转任何一个辅助变量，$H_{\C}$ 不减；
+\item[(b)] 翻转任何一个边变量，$H_{\C}$ 至少增加 $\Acnt-c_{\max}-A>0$。
+\end{enumerate}
+因此无论 $\C$ 取什么，$H_{\C}$ 至少有 $|\F|$ 个单比特翻转意义下的局部极小（每个 $x\in\F$ 至少一个），其中只有 $|\Pset|$ 个对应 Hamilton 路径；
+加入环惩罚不会使其中任何一个不再是局部极小。
+\end{proposition}
+
+\begin{proof}
+(a) 就是 $y$ 的取法。(b) 设 $x'$ 是把 $x$ 的边变量 $x_e$ 翻转后的状态，$y$ 不动。则 $|S(x')|=N-1\pm1$，式 \eqref{eq:HA} 的第一项等于 $\Acnt$，第二项非负，
+所以 $H_A(x')\ge\Acnt$，而 $H_A(x)=0$；代价的变化 $c(x')-c(x)=\pm c_e\ge-c_{\max}$。
+再看环惩罚。$P_C$ 只通过 $C$ 的边依赖 $x$，所以 $e\notin C$ 的项不变。对 $e\in C$ 的项，$P_C(x',y_C)\ge 0$，
+而各环的辅助变量互不共用，$y_C$ 使 $P_C(x,\cdot)$ 取最小值，由引理 \ref{lem:exact}，$P_C(x,y_C)=A\chi_C(x)$。
+$\chi_C(x)=1$ 且 $e\in C$ 意味着 $C$ 是 $S(x)$ 中经过 $e$ 的环；由引理 \ref{lem:structure}，$S(x)$ 中的环两两不相交，这样的 $C$ 至多一个。
+所以环惩罚之和至多减少 $A$，合起来 $H_{\C}(x',y)-H_{\C}(x,y)\ge\Acnt-c_{\max}-A$。
+\end{proof}
+
+\begin{remark}[局部极小这个条件为什么不够]\label{rem:localmin}
+考虑这样一个「求解器」：每次读出都返回同一个带环的可行状态 $x^0\in\F\setminus\Pset$（配上取最小值的辅助变量）。
+由命题 \ref{prop:localmin}，它在每一轮都以概率 $1$ 返回一个局部极小，但第 1 轮登记了 $x^0$ 的环之后它读到的仍然是 $x^0$，$\tau=\infty$。
+所以只假设「以不小于 $q$ 的概率返回某个局部极小」推不出任何关于 $\tau$ 的结论。
+环惩罚并没有让带环状态不再是局部极小，它做的是把这个状态的能量抬高 $A$。
+因此这一机制只能用能量来表述：环惩罚改变的是\emph{哪些状态处在基态附近的能量窗口里}。
+complex144 上 $\Acnt=32$、$c_{\max}=1$、$A=0.3$，条件成立，$3456$ 个可行状态在每一轮都是局部极小，其中 Hamilton 路径只有 $192$ 个。
+\end{remark}
+
+\begin{definition}[能量窗口]\label{def:window}
+对 $\delta\ge 0$，令
+\begin{align*}
+\mathcal{W}_\delta&=\{x\in\F\setminus\Pset:\ c(x)\le E^\ast+\delta\},&
+\Z_{\mathcal{W}_\delta}&=\{C\in\Z(G):\ \text{存在 }x\in\mathcal{W}_\delta\text{ 使 }C\subseteq S(x)\},\\
+\Pset_\delta&=\{x\in\Pset:\ c(x)\le E^\ast+\delta\},&
+D_\delta&=\min\{|\mathcal{W}_\delta|,\ |\Z_{\mathcal{W}_\delta}|,\ 2^{\mu}-1\},\\
+\mathcal{G}^\delta_t&=\{s:\ H_t(s)\le\min H_t+\delta\},&
+g_2&=\min\{c(x)-E^\ast:\ x\in\Pset\setminus\Pset^\ast\},
+\end{align*}
+其中 $\Pset\setminus\Pset^\ast=\emptyset$ 时记 $g_2=+\infty$。
+记 $\tau_\delta$ 为第一次有某个读出满足 $x_{t,r}\in\Pset_\delta$ 的轮次（没有这样的轮次时 $\tau_\delta=\infty$）。
+\end{definition}
+
+$\delta=0$ 时 $\mathcal{W}_0=\mathcal{L}$，$\Pset_0=\Pset^\ast$，$D_0=D$，$\mathcal{G}^0_t=\mathcal{G}_t$，$\tau_0=\tau$。
+$g_2$ 是第 2 名与第 1 名 Hamilton 路径的代价之差；$\delta<g_2$ 时 $\Pset_\delta=\Pset^\ast$，$\tau_\delta=\tau$。
+
+\begin{lemma}[能量不超过 $E^\ast+\delta$ 的状态]\label{lem:window}
+设假设 \ref{as:graph} 成立，$\delta\ge 0$，$\Acnt$、$\Adeg$ 对某个 $U\ge E^\ast+\delta$ 满足引理 \ref{lem:coef} 的 (K1) 或 (K2)，
+$A>\Delta_0+\delta$，$\C\subseteq\Z(G)$ 任意（设计可以按推论 \ref{cor:mixed} 混合）。
+若 $H_{\C}(x,y)\le E^\ast+\delta$，则 $x\in\F$，$n_{\C}(x)=0$，并且 (a) $x\in\Pset_\delta$，或者 (b) $x\in\mathcal{W}_\delta$ 且 $x$ 所含的环都不在 $\C$ 中。
+等价地：$x\in\mathcal{W}_\delta$ 只要含有一个 $\C$ 中的环，就对所有 $y$ 有 $H_{\C}(x,y)>E^\ast+\delta$。
+\end{lemma}
+
+\begin{proof}
+引理 \ref{lem:coef} 的证明给出：$x\notin\F$ 时 $H_{\C}(x,y)>U\ge E^\ast+\delta$。所以 $x\in\F$，
+$H_{\C}(x,y)\ge c(x)+A\,n_{\C}(x)\ge m_{N-1}+A\,n_{\C}(x)$。若 $n_{\C}(x)\ge 1$，右边大于 $m_{N-1}+\Delta_0+\delta=E^\ast+\delta$，矛盾。
+故 $n_{\C}(x)=0$，$c(x)\le H_{\C}(x,y)\le E^\ast+\delta$：$x\in\Pset$ 时是 (a)，$x\in\F\setminus\Pset$ 时是 (b)。
+\end{proof}
+
+\begin{assumption}[(N$_\delta$) 读出接近基态的概率有下界]\label{as:N}
+存在 $q\in(0,1]$，使得对所有 $t$、$r$ 和所有历史，$\pi_{t,r}(\mathcal{G}^\delta_t)\ge q$，
+即每次读出以不小于 $q$ 的概率落在当前哈密顿量基态能量之上 $\delta$ 以内。
+\end{assumption}
+
+假设 \ref{as:A} 是 $\delta=0$、$q=p$ 的情形；$\delta$ 越大，同一个求解器的 $q$ 越大。
+
+\begin{theorem}[近基态版本]\label{thm:near}
+设 $\delta\ge 0$，假设 \ref{as:graph} 成立，$\Acnt$、$\Adeg$ 对某个 $U\ge E^\ast+\delta$ 满足 (K1) 或 (K2)，$A>\Delta_0+\delta$，
+并且假设 \ref{as:N} 成立。令 $\varrho_\delta=1-(1-q)^R$。则对采样版累积迭代（定义 \ref{def:sampled}）：
+\begin{enumerate}
+\item[(a)] $\displaystyle\mathbb{E}[\tau_\delta]\le\frac{D_\delta+1}{1-(1-q)^R}$，\quad
+$\Pr(\tau_\delta>T)\le\Pr\bigl(\mathrm{Bin}(T,\varrho_\delta)\le D_\delta\bigr)$（$T\ge1$）；特别地 $\tau_\delta<\infty$ 以概率 $1$ 成立。
+\item[(b)] 若 $\delta<g_2$，则 $\tau_\delta=\tau$：(a) 中的上界就是首次读到\emph{最优} Hamilton 路径的轮次的上界。
+一般地，第 $\tau_\delta$ 轮起保留的路径的代价不超过 $E^\ast+\delta$。
+\item[(c)] （窗口里的带环状态被逐个移出）$x\in\mathcal{W}_\delta$ 一旦有一个环被登记，此后各轮中 $(x,y)\notin\mathcal{G}^\delta_s$ 对所有 $y$ 成立。
+若某一轮的 $\C_t$ 使 $\mathcal{W}_\delta$ 中每个状态都含有已登记的环，则 $\mathcal{G}^\delta_t\subseteq\{(x,y):x\in\Pset_\delta\}$，
+这一轮起每次读出以不小于 $q$ 的条件概率属于 $\Pset_\delta$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+称第 $t$ 轮为\emph{好轮}，如果至少有一次读出属于 $\mathcal{G}^\delta_t$；给定此前的历史，好轮的条件概率不小于 $\varrho_\delta$。
+在好轮中，$H_t(\hat s_t)\le\min H_t+\delta\le E^\ast+\delta$（定理 \ref{thm:main}(a)）。对 $\hat s_t$ 用引理 \ref{lem:window}：
+情形 (a) 时 $\hat x_t\in\Pset_\delta$，于是 $\tau_\delta\le t$；
+情形 (b) 时称这一轮为\emph{消去轮}：$\hat x_t\in\mathcal{W}_\delta$，它的环都不在 $\C_t$ 中，并在这一轮被加入 $\C_{t+1}$。
+对 $s>t$ 有 $n_{\C_s}(\hat x_t)\ge 1$，由引理 \ref{lem:window}，$H_s(\hat x_t,y)>E^\ast+\delta$ 对所有 $y$ 成立，
+所以 $\hat x_t$ 不会是以后的消去轮中的 $\hat x_s$。
+于是各消去轮的 $\hat x_t$ 是 $\mathcal{W}_\delta$ 中互不相同的元素，每个消去轮至少把一个尚未登记的 $\Z_{\mathcal{W}_\delta}$ 中的环加入，
+且 $|\Z_{\mathcal{W}_\delta}|\le|\Z(G)|\le2^\mu-1$（命题 \ref{prop:rounds} 的证明），消去轮至多 $D_\delta$ 个。
+前 $D_\delta+1$ 个好轮中至少有一个不是消去轮，其余与定理 \ref{thm:A} 的证明相同。这是 (a)。
+
+(b) $\delta<g_2$ 时 $\Pset_\delta=\Pset^\ast$。后一句：第 $\tau_\delta$ 轮读到了代价不超过 $E^\ast+\delta$ 的路径，而保留的路径代价不增。
+
+(c) 设 $x\in\mathcal{W}_\delta$ 含有 $\C_s$ 中的环。由引理 \ref{lem:window} 和定理 \ref{thm:main}(a)，$H_s(x,y)>E^\ast+\delta\ge\min H_s+\delta$。
+若 $\mathcal{W}_\delta$ 中每个状态都含有 $\C_t$ 中的环，任取 $(x,y)\in\mathcal{G}^\delta_t$，则 $H_t(x,y)\le E^\ast+\delta$，
+引理 \ref{lem:window} 的情形 (b) 被排除，故 $x\in\Pset_\delta$；最后一句由假设 \ref{as:N} 得到。
+\end{proof}
+
+\begin{remark}[这个定理说了什么，没说什么]\label{rem:near}
+(1) 定理 \ref{thm:A} 是 $\delta=0$ 的情形。
+(2) 定理 \ref{thm:near}(c) 是「环惩罚消除困住求解器的带环状态」的精确含义：假设 \ref{as:N} 说求解器停在窗口 $\mathcal{G}^\delta_t$ 里，
+窗口里只有两类状态，$\Pset_\delta$ 中的路径和尚未登记环的 $\mathcal{W}_\delta$ 中的状态；后者每被读到一次（作为能量最低的读出）就被永久移出窗口，至多 $D_\delta$ 次之后只剩前者。
+(3) $\delta$ 是一个取舍：$\delta$ 越大，对求解器的要求越低（$q$ 越大），代价是 $A$ 的阈值升到 $\Delta_0+\delta$，系数条件中的 $U$ 升到 $E^\ast+\delta$，
+要数的带环状态从 $\mathcal{L}$ 增加到 $\mathcal{W}_\delta$，并且 $\delta\ge g_2$ 时结论只保证代价不超过 $E^\ast+\delta$ 的路径。
+(4) 假设 \ref{as:N} 仍然是对求解器的假设，而且要求对迭代中出现的\emph{每一个}哈密顿量成立。
+登记的环越多、越长，辅助变量越多，同一个求解器的 $q$ 可能下降（第 \ref{sec:c144} 节有一个这样的例子）；本文对 $q$ 的大小不作断言。
+(5) 定理不解释求解器\emph{为什么}会停在窗口里，也不涉及单比特翻转的动力学；命题 \ref{prop:localmin} 说明后一种表述走不通。
+\end{remark}
+

@@ -1,0 +1,1870 @@
+{
+ "A": 0.3,
+ "E_opt": 63.309213269013156,
+ "m_N-1": 63.294800786135426,
+ "gap_to_second_best_path": 0.29087010900000365,
+ "windows": [
+  {
+   "delta": 0.0,
+   "cycle_states": 1,
+   "their_cycles": 1,
+   "cycle_lengths": [
+    3
+   ],
+   "hamilton_paths": 1
+  },
+  {
+   "delta": 0.015,
+   "cycle_states": 2,
+   "their_cycles": 2,
+   "cycle_lengths": [
+    2,
+    3
+   ],
+   "hamilton_paths": 1
+  },
+  {
+   "delta": 0.03,
+   "cycle_states": 2,
+   "their_cycles": 2,
+   "cycle_lengths": [
+    2,
+    3
+   ],
+   "hamilton_paths": 1
+  },
+  {
+   "delta": 0.1,
+   "cycle_states": 2,
+   "their_cycles": 2,
+   "cycle_lengths": [
+    2,
+    3
+   ],
+   "hamilton_paths": 1
+  },
+  {
+   "delta": 0.28,
+   "cycle_states": 2,
+   "their_cycles": 2,
+   "cycle_lengths": [
+    2,
+    3
+   ],
+   "hamilton_paths": 1
+  }
+ ],
+ "second_cycle_state_gap_above_E_opt": 0.01488892859269697,
+ "energy_gaps": [
+  {
+   "hamiltonian": "H0",
+   "sampler": "sqa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 1,
+    "0.1": 1,
+    "0.28": 1
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.029301411439519143,
+    2.8511256029914875,
+    4.098207372937395,
+    5.066642844342823,
+    37.301113691863065
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 7
+    },
+    {
+     "read": "gap 6.1842: path plus cycles of lengths [2, 2]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 3.4095: path plus cycles of lengths [2, 2, 97]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 1.5008: path plus cycles of lengths [2, 11]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0",
+   "sampler": "sa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    3.1112500744584395,
+    36.123652551945725,
+    38.31790840329995,
+    132.60617294977328,
+    294.8358048954633
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 56
+    },
+    {
+     "read": "gap 3.4650: path plus cycles of lengths [2, 9, 104]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 3.1113: path plus cycles of lengths [2, 3, 11]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 6.3070: path plus cycles of lengths [2, 9]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0",
+   "sampler": "tabu",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 3,
+    "0.015": 5,
+    "0.03": 60,
+    "0.1": 60,
+    "0.28": 60
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.0,
+    0.029301411439519143,
+    0.029301411439519143,
+    0.029301411439519143,
+    0.029301411439519143
+   ],
+   "most_common_reads": [
+    {
+     "read": "gap 0.0293: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 55
+    },
+    {
+     "read": "gap 0.0000: path plus cycles of lengths [3]; auxiliaries minimising",
+     "count": 3
+    },
+    {
+     "read": "gap 0.0144: Hamilton path, weight 1343093; auxiliaries minimising",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 3-edge cycle",
+   "sampler": "sqa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    1.0175093801008188,
+    2.299297242600005,
+    3.7086236674431348,
+    4.665326663041924,
+    38.15085462458592
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 6
+    },
+    {
+     "read": "gap 5.6313: Hamilton path, weight 1248538; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 4.4103: path plus cycles of lengths [2, 2, 101]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 1.0175: Hamilton path, weight 1326008; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 3-edge cycle",
+   "sampler": "sa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    2.400393067751793,
+    36.6935114048917,
+    131.59692692506576,
+    134.01538026321904,
+    296.8808885713006
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 50
+    },
+    {
+     "read": "gap 6.1127: path plus cycles of lengths [2, 100]; auxiliaries minimising",
+     "count": 2
+    },
+    {
+     "read": "gap 6.4379: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 2.8222: path plus cycles of lengths [2, 2, 101]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 3-edge cycle",
+   "sampler": "tabu",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 4,
+    "0.015": 27,
+    "0.03": 27,
+    "0.1": 27,
+    "0.28": 27
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.0,
+    0.014888928588334238,
+    0.3691560955630848,
+    0.38258590918485424,
+    0.38258590918485424
+   ],
+   "most_common_reads": [
+    {
+     "read": "gap 0.3826: path plus cycles of lengths [2, 11]; auxiliaries minimising",
+     "count": 26
+    },
+    {
+     "read": "gap 0.0149: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 23
+    },
+    {
+     "read": "gap 0.0000: Hamilton path, weight 1343093; auxiliaries minimising",
+     "count": 4
+    },
+    {
+     "read": "gap 0.3706: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 2-edge cycle",
+   "sampler": "sqa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    1.7148651062980207,
+    2.7720341254048435,
+    3.822324459532865,
+    4.774764754867647,
+    37.258948246020736
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 4
+    },
+    {
+     "read": "gap 1.7533: path plus cycles of lengths [2, 3, 11, 95]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 3.0488: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 4.4309: path plus cycles of lengths [2, 2]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 2-edge cycle",
+   "sampler": "sa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    2.7928235363906424,
+    35.99547376576993,
+    39.04815079505806,
+    133.18594782920218,
+    296.60639628371973
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 52
+    },
+    {
+     "read": "gap 2.7928: path plus cycles of lengths [2, 2, 9]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 4.5848: path plus cycles of lengths [2, 2, 11]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 5.2183: path plus cycles of lengths [2, 2, 9, 101]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + cut on the 2-edge cycle",
+   "sampler": "tabu",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 16,
+    "0.015": 17,
+    "0.03": 17,
+    "0.1": 17,
+    "0.28": 17
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.0,
+    0.0,
+    0.32930141145698144,
+    0.32930141145698144,
+    0.32930141145698144
+   ],
+   "most_common_reads": [
+    {
+     "read": "gap 0.3293: path plus cycles of lengths [2]; auxiliaries minimising",
+     "count": 38
+    },
+    {
+     "read": "gap 0.0000: path plus cycles of lengths [3]; auxiliaries minimising",
+     "count": 16
+    },
+    {
+     "read": "gap 0.3061: path plus cycles of lengths [3, 94]; auxiliaries minimising",
+     "count": 4
+    },
+    {
+     "read": "gap 0.3205: path plus cycles of lengths [97]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + both cuts",
+   "sampler": "sqa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.38550413911798387,
+    3.0300905246322927,
+    4.189065570846651,
+    5.072896194369605,
+    37.331010660505854
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 5
+    },
+    {
+     "read": "gap 3.7100: path plus cycles of lengths [2, 2, 2, 95]; auxiliaries minimising",
+     "count": 2
+    },
+    {
+     "read": "gap 5.9521: path plus cycles of lengths [2, 9, 104]; auxiliaries minimising",
+     "count": 2
+    },
+    {
+     "read": "gap 4.7605: path plus cycles of lengths [2, 2]; auxiliaries minimising",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + both cuts",
+   "sampler": "sa",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 0,
+    "0.015": 0,
+    "0.03": 0,
+    "0.1": 0,
+    "0.28": 0
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.3060568161890842,
+    36.01750938006353,
+    38.64820439514824,
+    132.4551992139841,
+    294.90905842411564
+   ],
+   "most_common_reads": [
+    {
+     "read": "infeasible",
+     "count": 49
+    },
+    {
+     "read": "gap 2.8295: path plus cycles of lengths [11, 103]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 2.9103: path plus cycles of lengths [3]; auxiliaries minimising",
+     "count": 1
+    },
+    {
+     "read": "gap 5.5100: path plus cycles of lengths [2, 11, 102]; auxiliaries minimising",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "hamiltonian": "H0 + both cuts",
+   "sampler": "tabu",
+   "reads": 60,
+   "start": "random",
+   "reads_within_delta": {
+    "0.0": 39,
+    "0.015": 39,
+    "0.03": 39,
+    "0.1": 39,
+    "0.28": 39
+   },
+   "gap_quantiles_min_q25_median_q75_max": [
+    0.0,
+    0.0,
+    0.0,
+    0.37061521052964963,
+    0.7072419748801622
+   ],
+   "most_common_reads": [
+    {
+     "read": "gap 0.0000: Hamilton path, weight 1343093; auxiliaries minimising",
+     "count": 39
+    },
+    {
+     "read": "gap 0.7072: path plus cycles of lengths [2, 96]; auxiliaries minimising",
+     "count": 9
+    },
+    {
+     "read": "gap 0.6826: path plus cycles of lengths [2, 11]; auxiliaries minimising",
+     "count": 3
+    },
+    {
+     "read": "gap 0.3855: Hamilton path, weight 1336620; auxiliaries minimising",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "accumulated_iteration": [
+  {
+   "sampler": "tabu",
+   "trial": 0,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": null,
+   "registered_cycle_lengths": [
+    2,
+    3,
+    97
+   ],
+   "seconds": 4.2,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.3060568160302921,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 515.1485915072989,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 5,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 513.6831040437095,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 6,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 513.6382585908748,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 7,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 513.0414507770947,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 8,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 514.8636174139934,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 9,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 515.8910130425828,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 10,
+     "variables": 357,
+     "lowest_read_feasible": false,
+     "lowest_read_energy_minus_E_opt": 513.1691560953982,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 1,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 4,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.31488892844700445,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 2,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 3,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 3,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 4,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.31488892844700445,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 4,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 3,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 5,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 3,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 6,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 2,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    3
+   ],
+   "seconds": 0.8,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 7,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 4,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.31488892844700445,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 8,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 3,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 9,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 3,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 10,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 4,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.31488892844700445,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "tabu",
+   "trial": 11,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": 4,
+   "best_path_weight": 1343093,
+   "registered_cycle_lengths": [
+    2,
+    3
+   ],
+   "seconds": 1.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.014888928429542148,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.31488892844700445,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -0.014412483009976995,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": -1.587920905876672e-10,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 0,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": 1309953,
+   "registered_cycle_lengths": [
+    3,
+    2,
+    2,
+    11,
+    2,
+    103,
+    9,
+    95,
+    97,
+    11,
+    3
+   ],
+   "seconds": 10.4,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 0.9787981655566966,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 1.9736763740906156,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 3,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.8534929426290603,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2,
+      11
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 271,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.0958251442074527,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 271,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 4.674974688711316,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      103,
+      9
+     ]
+    },
+    {
+     "round": 6,
+     "variables": 379,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.103096897101452,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 7,
+     "variables": 379,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.620945744647486,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      95
+     ]
+    },
+    {
+     "round": 8,
+     "variables": 472,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.599213864357452,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 9,
+     "variables": 472,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.809600380979674,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97,
+      11
+     ]
+    },
+    {
+     "round": 10,
+     "variables": 576,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 16.065767375145,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 1,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": 1319535,
+   "registered_cycle_lengths": [
+    2,
+    11,
+    95,
+    3,
+    95,
+    3,
+    98,
+    2,
+    2,
+    9,
+    2,
+    97,
+    104
+   ],
+   "seconds": 10.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 1.7748793996228471,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2,
+      11
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 270,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 3.629992257670338,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      95,
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 364,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 5.177940563276152,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      95,
+      3
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 458,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.945554165781402,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      98
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 554,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 11.673825263366908,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2,
+      2,
+      9,
+      2
+     ]
+    },
+    {
+     "round": 6,
+     "variables": 561,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 12.330706926115042,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 7,
+     "variables": 561,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 14.244273717941297,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 8,
+     "variables": 561,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 11.769578940926209,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97
+     ]
+    },
+    {
+     "round": 9,
+     "variables": 656,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 14.048942885891876,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 10,
+     "variables": 656,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 18.754594723251287,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      104
+     ]
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 2,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": 1308041,
+   "registered_cycle_lengths": [
+    2,
+    101,
+    2,
+    104,
+    2,
+    94,
+    3,
+    11,
+    96,
+    2,
+    11,
+    3
+   ],
+   "seconds": 10.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 3.0472872370550306,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.7403370851783677,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      101,
+      2
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 360,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 5.482841998447725,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      104,
+      2
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 462,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 7.859341313715703,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      94,
+      3,
+      11
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 564,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 10.39123935419562,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      96,
+      2
+     ]
+    },
+    {
+     "round": 6,
+     "variables": 658,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 18.231183371881187,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 7,
+     "variables": 658,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 17.95719135235504,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      11
+     ]
+    },
+    {
+     "round": 8,
+     "variables": 667,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 16.671812280318548,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 9,
+     "variables": 668,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 16.05471383462971,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 10,
+     "variables": 668,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 16.974176642082014,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 3,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": 1295426,
+   "registered_cycle_lengths": [
+    3,
+    2,
+    11,
+    2,
+    3,
+    102,
+    9,
+    2,
+    2,
+    94,
+    100
+   ],
+   "seconds": 8.7,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.015365374212166,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 262,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 1.6554880589965109,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      11
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 271,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 3.0642963490998767,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 271,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 3.019951164138007,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 272,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.838842236689203,
+     "lowest_read_is_path": true,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 6,
+     "variables": 272,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 4.03056994794332,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      102
+     ]
+    },
+    {
+     "round": 7,
+     "variables": 372,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.156732773369612,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      9,
+      2
+     ]
+    },
+    {
+     "round": 8,
+     "variables": 379,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.214168304232217,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 9,
+     "variables": 379,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.959341313669981,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      94
+     ]
+    },
+    {
+     "round": 10,
+     "variables": 471,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.14720981465112,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 4,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": null,
+   "registered_cycle_lengths": [
+    94,
+    3,
+    11,
+    100,
+    2,
+    98,
+    2,
+    97,
+    3,
+    2,
+    2
+   ],
+   "seconds": 11.2,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.2475135488488434,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      94,
+      3,
+      11
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 363,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 7.097885771952079,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      100,
+      2
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 461,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 6.571067833810531,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      98,
+      2
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 557,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 12.596926925000446,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 652,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 10.869608718850543,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      3
+     ]
+    },
+    {
+     "round": 6,
+     "variables": 653,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 14.329777857072457,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 7,
+     "variables": 653,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 16.604204633267656,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 8,
+     "variables": 653,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 15.072479304248475,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 9,
+     "variables": 653,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 19.049472931707683,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 10,
+     "variables": 653,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 15.610714072789122,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "sampler": "sqa",
+   "trial": 5,
+   "reads_per_round": 4,
+   "max_rounds": 10,
+   "first_round_with_optimal_path": null,
+   "best_path_weight": 1294714,
+   "registered_cycle_lengths": [
+    99,
+    2,
+    2,
+    100,
+    3,
+    2,
+    97,
+    11,
+    95,
+    102,
+    11,
+    98,
+    9,
+    103,
+    97,
+    2
+   ],
+   "seconds": 12.3,
+   "log": [
+    {
+     "round": 1,
+     "variables": 261,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 2.369721874648718,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      99,
+      2,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "variables": 358,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.285724495067171,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      100,
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "variables": 457,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 8.503841343528464,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      2
+     ]
+    },
+    {
+     "round": 4,
+     "variables": 457,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 7.059257935684528,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97,
+      11
+     ]
+    },
+    {
+     "round": 5,
+     "variables": 561,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 11.177940563273154,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      95
+     ]
+    },
+    {
+     "round": 6,
+     "variables": 654,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 18.507396819576158,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      102,
+      11
+     ]
+    },
+    {
+     "round": 7,
+     "variables": 763,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 22.142778869521564,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": []
+    },
+    {
+     "round": 8,
+     "variables": 763,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 23.05377285442394,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      98,
+      9
+     ]
+    },
+    {
+     "round": 9,
+     "variables": 866,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 23.900136977920695,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      103
+     ]
+    },
+    {
+     "round": 10,
+     "variables": 967,
+     "lowest_read_feasible": true,
+     "lowest_read_energy_minus_E_opt": 25.149877910595805,
+     "lowest_read_is_path": false,
+     "new_cycle_lengths": [
+      97,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}
