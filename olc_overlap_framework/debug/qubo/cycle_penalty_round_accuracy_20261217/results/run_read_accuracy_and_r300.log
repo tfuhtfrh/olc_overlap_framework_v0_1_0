@@ -1,0 +1,22 @@
+
+2026年12月17日 3:37:13
+{"instance": [30, 2], "restarts": 30, "ground_reads": "5/240", "feasible_reads": "179/240", "ground_reads_by_round": "0 0 5", "reads_per_round": 80, "sec_per_read": 0.182}
+{"instance": [30, 2], "restarts": 300, "ground_reads": "46/240", "feasible_reads": "237/240", "ground_reads_by_round": "10 5 31", "reads_per_round": 80, "sec_per_read": 1.702}
+{"instance": [30, 2], "restarts": 3000, "ground_reads": "200/240", "feasible_reads": "240/240", "ground_reads_by_round": "57 63 80", "reads_per_round": 80, "sec_per_read": 16.515}
+{"instance": [40, 38], "restarts": 30, "ground_reads": "2/640", "feasible_reads": "17/640", "ground_reads_by_round": "0 0 0 0 0 2 0 0", "reads_per_round": 80, "sec_per_read": 0.125}
+{"instance": [40, 38], "restarts": 300, "ground_reads": "7/640", "feasible_reads": "164/640", "ground_reads_by_round": "0 0 0 0 1 6 0 0", "reads_per_round": 80, "sec_per_read": 1.151}
+{"instance": [40, 38], "restarts": 3000, "ground_reads": "23/640", "feasible_reads": "462/640", "ground_reads_by_round": "0 1 1 0 3 16 2 0", "reads_per_round": 80, "sec_per_read": 11.414}
+{"instance": [40, 10], "restarts": 30, "ground_reads": "16/1840", "feasible_reads": "200/1840", "ground_reads_by_round": "16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", "reads_per_round": 80, "sec_per_read": 0.128}
+{"instance": [40, 10], "restarts": 300, "ground_reads": "68/1840", "feasible_reads": "510/1840", "ground_reads_by_round": "68 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", "reads_per_round": 80, "sec_per_read": 1.141}
+{"instance": [40, 10], "restarts": 3000, "ground_reads": "80/1840", "feasible_reads": "1649/1840", "ground_reads_by_round": "80 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", "reads_per_round": 80, "sec_per_read": 11.332}
+2026年12月17日 4:37:47
+{"arm": "tabu_r300:lowest:warm", "instance": [30, 2], "trials": 12, "optimum": 12, "rounds_run": [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "rounds_lowest_is_ground": "25/34", "cuts": [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4], "cuts_suffice_at_end": 10, "sec_sampling": 37.9, "sec_exact": 0.0}
+{"arm": "tabu_r300:lowest:warm", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "29/1200", "cuts": [10, 11, 13, 13, 13, 14, 15, 15, 15, 15, 16, 16], "cuts_suffice_at_end": 0, "sec_sampling": 532.6, "sec_exact": 0.2}
+{"arm": "tabu_r300:lowest:warm", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "12/1200", "cuts": [35, 38, 39, 40, 40, 42, 43, 43, 44, 44, 46, 47], "cuts_suffice_at_end": 0, "sec_sampling": 819.6, "sec_exact": 1.1}
+tabu_r300:lowest:warm wall seconds 1839.0
+{"arm": "tabu_r300:lowest:random", "instance": [30, 2], "trials": 12, "optimum": 12, "rounds_run": [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3], "rounds_lowest_is_ground": "21/32", "cuts": [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4], "cuts_suffice_at_end": 8, "sec_sampling": 35.5, "sec_exact": 0.0}
+{"arm": "tabu_r300:lowest:random", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "26/1200", "cuts": [19, 20, 22, 22, 23, 23, 24, 25, 26, 27, 27, 37], "cuts_suffice_at_end": 0, "sec_sampling": 668.4, "sec_exact": 0.5}
+{"arm": "tabu_r300:lowest:random", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "12/1200", "cuts": [51, 53, 55, 57, 57, 58, 58, 58, 61, 62, 63, 63], "cuts_suffice_at_end": 0, "sec_sampling": 894.0, "sec_exact": 3.7}
+tabu_r300:lowest:random wall seconds 2190.5
+2026年12月17日 5:45:39
+

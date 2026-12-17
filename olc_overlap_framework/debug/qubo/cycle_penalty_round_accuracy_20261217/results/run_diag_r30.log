@@ -1,0 +1,26 @@
+{"arm": "exact:lowest:warm", "instance": [30, 2], "trials": 1, "optimum": 1, "rounds_run": [3], "rounds_lowest_is_ground": "3/3", "cuts": [3], "cuts_suffice_at_end": 1, "sec_sampling": 0.0, "sec_exact": 0.0}
+{"arm": "exact:lowest:warm", "instance": [40, 38], "trials": 1, "optimum": 1, "rounds_run": [8], "rounds_lowest_is_ground": "8/8", "cuts": [9], "cuts_suffice_at_end": 1, "sec_sampling": 0.0, "sec_exact": 0.3}
+{"arm": "exact:lowest:warm", "instance": [40, 10], "trials": 1, "optimum": 1, "rounds_run": [23], "rounds_lowest_is_ground": "23/23", "cuts": [62], "cuts_suffice_at_end": 1, "sec_sampling": 0.0, "sec_exact": 17.5}
+exact:lowest:warm wall seconds 17.5
+{"arm": "exact:short12:warm", "instance": [30, 2], "trials": 1, "optimum": 1, "rounds_run": [3], "rounds_lowest_is_ground": "3/3", "cuts": [3], "cuts_suffice_at_end": 1, "sec_sampling": 0.0, "sec_exact": 0.0}
+{"arm": "exact:short12:warm", "instance": [40, 38], "trials": 1, "optimum": 1, "rounds_run": [8], "rounds_lowest_is_ground": "8/8", "cuts": [9], "cuts_suffice_at_end": 1, "sec_sampling": 0.0, "sec_exact": 0.3}
+{"arm": "exact:short12:warm", "instance": [40, 10], "trials": 1, "optimum": 0, "rounds_run": [7], "rounds_lowest_is_ground": "7/7", "cuts": [27], "cuts_suffice_at_end": 0, "sec_sampling": 0.0, "sec_exact": 0.7}
+exact:short12:warm wall seconds 0.7
+{"arm": "tabu_r30:lowest:warm", "instance": [30, 2], "trials": 12, "optimum": 12, "rounds_run": [1, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5], "rounds_lowest_is_ground": "15/42", "cuts": [0, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5], "cuts_suffice_at_end": 7, "sec_sampling": 4.9, "sec_exact": 0.0}
+{"arm": "tabu_r30:lowest:warm", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "6/1200", "cuts": [10, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 14], "cuts_suffice_at_end": 0, "sec_sampling": 58.9, "sec_exact": 0.2}
+{"arm": "tabu_r30:lowest:warm", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "11/1200", "cuts": [26, 31, 31, 32, 33, 34, 34, 35, 35, 36, 36, 41], "cuts_suffice_at_end": 0, "sec_sampling": 78.3, "sec_exact": 0.4}
+tabu_r30:lowest:warm wall seconds 191.5
+{"arm": "tabu_r30:short12:warm", "instance": [30, 2], "trials": 12, "optimum": 12, "rounds_run": [1, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5], "rounds_lowest_is_ground": "15/42", "cuts": [0, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5], "cuts_suffice_at_end": 7, "sec_sampling": 4.9, "sec_exact": 0.0}
+{"arm": "tabu_r30:short12:warm", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "6/1200", "cuts": [10, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 14], "cuts_suffice_at_end": 0, "sec_sampling": 60.1, "sec_exact": 0.2}
+{"arm": "tabu_r30:short12:warm", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "11/1200", "cuts": [26, 31, 31, 32, 33, 34, 34, 35, 35, 36, 36, 41], "cuts_suffice_at_end": 0, "sec_sampling": 83.5, "sec_exact": 0.4}
+tabu_r30:short12:warm wall seconds 199.2
+{"arm": "tabu_r30:lowest:random", "instance": [30, 2], "trials": 12, "optimum": 11, "rounds_run": [1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 100], "rounds_lowest_is_ground": "13/138", "cuts": [0, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 65], "cuts_suffice_at_end": 7, "sec_sampling": 10.4, "sec_exact": 0.1}
+{"arm": "tabu_r30:lowest:random", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "5/1200", "cuts": [38, 39, 40, 40, 41, 42, 43, 46, 47, 49, 51, 53], "cuts_suffice_at_end": 0, "sec_sampling": 82.6, "sec_exact": 1.1}
+{"arm": "tabu_r30:lowest:random", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "11/1200", "cuts": [54, 55, 56, 56, 57, 60, 62, 62, 63, 64, 67, 67], "cuts_suffice_at_end": 0, "sec_sampling": 100.0, "sec_exact": 2.8}
+tabu_r30:lowest:random wall seconds 275.8
+{"arm": "tabu_r30:short12:random", "instance": [30, 2], "trials": 12, "optimum": 11, "rounds_run": [1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 100], "rounds_lowest_is_ground": "13/138", "cuts": [0, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 65], "cuts_suffice_at_end": 7, "sec_sampling": 10.5, "sec_exact": 0.1}
+{"arm": "tabu_r30:short12:random", "instance": [40, 38], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "5/1200", "cuts": [38, 39, 40, 40, 41, 42, 43, 46, 47, 49, 51, 53], "cuts_suffice_at_end": 0, "sec_sampling": 82.7, "sec_exact": 1.1}
+{"arm": "tabu_r30:short12:random", "instance": [40, 10], "trials": 12, "optimum": 0, "rounds_run": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "rounds_lowest_is_ground": "11/1200", "cuts": [54, 55, 56, 56, 57, 60, 62, 62, 63, 64, 67, 67], "cuts_suffice_at_end": 0, "sec_sampling": 99.6, "sec_exact": 2.8}
+tabu_r30:short12:random wall seconds 275.3
+
+[exited with code 0]
